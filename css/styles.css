@@ -808,3 +808,87 @@ button { font-family: inherit; }
   .moho-catalog-side { position: static; }
   .moho-search { position: static; }
 }
+
+/* ---------- pranchas nas seções (v2.1) ---------- */
+
+.print-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.print-card {
+  padding: 0;
+  border: 2px solid var(--enguia);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--neve);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 3px 3px 0 rgba(75, 75, 75, .1);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.print-card:hover { transform: translate(-2px, -2px) rotate(-.6deg); box-shadow: 6px 6px 0 rgba(75, 75, 75, .14); }
+.print-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--linha);
+}
+.print-caption {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--texto-suave);
+  letter-spacing: .02em;
+}
+.print-caption strong { color: var(--verde-pena); font-size: 12px; }
+
+/* leque de pranchas do hero */
+
+.print-fan { position: absolute; inset: 0; }
+.print-fan-item {
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 4 / 3;
+  border: 6px solid var(--neve);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 32px rgba(75, 75, 75, .2);
+  background: var(--neve);
+}
+.print-fan-item img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.print-fan-item:nth-child(1) { left: 0; top: 8%; transform: rotate(-7deg); }
+.print-fan-item:nth-child(2) { right: 0; top: 28%; transform: rotate(6deg); z-index: 2; }
+.print-fan-item:nth-child(3) { left: 16%; bottom: 2%; transform: rotate(-1deg); z-index: 3; }
+
+/* divisor de seção sem SVG */
+
+.divider-dots { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.divider-dots span { display: block; border-radius: 50%; background: var(--neve); }
+.divider-dots span:nth-child(1) { width: 54px; height: 54px; background: var(--abelha); }
+.divider-dots span:nth-child(2) { width: 34px; height: 34px; background: var(--mascara); }
+.divider-dots span:nth-child(3) { width: 22px; height: 22px; background: var(--arara); }
+.divider-dots span:nth-child(4) { width: 14px; height: 14px; background: var(--rosa-moldura); }
+
+/* nota sobre a revisão dos SVGs */
+
+.svg-note {
+  margin-top: 24px;
+  background: #fff7dd;
+  border: 2px dashed var(--enguia);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.svg-note h3 { font-size: 20px; margin-bottom: 6px; }
+.svg-note p { font-size: 15px; color: var(--texto-suave); }
+.svg-note code { background: rgba(75, 75, 75, .08); border-radius: 6px; padding: 1px 6px; }
+
+@media (max-width: 640px) {
+  .print-strip { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .divider-dots { align-self: flex-end; }
+}

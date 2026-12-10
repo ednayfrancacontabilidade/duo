@@ -132,6 +132,7 @@
       button.type = "button";
       button.className = "print-btn";
       button.setAttribute("data-index", String(index));
+      button.setAttribute("data-print", file.replace(".png", ""));
       button.setAttribute("aria-label", "Ampliar prancha " + file.replace(".png", ""));
 
       var img = document.createElement("img");
@@ -145,47 +146,48 @@
       button.appendChild(img);
       grid.appendChild(button);
     });
+  }
 
-    /* ---------- lightbox ---------- */
-    var dialog = document.getElementById("lightbox");
-    var dialogImg = document.getElementById("lightbox-img");
-    var counter = document.getElementById("lightbox-count");
-    var prevBtn = document.getElementById("lightbox-prev");
-    var nextBtn = document.getElementById("lightbox-next");
-    var closeBtn = document.getElementById("lightbox-close");
-    var current = 0;
+  /* ---------- lightbox (galeria + pranchas citadas nas seções) ---------- */
+  var dialog = document.getElementById("lightbox");
+  var dialogImg = document.getElementById("lightbox-img");
+  var counter = document.getElementById("lightbox-count");
+  var prevBtn = document.getElementById("lightbox-prev");
+  var nextBtn = document.getElementById("lightbox-next");
+  var closeBtn = document.getElementById("lightbox-close");
+  var current = 0;
 
-    function showPrint(index) {
-      current = (index + prints.length) % prints.length;
-      var file = prints[current];
-      dialogImg.src = "assets/prints/" + file;
-      dialogImg.alt = "Prancha " + file.replace(".png", "") + " do guia de design original, ampliada";
-      counter.textContent = "prancha " + file.replace(".png", "") + " · " + (current + 1) + " de " + prints.length;
-    }
+  function showPrint(index) {
+    current = (index + prints.length) % prints.length;
+    var file = prints[current];
+    dialogImg.src = "assets/prints/" + file;
+    dialogImg.alt = "Prancha " + file.replace(".png", "") + " do guia de design original, ampliada";
+    counter.textContent = "prancha " + file.replace(".png", "") + " · " + (current + 1) + " de " + prints.length;
+  }
 
-    function openPrint(index) {
-      if (!dialog || typeof dialog.showModal !== "function") return;
-      showPrint(index);
-      dialog.showModal();
-    }
+  function openPrint(index) {
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    showPrint(index);
+    dialog.showModal();
+  }
 
-    grid.addEventListener("click", function (event) {
-      var button = event.target.closest(".print-btn");
-      if (button) openPrint(Number(button.getAttribute("data-index")));
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-print]");
+    if (!trigger) return;
+    openPrint(Number(trigger.getAttribute("data-print")) - 1);
+  });
+
+  if (dialog) {
+    prevBtn.addEventListener("click", function () { showPrint(current - 1); });
+    nextBtn.addEventListener("click", function () { showPrint(current + 1); });
+    closeBtn.addEventListener("click", function () { dialog.close(); });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
     });
-
-    if (dialog) {
-      prevBtn.addEventListener("click", function () { showPrint(current - 1); });
-      nextBtn.addEventListener("click", function () { showPrint(current + 1); });
-      closeBtn.addEventListener("click", function () { dialog.close(); });
-      dialog.addEventListener("click", function (event) {
-        if (event.target === dialog) dialog.close();
-      });
-      dialog.addEventListener("keydown", function (event) {
-        if (event.key === "ArrowLeft") { event.preventDefault(); showPrint(current - 1); }
-        if (event.key === "ArrowRight") { event.preventDefault(); showPrint(current + 1); }
-      });
-    }
+    dialog.addEventListener("keydown", function (event) {
+      if (event.key === "ArrowLeft") { event.preventDefault(); showPrint(current - 1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); showPrint(current + 1); }
+    });
   }
 
   /* ---------- animação de entrada ---------- */
