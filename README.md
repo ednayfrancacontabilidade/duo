@@ -30,6 +30,7 @@ Guia de design online do **duo**, construído a partir do levantamento completo 
 
 - `moho.html` — hub no estilo do guia: os três módulos (LM, LM.GUI, MOHO), exemplo de script em Lua e catálogo pesquisável de classes, métodos, snippets, temas e versões.
 - `moho/` — espelho completo do mohoscripting.com (documentação não oficial de scripting do Moho, por Stan Zuliy), preservado offline com links relativos.
+- `moho/new_script.html` — o construtor de scripts agora funciona offline: a geração de Lua foi reimplementada em `script_constructor_module/js/duo_generate.js` (validada contra o servidor original, saída idêntica) e o preview/download em `duo_constructor.js`.
 - Dados do catálogo gerados em `js/moho-data.js`; interação em `js/moho.js`.
 
 ## Estrutura
