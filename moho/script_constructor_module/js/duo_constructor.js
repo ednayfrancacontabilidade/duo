@@ -65,7 +65,11 @@ $(function () {
   function preview(lua) {
     var $shroud = $("<div>").addClass("shroud").appendTo("body");
     var $preview = $("<div>").addClass("preview").appendTo("body");
-    var $code = $("<div>").addClass("code lua hljs").appendTo($preview);
+    var $code = $("<div>").addClass("code lua hljs").css({
+      "background": "#fafafa",
+      "border-radius": "10px",
+      "box-shadow": "0 12px 40px rgba(0,0,0,.35)"
+    }).appendTo($preview);
     var $pre = $("<pre>").css({
       "white-space": "pre-wrap",
       "word-break": "break-word",
@@ -78,6 +82,7 @@ $(function () {
     if (window.hljs) {
       try { window.hljs.highlightElement($pre[0]); } catch (err) { /* segue o jogo */ }
     }
+    $preview.fadeIn(300);
     $shroud.on("click", function () {
       $preview.remove();
       $shroud.remove();
