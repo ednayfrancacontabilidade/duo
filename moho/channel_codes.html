@@ -1,0 +1,946 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Moho Channel Codes - MohoScripting.com">
+    <meta property="og:description" content="The best online scripting documentation for Moho animation software.">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/trongate.css">
+    <link rel="stylesheet" href="css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/functions.js"></script>
+    <script src="js/mohoscripting.js"></script>
+    <script src="js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="js/ga4.js"></script>    <title>Moho Channel Codes - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="introduction.html">Introduction</a>
+                    <a href="script_structure.html">Script Structure</a>
+                    <a href="channel_codes.html" class="selected">Channel Codes</a>
+                    <a href="code_snippets.html">Code Snippets</a>
+                    <a href="lm_utilities.html">LM Utilities</a>
+                    <a href="scripting-conventions.html">Scripting Conventions</a>
+                    <a href="new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="modules/lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="classes/colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="classes/colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="classes/hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="classes/math.html">Math</a></li>
+                                                        <li class="class-link"><a href="classes/matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="classes/point.html">Point</a></li>
+                                                        <li class="class-link"><a href="classes/rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="classes/rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="classes/stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="classes/string.html">String</a></li>
+                                                        <li class="class-link"><a href="classes/vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="classes/vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="modules/lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="classes/lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="classes/lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="classes/lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="classes/lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="classes/lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="classes/lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="classes/lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="classes/lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="classes/lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="classes/lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="classes/lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="classes/lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="classes/lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="classes/lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="classes/lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="classes/lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="classes/lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="classes/lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="classes/lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="classes/lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="classes/lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="modules/moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="classes/animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="classes/animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="classes/animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="classes/animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="classes/animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="classes/animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="classes/audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="classes/bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="classes/grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="classes/imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="classes/inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="classes/interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="classes/keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="classes/layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="classes/lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="classes/lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="classes/lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="classes/mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="classes/mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="classes/meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="classes/mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="classes/mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="classes/moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="classes/mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="classes/mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="classes/mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="classes/mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="classes/m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="classes/m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="classes/m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="classes/m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="classes/m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="classes/m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="classes/m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="classes/m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="classes/m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="classes/notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="classes/particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="classes/poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="classes/scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="classes/scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="classes/scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="classes/switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="classes/trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="classes/xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1>Moho Channel Codes</h1>
+<div>A list of identifiers for the different Moho animation channels.<br>
+<br>
+The numerical values are only shown here to help with deciphering the contents of moho files. It is generally considered to be good coding practice to use identifiers rather than explicit values.</div>
+
+
+<div class="channel-codes-select-div">Showing codes for version
+    <select name="moho_version" id="channel-codes-version-select" class="w-150">
+                    <option value="14.4" selected="">14.4</option>
+                    <option value="14.3">14.3</option>
+                    <option value="13.5.3">13.5.3</option>
+            </select>
+</div>
+
+<div class="channel-codes-div">
+<table class="channel-codes-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td>CHANNEL_LAYER_T</td>
+                <td>10000</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_S</td>
+                <td>10001</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_ROT_Z</td>
+                <td>10002</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_ROT_Y</td>
+                <td>10003</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_ROT_X</td>
+                <td>10004</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_FLIP_H</td>
+                <td>10005</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_FLIP_V</td>
+                <td>10006</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_SH</td>
+                <td>10007</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_FOLLOW</td>
+                <td>10008</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_PHYSICS_NUDGE</td>
+                <td>10009</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_PHYSICS_MOTOR</td>
+                <td>10010</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_PHYSICS_FORCE</td>
+                <td>10011</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_VIS</td>
+                <td>10012</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_BLUR</td>
+                <td>10013</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_ALPHA</td>
+                <td>10014</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_AO</td>
+                <td>10015</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_THRESHOLD</td>
+                <td>10016</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_NOISE</td>
+                <td>10017</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_PIXELATION</td>
+                <td>10018</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_SHADOW</td>
+                <td>10019</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_SHADING</td>
+                <td>10020</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_MB</td>
+                <td>10021</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_PERSPSHADOW</td>
+                <td>10022</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_OUTLINE</td>
+                <td>10023</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_COLOR</td>
+                <td>10024</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_MARKERS</td>
+                <td>10025</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_ALL</td>
+                <td>10026</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_POINT</td>
+                <td>10030</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_POINT_SEL</td>
+                <td>10031</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_CURVE</td>
+                <td>10032</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_CURVE_SEL</td>
+                <td>10033</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_FILL</td>
+                <td>10034</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_FILL_SEL</td>
+                <td>10035</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LINE</td>
+                <td>10036</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LINE_SEL</td>
+                <td>10037</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_WIDTH</td>
+                <td>10038</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_WIDTH_SEL</td>
+                <td>10039</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_OPACITY</td>
+                <td>10040</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_OPACITY_SEL</td>
+                <td>10041</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_COLOR_DRIFT</td>
+                <td>10042</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_COLOR_DRIFT_SEL</td>
+                <td>10043</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BLEND</td>
+                <td>10044</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BLEND_SEL</td>
+                <td>10045</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_CURVEEXP</td>
+                <td>10046</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_CURVEEXP_SEL</td>
+                <td>10047</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_PROFILEOFFSET</td>
+                <td>10048</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_PROFILEOFFSET_SEL</td>
+                <td>10049</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_SHAPEFX</td>
+                <td>10050</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_SHAPEFX_SEL</td>
+                <td>10051</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_FXXFORM</td>
+                <td>10052</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_FXXFORM_SEL</td>
+                <td>10053</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_THICKNESS</td>
+                <td>10054</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_THICKNESS_SEL</td>
+                <td>10055</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_POINTCOL</td>
+                <td>10056</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_POINTCOL_SEL</td>
+                <td>10057</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_POINTSTRENGTH</td>
+                <td>10058</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_POINTSTRENGTH_SEL</td>
+                <td>10059</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_SHAPE_ORDER</td>
+                <td>10060</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE</td>
+                <td>10061</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL</td>
+                <td>10062</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_1</td>
+                <td>10063</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_2</td>
+                <td>10064</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_3</td>
+                <td>10065</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_4</td>
+                <td>10066</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_5</td>
+                <td>10067</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_6</td>
+                <td>10068</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_7</td>
+                <td>10069</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_8</td>
+                <td>10070</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_9</td>
+                <td>10071</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_10</td>
+                <td>10072</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_11</td>
+                <td>10073</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_T</td>
+                <td>10074</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_T</td>
+                <td>10075</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_1_T</td>
+                <td>10076</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_2_T</td>
+                <td>10077</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_3_T</td>
+                <td>10078</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_4_T</td>
+                <td>10079</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_5_T</td>
+                <td>10080</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_6_T</td>
+                <td>10081</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_7_T</td>
+                <td>10082</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_8_T</td>
+                <td>10083</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_9_T</td>
+                <td>10084</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_10_T</td>
+                <td>10085</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_11_T</td>
+                <td>10086</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_S</td>
+                <td>10087</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_S</td>
+                <td>10088</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_1_S</td>
+                <td>10089</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_2_S</td>
+                <td>10090</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_3_S</td>
+                <td>10091</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_4_S</td>
+                <td>10092</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_5_S</td>
+                <td>10093</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_6_S</td>
+                <td>10094</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_7_S</td>
+                <td>10095</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_8_S</td>
+                <td>10096</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_9_S</td>
+                <td>10097</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_10_S</td>
+                <td>10098</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_11_S</td>
+                <td>10099</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_FLIPH</td>
+                <td>10100</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_FLIPH</td>
+                <td>10101</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_FLIPV</td>
+                <td>10102</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_FLIPV</td>
+                <td>10103</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_LOCK</td>
+                <td>10104</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_LOCK</td>
+                <td>10105</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_TARGET</td>
+                <td>10106</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_TARGET</td>
+                <td>10107</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_PARENT</td>
+                <td>10108</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_PARENT</td>
+                <td>10109</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_DYNAMICS</td>
+                <td>10110</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_DYNAMICS</td>
+                <td>10111</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_MOTOR</td>
+                <td>10112</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_MOTOR</td>
+                <td>10113</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_GROUP</td>
+                <td>10114</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_GROUP_PARTS</td>
+                <td>10115</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_GROUP</td>
+                <td>10116</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_SEL_GROUP_PARTS</td>
+                <td>10117</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_WIND_DIR</td>
+                <td>10118</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_WIND_STRENGTH</td>
+                <td>10119</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_WIND_TURBULENCE</td>
+                <td>10120</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_GRAVITY_DIR</td>
+                <td>10121</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_BONE_GRAVITY_STRENGTH</td>
+                <td>10122</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_SWITCH</td>
+                <td>10123</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_LAYER_ORDER</td>
+                <td>10124</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_ENABLE_PHYSICS</td>
+                <td>10125</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_PARTICLE</td>
+                <td>10126</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_POSER</td>
+                <td>10127</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_POSER_SEL</td>
+                <td>10128</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_AUDIO_LEVEL</td>
+                <td>10129</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_AUDIO_JUMP</td>
+                <td>10130</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_TRACKING_POINT</td>
+                <td>10131</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_TRACKING_POINT_SEL</td>
+                <td>10132</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_DOC_MARKERS</td>
+                <td>10133</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_CAMERA_TRACK</td>
+                <td>10134</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_CAMERA_ZOOM</td>
+                <td>10135</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_CAMERA_ROLL</td>
+                <td>10136</td>
+                <td>                                    </td>
+            </tr>
+                    <tr>
+                <td>CHANNEL_CAMERA_PANTILT</td>
+                <td>10137</td>
+                <td>                                    </td>
+            </tr>
+            </tbody>
+</table>
+</div>
+
+<script>
+    document.getElementById('channel-codes-version-select').addEventListener('change', evt => {
+        location.href = 'channel_codes/' + evt.target.value;
+    });
+</script>
+
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

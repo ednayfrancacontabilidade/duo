@@ -1,0 +1,1563 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Class ScriptInterface - MohoScripting.com">
+    <meta property="og:description" content="The ScriptInterface class is a script&#039;s way of interacting with the Moho application itself. When a script is invoked (by a mouse click, a key press, or a menu command), it is provided with an object called \&quot;moho\&quot; - this object is an instance of the ScriptInterface class.">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="../site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="../css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/trongate.css">
+    <link rel="stylesheet" href="../css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="../css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="../css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="../ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/functions.js"></script>
+    <script src="../js/mohoscripting.js"></script>
+    <script src="../js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="../gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="../js/ga4.js"></script>    <title>Class ScriptInterface - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="../index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="../users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="../introduction.html">Introduction</a>
+                    <a href="../script_structure.html">Script Structure</a>
+                    <a href="../channel_codes.html">Channel Codes</a>
+                    <a href="../code_snippets.html">Code Snippets</a>
+                    <a href="../lm_utilities.html">LM Utilities</a>
+                    <a href="../scripting-conventions.html">Scripting Conventions</a>
+                    <a href="../new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="../modules/lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="math.html">Math</a></li>
+                                                        <li class="class-link"><a href="matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="point.html">Point</a></li>
+                                                        <li class="class-link"><a href="rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="string.html">String</a></li>
+                                                        <li class="class-link"><a href="vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link selected"><a href="scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="../site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1 class="module-heading">Class <span class="module-name">ScriptInterface</span></h1>
+<div class="version-div">Version added: <span class="version-number">before 9.5</span></div>
+
+
+<div class="module-description">The ScriptInterface class is a script's way of interacting with the Moho application itself. When a script is invoked (by a mouse click, a key press, or a menu command), it is provided with an object called "moho" - this object is an instance of the ScriptInterface class.</div>
+
+
+        <h2>Methods of <span class="class-name">ScriptInterface</span>:</h2>
+<table class="methods-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Returns</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-addpointkeyframe.html" class="method-link">AddPointKeyframe</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AddPointKeyframe</span><span class="signature-parenthesis">(</span><span class="signature-arguments">frame, layer, allSelectedKeys</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Adds a point motion keyframe to all the currently selected vector points</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-alignlayers.html" class="method-link">AlignLayers</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AlignLayers</span><span class="signature-parenthesis">(</span><span class="signature-arguments">alignMessage</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 11.1</td>
+                <td class="version-td">11.1</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-anglesequivalent.html" class="method-link">AnglesEquivalent</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AnglesEquivalent</span><span class="signature-parenthesis">(</span><span class="signature-arguments">a1, a2, threshold</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 14.4</td>
+                <td class="version-td">14.4</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-appdir.html" class="method-link">AppDir</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AppDir</span><span class="signature-parenthesis">(</span><span class="signature-arguments">variantDir</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Returns the path to Moho's application data</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-appversion.html" class="method-link">AppVersion</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AppVersion</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Added in version 9.5 - Gets the AS version number as a text string</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-beginfilelisting.html" class="method-link">BeginFileListing</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">BeginFileListing</span><span class="signature-parenthesis">(</span><span class="signature-arguments">dir, listHiddenAndSystemFiles</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-bindingkeyname.html" class="method-link">BindingKeyName</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">BindingKeyName</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-channelasanimbool.html" class="method-link">ChannelAsAnimBool</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ChannelAsAnimBool</span><span class="signature-parenthesis">(</span><span class="signature-arguments">ch</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animbool.html" class="return-type return-class-link">AnimBool</a></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-channelasanimcolor.html" class="method-link">ChannelAsAnimColor</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ChannelAsAnimColor</span><span class="signature-parenthesis">(</span><span class="signature-arguments">ch</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animcolor.html" class="return-type return-class-link">AnimColor</a></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-channelasanimstring.html" class="method-link">ChannelAsAnimString</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ChannelAsAnimString</span><span class="signature-parenthesis">(</span><span class="signature-arguments">ch</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animstring.html" class="return-type return-class-link">AnimString</a></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-channelasanimval.html" class="method-link">ChannelAsAnimVal</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ChannelAsAnimVal</span><span class="signature-parenthesis">(</span><span class="signature-arguments">ch</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animval.html" class="return-type return-class-link">AnimVal</a></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-channelasanimvec2.html" class="method-link">ChannelAsAnimVec2</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ChannelAsAnimVec2</span><span class="signature-parenthesis">(</span><span class="signature-arguments">ch</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animvec2.html" class="return-type return-class-link">AnimVec2</a></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-channelasanimvec3.html" class="method-link">ChannelAsAnimVec3</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ChannelAsAnimVec3</span><span class="signature-parenthesis">(</span><span class="signature-arguments">ch</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animvec3.html" class="return-type return-class-link">AnimVec3</a></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-checkiflocked.html" class="method-link">CheckIfLocked</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CheckIfLocked</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer, showAlert</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-click.html" class="method-link">Click</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Click</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Play a little clicking sound</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-clipboardtext.html" class="method-link">ClipboardText</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ClipboardText</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-copy.html" class="method-link">Copy</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Copy</span><span class="signature-parenthesis">(</span><span class="signature-arguments">mesh</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Basically the same as pressing Ctrl+C</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-copyalternate.html" class="method-link">CopyAlternate</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CopyAlternate</span><span class="signature-parenthesis">(</span><span class="signature-arguments">mesh</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-copycolor.html" class="method-link">CopyColor</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CopyColor</span><span class="signature-parenthesis">(</span><span class="signature-arguments">color</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-copytext.html" class="method-link">CopyText</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CopyText</span><span class="signature-parenthesis">(</span><span class="signature-arguments">text</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countaudiolayers.html" class="method-link">CountAudioLayers</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountAudioLayers</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countbones.html" class="method-link">CountBones</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountBones</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of bones in the current bone layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countcurves.html" class="method-link">CountCurves</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountCurves</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of curves in the current vector layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countedges.html" class="method-link">CountEdges</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountEdges</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of edges in the current vector layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countfilledshapes.html" class="method-link">CountFilledShapes</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountFilledShapes</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countpoints.html" class="method-link">CountPoints</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountPoints</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of points in the current vector layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countselectedbones.html" class="method-link">CountSelectedBones</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountSelectedBones</span><span class="signature-parenthesis">(</span><span class="signature-arguments">updateCount</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of selected bones in the current bone layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countselectedcurves.html" class="method-link">CountSelectedCurves</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountSelectedCurves</span><span class="signature-parenthesis">(</span><span class="signature-arguments">updateCount</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countselectededges.html" class="method-link">CountSelectedEdges</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountSelectedEdges</span><span class="signature-parenthesis">(</span><span class="signature-arguments">updateCount</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of selected edges in the current vector layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countselectedfilledshapes.html" class="method-link">CountSelectedFilledShapes</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountSelectedFilledShapes</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countselectedpoints.html" class="method-link">CountSelectedPoints</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountSelectedPoints</span><span class="signature-parenthesis">(</span><span class="signature-arguments">updateCount</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of selected points in the current vector layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countselectedshapes.html" class="method-link">CountSelectedShapes</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountSelectedShapes</span><span class="signature-parenthesis">(</span><span class="signature-arguments">updateCount</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of selected shapes in the current vector layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-countshapes.html" class="method-link">CountShapes</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountShapes</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of shapes in the current vector layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-createnewlayer.html" class="method-link">CreateNewLayer</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CreateNewLayer</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layerType, undoable</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="moholayer.html" class="return-type return-class-link">MohoLayer</a></td>
+                <td>Creates a new layer, inserts it directly above the currently selected layer in the Layers window, and makes it the selected layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-createshape.html" class="method-link">CreateShape</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CreateShape</span><span class="signature-parenthesis">(</span><span class="signature-arguments">filled, behindNeighborStrokes, frame, checkForBadShapes, skipDuplicateStrokes, skipFill, skipLine</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Creates a shape based on the currently selected vector points</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-createtextobject.html" class="method-link">CreateTextObject</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CreateTextObject</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-currenteditstyle.html" class="method-link">CurrentEditStyle</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CurrentEditStyle</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-style.html" class="return-type return-class-link">M_Style</a></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-currenttool.html" class="method-link">CurrentTool</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CurrentTool</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-deletelayer.html" class="method-link">DeleteLayer</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DeleteLayer</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-deletemultiplelayers.html" class="method-link">DeleteMultipleLayers</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DeleteMultipleLayers</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Deletes selected layers</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-deselectshapes.html" class="method-link">DeselectShapes</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DeselectShapes</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-destroydocument.html" class="method-link">DestroyDocument</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DestroyDocument</span><span class="signature-parenthesis">(</span><span class="signature-arguments">doc</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-disabledrawingtools.html" class="method-link">DisableDrawingTools</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DisableDrawingTools</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-doctopixel.html" class="method-link">DocToPixel</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DocToPixel</span><span class="signature-parenthesis">(</span><span class="signature-arguments">doc</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">real</span></td>
+                <td>When the user specifies things like line width, blur radius, and shadow offset in Moho, they enter a value in pixels</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-drawingmesh.html" class="method-link">DrawingMesh</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DrawingMesh</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-mesh.html" class="return-type return-class-link">M_Mesh</a></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-drawshape.html" class="method-link">DrawShape</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DrawShape</span><span class="signature-parenthesis">(</span><span class="signature-arguments">g, mesh, shapeID</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 10</td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-duplicatelayer.html" class="method-link">DuplicateLayer</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DuplicateLayer</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer, byReference</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="moholayer.html" class="return-type return-class-link">MohoLayer</a></td>
+                <td>Duplicates the given layer, placing the new copy above the old one and making it the selected layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-editlayersettings.html" class="method-link">EditLayerSettings</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">EditLayerSettings</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Doesn't seem to do anything.</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-exporterpath.html" class="method-link">ExporterPath</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ExporterPath</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-fileclose.html" class="method-link">FileClose</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FileClose</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-fileimport.html" class="method-link">FileImport</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FileImport</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path, mode</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-fileimportimagesequence.html" class="method-link">FileImportImageSequence</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FileImportImageSequence</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Path can be either the first image in a sequence, or a directory, in which case Moho will look for the first image. Added in version 14.5</td>
+                <td class="version-td">14.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-filenew.html" class="method-link">FileNew</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FileNew</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-fileopen.html" class="method-link">FileOpen</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FileOpen</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-filerender.html" class="method-link">FileRender</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FileRender</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Render current frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-filesave.html" class="method-link">FileSave</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FileSave</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-filesaveas.html" class="method-link">FileSaveAs</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FileSaveAs</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-fillinfontlist.html" class="method-link">FillInFontList</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FillInFontList</span><span class="signature-parenthesis">(</span><span class="signature-arguments">list</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Fills in an LM_TextList interface object with the list of available fonts on the system</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-getaudiolayer.html" class="method-link">GetAudioLayer</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetAudioLayer</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="audiolayer.html" class="return-type return-class-link">AudioLayer</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-getnextfile.html" class="method-link">GetNextFile</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetNextFile</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-hasmaximumsmartbones.html" class="method-link">HasMaximumSmartBones</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">HasMaximumSmartBones</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-hasmaximumwarplayers.html" class="method-link">HasMaximumWarpLayers</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">HasMaximumWarpLayers</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-importeps.html" class="method-link">ImportEPS</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ImportEPS</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Import an EPS or Adobe Illustrator file into Moho, creating a new vector layer to hold it</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-inserttext-1.html" class="method-link">InsertText</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">InsertText</span><span class="signature-parenthesis">(</span><span class="signature-arguments">text, font, fill, stroke, groupTogether, centerH, lineOffset</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Deprecated. Use the new InsertText method instead.</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-inserttext-2.html" class="method-link">InsertText</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">InsertText</span><span class="signature-parenthesis">(</span><span class="signature-arguments">textParams, lineOffset</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Creates a new text object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-iscopyable.html" class="method-link">IsCopyable</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsCopyable</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-ispasteable.html" class="method-link">IsPasteable</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsPasteable</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-isplaying.html" class="method-link">IsPlaying</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsPlaying</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-ispro.html" class="method-link">IsPro</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsPro</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 10</td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layeras3d.html" class="method-link">LayerAs3D</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAs3D</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="mesh3dlayer.html" class="return-type return-class-link">Mesh3DLayer</a></td>
+                <td>Converts a generic layer object into a 3D layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerasaudio.html" class="method-link">LayerAsAudio</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAsAudio</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="audiolayer.html" class="return-type return-class-link">AudioLayer</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerasbone.html" class="method-link">LayerAsBone</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAsBone</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="bonelayer.html" class="return-type return-class-link">BoneLayer</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerasgroup.html" class="method-link">LayerAsGroup</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAsGroup</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="grouplayer.html" class="return-type return-class-link">GroupLayer</a></td>
+                <td>Converts a generic layer object into a group layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerasimage.html" class="method-link">LayerAsImage</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAsImage</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="imagelayer.html" class="return-type return-class-link">ImageLayer</a></td>
+                <td>Converts a generic layer object into an image layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerasnote.html" class="method-link">LayerAsNote</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAsNote</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="notelayer.html" class="return-type return-class-link">NoteLayer</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerasparticle.html" class="method-link">LayerAsParticle</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAsParticle</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="particlelayer.html" class="return-type return-class-link">ParticleLayer</a></td>
+                <td>Converts a generic layer object into a particle layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerasswitch.html" class="method-link">LayerAsSwitch</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAsSwitch</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="switchlayer.html" class="return-type return-class-link">SwitchLayer</a></td>
+                <td>Converts a generic layer object into a switch layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerasvector.html" class="method-link">LayerAsVector</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayerAsVector</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="meshlayer.html" class="return-type return-class-link">MeshLayer</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerswindowgetsearchcontext.html" class="method-link">LayersWindowGetSearchContext</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayersWindowGetSearchContext</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">LayersWindowSearchContext</span></td>
+                <td>Added in version 12.2</td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerswindowgetsearchcontextvalue.html" class="method-link">LayersWindowGetSearchContextValue</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayersWindowGetSearchContextValue</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Added in version 12.2</td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerswindowsetsearchcontext.html" class="method-link">LayersWindowSetSearchContext</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayersWindowSetSearchContext</span><span class="signature-parenthesis">(</span><span class="signature-arguments">context</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 12.2</td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-layerswindowsetsearchcontextvalue.html" class="method-link">LayersWindowSetSearchContextValue</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LayersWindowSetSearchContextValue</span><span class="signature-parenthesis">(</span><span class="signature-arguments">val</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 12.2</td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-loaddocument.html" class="method-link">LoadDocument</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">LoadDocument</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="mohodoc.html" class="return-type return-class-link">MohoDoc</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-mesh.html" class="method-link">Mesh</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Mesh</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-mesh.html" class="return-type return-class-link">M_Mesh</a></td>
+                <td>Returns the 2D mesh associated with the currently active layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-mesh3d.html" class="method-link">Mesh3D</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Mesh3D</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-mesh3d.html" class="return-type return-class-link">M_Mesh3D</a></td>
+                <td>Returns the 3D mesh object associated with the current layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-newkeyframe.html" class="method-link">NewKeyframe</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">NewKeyframe</span><span class="signature-parenthesis">(</span><span class="signature-arguments">channel</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Tells the timeline window to display a new keyframe in the specified animation channel</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-newshapefillcolor.html" class="method-link">NewShapeFillColor</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">NewShapeFillColor</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="rgb-color.html" class="return-type return-class-link">rgb_color</a></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-newshapelinecolor.html" class="method-link">NewShapeLineColor</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">NewShapeLineColor</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="rgb-color.html" class="return-type return-class-link">rgb_color</a></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-newshapelinewidth.html" class="method-link">NewShapeLineWidth</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">NewShapeLineWidth</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">real</span></td>
+                <td>Returns what the line width would be for a new shape</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-newshapeproperties.html" class="method-link">NewShapeProperties</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">NewShapeProperties</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-shape.html" class="return-type return-class-link">M_Shape</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-noisevector.html" class="method-link">NoiseVector</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">NoiseVector</span><span class="signature-parenthesis">(</span><span class="signature-arguments">pos, amp, freq</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="vector3.html" class="return-type return-class-link">Vector3</a></td>
+                <td>Generates a semi-random vector</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-openposerpalette.html" class="method-link">OpenPoserPalette</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">OpenPoserPalette</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-parentskeleton.html" class="method-link">ParentSkeleton</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ParentSkeleton</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-skeleton.html" class="return-type return-class-link">M_Skeleton</a></td>
+                <td>Returns the skeleton object associated with the parent layer of the currently selected layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-paste.html" class="method-link">Paste</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Paste</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Basically the same as pressing Ctrl+V</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-pastealternate.html" class="method-link">PasteAlternate</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PasteAlternate</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-pickstyleproperties.html" class="method-link">PickStyleProperties</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickStyleProperties</span><span class="signature-parenthesis">(</span><span class="signature-arguments">fromShape, skipFill, skipLine</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-pixeltodoc.html" class="method-link">PixelToDoc</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PixelToDoc</span><span class="signature-parenthesis">(</span><span class="signature-arguments">pixel</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">real</span></td>
+                <td>When the user specifies things like line width, blur radius, and shadow offset in Moho, they enter a value in pixels</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-placelayerbehindanother.html" class="method-link">PlaceLayerBehindAnother</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PlaceLayerBehindAnother</span><span class="signature-parenthesis">(</span><span class="signature-arguments">moveLayer, behindThis</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Moves one layer behind (or below) another in the layer ordering</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-placelayeringroup.html" class="method-link">PlaceLayerInGroup</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PlaceLayerInGroup</span><span class="signature-parenthesis">(</span><span class="signature-arguments">child, group, top, isUndoable</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Moves a layer into a group</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-play.html" class="method-link">Play</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Play</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 14.5</td>
+                <td class="version-td">14.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-presentfile.html" class="method-link">PresentFile</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PresentFile</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Open file in the default app, or display it in the Finder/Explorer, etc.</td>
+                <td class="version-td">14.4</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-purgetracingimage.html" class="method-link">PurgeTracingImage</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PurgeTracingImage</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-pushstyleproperties.html" class="method-link">PushStyleProperties</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PushStyleProperties</span><span class="signature-parenthesis">(</span><span class="signature-arguments">toShape, skipFill, skipLine</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-quit.html" class="method-link">Quit</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Quit</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-restoretracingimage.html" class="method-link">RestoreTracingImage</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">RestoreTracingImage</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-savetracingimage.html" class="method-link">SaveTracingImage</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SaveTracingImage</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-secondarydrawingmesh.html" class="method-link">SecondaryDrawingMesh</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SecondaryDrawingMesh</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-mesh.html" class="return-type return-class-link">M_Mesh</a></td>
+                <td>If exactly two layers are selected, and they're both vector layers (or FBF), the second mesh is returned here. Might return NULL. Used by paint bucket as a reference. Added in version 14.5</td>
+                <td class="version-td">14.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-selectedshape.html" class="method-link">SelectedShape</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SelectedShape</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-shape.html" class="return-type return-class-link">M_Shape</a></td>
+                <td>Returns the first selected shape, but starting in version 10 there may be multiple selected shapes. (This method added in version 10)</td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-setcurframe.html" class="method-link">SetCurFrame</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetCurFrame</span><span class="signature-parenthesis">(</span><span class="signature-arguments">frame, outAccess, enableBoneDynamics</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Set the current frame (time)</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-setnewshapelinewidth.html" class="method-link">SetNewShapeLineWidth</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetNewShapeLineWidth</span><span class="signature-parenthesis">(</span><span class="signature-arguments">width</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-setsellayer.html" class="method-link">SetSelLayer</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetSelLayer</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer, multiSelect, allowDeselect</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Changes which layer is selected in the Layers window</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-showlayerinlayerspalette.html" class="method-link">ShowLayerInLayersPalette</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ShowLayerInLayersPalette</span><span class="signature-parenthesis">(</span><span class="signature-arguments">layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-skeleton.html" class="method-link">Skeleton</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Skeleton</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-skeleton.html" class="return-type return-class-link">M_Skeleton</a></td>
+                <td>Returns the skeleton object associated with the current layer</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-snaptogrid.html" class="method-link">SnapToGrid</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SnapToGrid</span><span class="signature-parenthesis">(</span><span class="signature-arguments">v</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Takes a vector position and "snaps" it to the nearest grid intersection</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-stop.html" class="method-link">Stop</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Stop</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 14.5</td>
+                <td class="version-td">14.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-tracewhitepixels.html" class="method-link">TraceWhitePixels</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">TraceWhitePixels</span><span class="signature-parenthesis">(</span><span class="signature-arguments">frame, gapFilling</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Added in version 10</td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-updatebonepointselection.html" class="method-link">UpdateBonePointSelection</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">UpdateBonePointSelection</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Selects the points that are bound to the currently selected bone</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-updateselectedchannels.html" class="method-link">UpdateSelectedChannels</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">UpdateSelectedChannels</span><span class="signature-parenthesis">(</span><span class="signature-arguments">syncPointsAndShapes</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Updates the display of "selected" channels in the timeline</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-updateui.html" class="method-link">UpdateUI</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">UpdateUI</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Force the user interface to redraw itself</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-userappdir.html" class="method-link">UserAppDir</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">UserAppDir</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-usercontentdir.html" class="method-link">UserContentDir</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">UserContentDir</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>The path to the directory structure that holds User Content.</td>
+                <td class="version-td">13.5.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-userprefsdir.html" class="method-link">UserPrefsDir</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">UserPrefsDir</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td></td>
+                <td class="version-td">13.5.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/scriptinterface-userprefsfile.html" class="method-link">UserPrefsFile</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">UserPrefsFile</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td></td>
+                <td class="version-td">13.5.2</td>
+            </tr>
+            </tbody>
+</table>
+        
+        <h2><span id="class_properties"></span>Properties of <span class="class-name">ScriptInterface</span>:</h2>
+<table class="properties-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Type</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">document</td>
+                <td><a href="mohodoc.html" class="data-type property-class-link">MohoDoc</a></td>
+                <td>The current document object open in Moho                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">drawingFrame</td>
+                <td><span class="data-type">int32</span></td>
+                <td>Added in version 11                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">drawingLayer</td>
+                <td><a href="moholayer.html" class="data-type property-class-link">MohoLayer</a></td>
+                <td>Added in version 11. This is the vector layer where drawn paths / shapes will be placed and, especially when using frame-by-frame, is not necessarily the layer that is shown as active in the Layers window                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">drawingLayerFrame</td>
+                <td><span class="data-type">int32</span></td>
+                <td>Added in version 11                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">frame</td>
+                <td><span class="data-type">int32</span></td>
+                <td>The current frame in the timeline                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">gridOn</td>
+                <td><span class="data-type">bool</span></td>
+                <td>True if the grid is turned on in the editing view, otherwise false                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">gridSize</td>
+                <td><span class="data-type">real</span></td>
+                <td>The size of one grid unit                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">layer</td>
+                <td><a href="moholayer.html" class="data-type property-class-link">MohoLayer</a></td>
+                <td>The currently selected layer in the Layers window                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">layerFrame</td>
+                <td><span class="data-type">int32</span></td>
+                <td>The frame relative to the start of the currently active layer (if it has not been moved in the sequencer, this will be the same as the timeline frame)                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">view</td>
+                <td><a href="mohoview.html" class="data-type property-class-link">MohoView</a></td>
+                <td>The editing view                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>
+        
+
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="../about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="../help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="../moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="../moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

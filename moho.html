@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>duo · scripting no moho pro</title>
+  <meta name="description" content="Documentação de scripting em Lua para o Moho Pro: módulos LM, LM.GUI e MOHO, classes, métodos e snippets.">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/feather-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="duo, ir para o início">duo<span class="wordmark-dot"></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Seções do guia">
+      <a href="index.html#narrativa">narrativa</a>
+      <a href="index.html#identidade">identidade</a>
+      <a href="index.html#cores">cores</a>
+      <a href="index.html#tipografia">tipografia</a>
+      <a href="index.html#ilustracao">ilustração</a>
+      <a href="moho.html" class="is-active">moho</a>
+      <a href="index.html#galeria">galeria</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">github ↗</a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero hero--moho" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>documentação · moho pro</p>
+        <h1 class="hero-title">scripting no <span class="hero-duo">moho</span>.</h1>
+        <p class="hero-sub">Todo o material do mohoscripting.com agora vive dentro do repo duo: os três módulos, 91 classes, 1.346 métodos e snippets de código, com catálogo pesquisável.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo">explorar o catálogo</a>
+          <a class="btn btn-ghost" href="moho/index.htm">abrir os docs originais</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>91</strong><span>classes</span></li>
+          <li><strong>1346</strong><span>métodos</span></li>
+          <li><strong>11</strong><span>snippets</span></li>
+          <li><strong>26</strong><span>versões do moho</span></li>
+        </ul>
+      </div>
+      <div class="moho-code-card" aria-label="Exemplo mínimo de script em Lua">
+        <div class="code-card-bar"><span>MS_MeuScript.lua</span><span>lua</span></div>
+        <pre><code><span class="c-com">-- pfx = prefixo de 2–3 letras do autor</span>
+MS_MeuScript = {}
+
+<span class="c-key">function</span> MS_MeuScript:<span class="c-fn">Name</span>()
+    <span class="c-key">return</span> <span class="c-str">"Meu Script"</span>
+<span class="c-key">end</span>
+
+<span class="c-key">function</span> MS_MeuScript:<span class="c-fn">UILabel</span>()
+    <span class="c-key">return</span> <span class="c-str">"meu script"</span>
+<span class="c-key">end</span>
+
+<span class="c-key">function</span> MS_MeuScript:<span class="c-fn">Run</span>(moho, view)
+    <span class="c-key">local</span> layer = moho.layer
+    <span class="c-key">if</span> layer == <span class="c-key">nil</span> <span class="c-key">then return end</span>
+    <span class="c-fn">print</span>(<span class="c-str">"camada: "</span> .. layer:<span class="c-fn">Name</span>())
+<span class="c-key">end</span></code></pre>
+        <div class="code-card-foot">estrutura baseada em <a href="moho/script_structure.html">script_structure</a> · funções que o Moho procura</div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>lm · lm.gui · moho · classes · métodos · snippets · canais · versões · lm · lm.gui · moho · classes · métodos · snippets · canais · versões · </span><span>lm · lm.gui · moho · classes · métodos · snippets · canais · versões · lm · lm.gui · moho · classes · métodos · snippets · canais · versões · </span>
+      </div>
+    </div>
+
+    <!-- ============ MÓDULOS ============ -->
+    <section class="section" id="modulos">
+      <header class="section-head">
+        <p class="section-index">01 / os três módulos</p>
+        <h2>lm · lm.gui · moho</h2>
+        <p class="section-lead">A interface de scripting do Moho (Anime Studio) é dividida em três módulos. Cada script pode usar todos eles.</p>
+      </header>
+
+      <div class="principle-grid">
+        <article class="principle principle--lm">
+          <h3>lm</h3>
+          <p>O módulo de nível mais baixo: objetos muito básicos como vetores, cores, matemática, matrizes, strings, pontos e retângulos.</p>
+          <p class="principle-meta"><a href="moho/modules/lm.html">ver módulo LM →</a></p>
+        </article>
+        <article class="principle principle--gui">
+          <h3>lm.gui</h3>
+          <p>Módulo de interface de usuário construído sobre a biblioteca multiplataforma do Moho. Serve para montar diálogos e interfaces customizadas de botões.</p>
+          <p class="principle-meta"><a href="moho/modules/lm-gui.html">ver módulo LM.GUI →</a></p>
+        </article>
+        <article class="principle principle--moho">
+          <h3>moho</h3>
+          <p>Interface direta com o Moho: os objetos e funções deste módulo criam e manipulam camadas, arte vetorial, sistemas de ossos e muito mais.</p>
+          <p class="principle-meta"><a href="moho/modules/moho.html">ver módulo MOHO →</a></p>
+        </article>
+      </div>
+
+      <div class="rule-card rule-card--wide rule-card--note">
+        <h3>lua 5.2 ou 5.4?</h3>
+        <p>O Moho 14 usa Lua 5.4; versões anteriores (12 até 13.5.x) usam Lua 5.2. Se o script só usa funções presentes e inalteradas nas duas versões, não precisa de cuidado extra. Ao declarar objetos do Moho, sempre use <code>local</code>: <code>local vec = LM.Vector2:new_local()</code>.</p>
+      </div>
+    </section>
+
+    <!-- ============ COMECE POR AQUI ============ -->
+    <section class="section section--tint" id="comece">
+      <header class="section-head">
+        <p class="section-index">02 / comece por aqui</p>
+        <h2>o mapa da documentação</h2>
+        <p class="section-lead">Os capítulos essenciais do guia original, linkados direto para a versão preservada em <code>moho/</code>.</p>
+      </header>
+
+      <div class="quick-grid">
+        <a class="quick-card" href="moho/introduction.html"><span>introdução</span><small>o que é scripting no Moho, em Lua</small></a>
+        <a class="quick-card" href="moho/script_structure.html"><span>estrutura de script</span><small>as funções que o Moho procura</small></a>
+        <a class="quick-card" href="moho/scripting-conventions.html"><span>convenções</span><small>como escrever código legível</small></a>
+        <a class="quick-card" href="moho/channel_codes.html"><span>códigos de canais</span><small>constantes de canais e tipos de camada</small></a>
+        <a class="quick-card" href="moho/lm_utilities.html"><span>utilitários LM</span><small>funções auxiliares prontas</small></a>
+        <a class="quick-card" href="moho/code_snippets.html"><span>snippets de código</span><small>trechos prontos para copiar</small></a>
+      </div>
+    </section>
+
+    <!-- ============ CATÁLOGO ============ -->
+    <section class="section" id="catalogo">
+      <header class="section-head">
+        <p class="section-index">03 / catálogo</p>
+        <h2>busque na documentação</h2>
+        <p class="section-lead">Filtre classes, métodos e snippets. Cada link abre a página original preservada dentro de <code>moho/</code>.</p>
+      </header>
+
+      <div class="moho-search">
+        <label class="sr-only" for="moho-search">Buscar na documentação do Moho</label>
+        <input id="moho-search" type="search" placeholder="buscar classe, método ou snippet…" autocomplete="off" spellcheck="false">
+        <span id="moho-search-count" aria-live="polite">91 classes · 1346 métodos</span>
+      </div>
+
+      <div class="moho-catalog-layout">
+        <div class="moho-catalog-main">
+          <h3 class="catalog-title">classes <span id="classes-count"></span></h3>
+          <div class="class-grid" id="classes-grid"></div>
+
+          <h3 class="catalog-title">métodos <span id="methods-count"></span></h3>
+          <div class="methods-list" id="methods-list"></div>
+        </div>
+
+        <aside class="moho-catalog-side">
+          <h3 class="catalog-title">snippets</h3>
+          <ul class="catalog-links" id="snippets-list"></ul>
+          <h3 class="catalog-title">módulos</h3>
+          <ul class="catalog-links" id="modules-list"></ul>
+          <h3 class="catalog-title">temas</h3>
+          <ul class="catalog-links" id="tags-list"></ul>
+          <h3 class="catalog-title">versões do moho</h3>
+          <ul class="catalog-links" id="versions-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section section--tint" id="docs">
+      <div class="moho-cta">
+        <div>
+          <p class="section-index">04 / docs completos</p>
+          <h2>o site original, inteiro, offline</h2>
+          <p>O espelho completo do mohoscripting.com está preservado em <code>moho/</code>: navegação, estilos, imagens e todas as páginas de classes, métodos, módulos, snippets, temas e versões. Funciona direto do repo, sem internet.</p>
+        </div>
+        <a class="btn btn-primary" href="moho/index.htm">abrir a documentação →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <p class="footer-word">duo</p>
+        <p class="footer-note">guia de design · feito com a Feather Bold<br>e uma quantidade saudável de cor.</p>
+      </div>
+      <img class="footer-flower" src="assets/svg/flor.svg" alt="" width="120" height="120">
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="index.html">voltar ao guia</a>
+        <a href="moho/index.htm">docs do moho</a>
+        <a href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">repositório</a>
+      </nav>
+    </div>
+    <p class="footer-fine">© 2026 duo · documentação de scripting do Moho Pro preservada de mohoscripting.com (Stan Zuliy) · tipografia Feather Bold.</p>
+  </footer>
+
+  <script src="js/moho-data.js"></script>
+  <script src="js/moho.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

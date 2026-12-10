@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="MohoDoc:Width - MohoScripting.com">
+    <meta property="og:description" content="Returns the pixel width of the final rendered output">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="../site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="../css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/trongate.css">
+    <link rel="stylesheet" href="../css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="../css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="../css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="../ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/functions.js"></script>
+    <script src="../js/mohoscripting.js"></script>
+    <script src="../js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="../gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="../js/ga4.js"></script>    <title>MohoDoc:Width - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="../index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="../users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="../introduction.html">Introduction</a>
+                    <a href="../script_structure.html">Script Structure</a>
+                    <a href="../channel_codes.html">Channel Codes</a>
+                    <a href="../code_snippets.html">Code Snippets</a>
+                    <a href="../lm_utilities.html">LM Utilities</a>
+                    <a href="../scripting-conventions.html">Scripting Conventions</a>
+                    <a href="../new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="../modules/lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../classes/bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="../classes/colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="../classes/colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="../classes/hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="../classes/math.html">Math</a></li>
+                                                        <li class="class-link"><a href="../classes/matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="../classes/point.html">Point</a></li>
+                                                        <li class="class-link"><a href="../classes/rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="../classes/rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="../classes/stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="../classes/string.html">String</a></li>
+                                                        <li class="class-link"><a href="../classes/vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="../classes/vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../classes/lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../classes/animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="../classes/animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="../classes/animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="../classes/animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="../classes/animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="../classes/animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="../classes/animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="../classes/audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="../classes/interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="../classes/keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="../classes/layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="../classes/lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="../classes/mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="../classes/meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link selected"><a href="../classes/mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="../classes/mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="../classes/moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="../classes/moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="../classes/moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="../classes/moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="../classes/mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="../classes/mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="../classes/mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="../classes/mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="../classes/m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="../classes/m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="../classes/m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="../classes/m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="../classes/m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="../classes/m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="../classes/m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="../classes/m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="../classes/m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="../classes/m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="../classes/m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="../classes/m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="../classes/notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="../classes/scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="../classes/scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="../classes/scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="../classes/switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="../classes/trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="../classes/xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="../site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1><div class="full-method-signature"><span class="method-parent-name">MohoDoc</span><span class="method-separator">:</span><span class="method-signature-large" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="method-name">Width</span><span class="method-signature-parenthesis">(</span><span class="method-signature-parenthesis">)</span></span></div></h1>
+<div class="version-div">Version added: <span class="version-number">before 9.5</span></div>
+
+<div>Returns the pixel width of the final rendered output</div>
+
+
+<div class="method-returns-wrapper"><h4>Return value:</h4><div class="method-returns-div"><div class="method-return-div"><span class="return-data-type"><span class="return-type">int32</span></span><span class="method-return-description"> pixel width of the final rendered output</span></div></div></div>
+<div>Returns the pixel width of the final rendered output.</div>
+
+
+    <div class="method-search-results">
+                <script>window.__SEARCH_TERM__ = 'Width';</script>
+        <h2>Search results</h2>
+        <h3>Usage of 'Width' is found in the following scripts:</h3>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/ae_replace_psd/original-edition" target="_blank">Replace PSD (Original Edition)</a>                by <b>A.Evseeva</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/11" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/ae_curve_exposure/original-edition" target="_blank">Tweak for Curve Exposure (Original Edition)</a>                by <b>A.Evseeva</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/13" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/lm_transform_layer_modified/original-edition" target="_blank">Modified LM Transform Layer (Original Edition)</a>                by <b>Stan</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/24" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/ae_transform_points/original-edition" target="_blank">AE Transform points and curvature (Original Edition)</a>                by <b>A.Evseeva</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/48" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/ae_transform_bone/original-edition" target="_blank">Modified transform bone tool (Original Edition)</a>                by <b>A.Evseeva</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/53" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/ae_zoom_selection/original-edition" target="_blank">Zoom selection (Original Edition)</a>                by <b>A.Evseeva</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/58" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/mr_guides/original-edition" target="_blank">MR Guides (Original Edition)</a>                by <b>eugenebabich</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/63" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/ss_curve_exposure/original-edition" target="_blank">SS - Curve Exposure+  Change Anchor Point of Curve (Original Edition)</a>                by <b>simplsam</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/64" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/ss_ae_camera_export/original-edition" target="_blank">SS - After Effects Camera Export (Original Edition)</a>                by <b>simplsam</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/73" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+                    <div class="method-search-result"><a href="https://mohoscripts.com/script/am_create_limb/original-edition" target="_blank">Create Limb (Original Edition)</a>                by <b>Danfield</b>
+                <a onclick="return false;" class="view-code" mx-get="script_previews/view_body/75" mx-after-swap="highlightSearchTerm" mx-build-modal='{
+                        "id": "code-modal",
+                        "width": "80%"						
+                    }' href="#">View Code</a>
+            </div>
+            </div>
+
+<div class="related-methods-wrapper">
+        </div>
+
+<a class="back-to-parent-link" href="../classes/mohodoc.html"><< Back to <b>MohoDoc</b></a>
+
+
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="../about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="../help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="../moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="../moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,440 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Script Structure - MohoScripting.com">
+    <meta property="og:description" content="Script Structure for menu or tool scripts
+functions available to a script
+
+*pfx = two or three letter script prefix (usually the initials of the script creator)
+
+pfx_Script...">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/trongate.css">
+    <link rel="stylesheet" href="css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/functions.js"></script>
+    <script src="js/mohoscripting.js"></script>
+    <script src="js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="js/ga4.js"></script>    <title>Script Structure - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="introduction.html">Introduction</a>
+                    <a href="script_structure.html" class="selected">Script Structure</a>
+                    <a href="channel_codes.html">Channel Codes</a>
+                    <a href="code_snippets.html">Code Snippets</a>
+                    <a href="lm_utilities.html">LM Utilities</a>
+                    <a href="scripting-conventions.html">Scripting Conventions</a>
+                    <a href="new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="modules/lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="classes/colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="classes/colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="classes/hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="classes/math.html">Math</a></li>
+                                                        <li class="class-link"><a href="classes/matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="classes/point.html">Point</a></li>
+                                                        <li class="class-link"><a href="classes/rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="classes/rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="classes/stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="classes/string.html">String</a></li>
+                                                        <li class="class-link"><a href="classes/vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="classes/vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="modules/lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="classes/lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="classes/lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="classes/lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="classes/lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="classes/lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="classes/lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="classes/lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="classes/lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="classes/lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="classes/lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="classes/lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="classes/lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="classes/lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="classes/lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="classes/lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="classes/lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="classes/lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="classes/lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="classes/lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="classes/lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="classes/lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="modules/moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="classes/animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="classes/animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="classes/animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="classes/animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="classes/animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="classes/animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="classes/audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="classes/bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="classes/grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="classes/imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="classes/inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="classes/interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="classes/keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="classes/layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="classes/lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="classes/lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="classes/lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="classes/mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="classes/mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="classes/meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="classes/mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="classes/mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="classes/moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="classes/mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="classes/mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="classes/mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="classes/mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="classes/m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="classes/m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="classes/m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="classes/m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="classes/m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="classes/m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="classes/m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="classes/m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="classes/m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="classes/notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="classes/particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="classes/poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="classes/scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="classes/scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="classes/scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="classes/switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="classes/trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="classes/xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1>Script Structure for menu or tool scripts</h1><br>
+<h2>functions available to a script</h2><br>
+<br>
+*pfx = two or three letter script prefix (usually the initials of the script creator)<br>
+<br>
+pfx_ScriptName:<b>Name()</b> 	return String - script "long name" - called when the user opens the "Help > About Scripts" menu<br>
+<br>
+pfx_ScriptName:<b>Version()</b>	return String - script version identifier<br>
+<br>
+pfx_ScriptName:<b>Description()</b>	return string - long description<br>
+<br>
+pfx_ScriptName:<b>BeginnerDescription()</b> return string - a description when beginner mode is on <br>
+<br>
+pfx_ScriptName:<b>BeginnerDisabledDescription()</b> return string <br>
+<br>
+pfx_ScriptName:<b>Creator()</b> 	return string - author's name / designation / affiliation <br>
+<br>
+pfx_ScriptName:<b>UILabel() </b>	return string - Label shown in the UI (menu or tool bar) - called by Moho when (setting up a menu?)<br>
+<br>
+pfx_ScriptName:<b>ColorizeIcon()</b>   return bool - true = use the Moho 12 UI colorisation<br>
+<br>
+pfx_ScriptName:<b>Run(moho, view)</b> - called when button or menu script is activated<br>
+<br>
+pfx_ScriptName:<b>IsRelevant(moho)</b> - called when tool is changed and moving in/out of frame zero. Note that if  IsRelevant returns "false" then other routines, especially IsEnabled, are not executed. (The icon for tool that is "not relevant" is not shown in the tools palette.)<br>
+<br>
+pfx_ScriptName:<b>IsEnabled(moho)</b> - called when tool is changed and moving in/out of frame zero. The icon for a tool that is "not enabled" is dimmed in the tool palette.)<br>
+<br>
+pfx_ScriptName:<b>:HideConstructionCurves(moho)</b> - return bool - true means hide the Construction Curves<br>
+<br>
+pfx_ScriptName:<b>SupportsGPUMode(moho)</b> - return bool - true means allow use of the GPU (if it is enabled within Moho)<br>
+<br>
+pfx_ScriptName:<b>OnMouseDown(moho, mouseEvent)</b> - called when mouse left-click is pressed<br>
+<br>
+pfx_ScriptName:<b>OnMouseMoved(moho, mouseEvent)</b> - called when mouse is moved while holding left button<br>
+<br>
+pfx_ScriptName:<b>OnMouseUp(moho, mouseEvent)</b> - called when mouse left-click is released<br>
+<br>
+pfx_ScriptName:<b>OnKeyDown(moho, keyEvent)</b> - called when keyboard key is pressed - see <a href="modules/LM.GUI.html#key-codes">key codes constants</a><br>
+<br>
+pfx_ScriptName:<b>OnKeyUp(moho, keyEvent)</b> - called when keyboard key is released<br>
+<br>
+pfx_ScriptName:<b>NonDragMouseMove()</b> -  return bool (return true to have "MouseMoved()" called even if the mouse button is not down) -  called at script activation<br>
+<br>
+pfx_ScriptName:<b>SavePrefs(prefs)</b> return void - prefs: see class <a href="classes/scriptprefs.html" class="class-link">ScriptPrefs</a> - this typically does many prefs:Setxxx -  called by Moho when (a different script is started?). The data is saved in a "user settings" file, stored in the AppData directory. e.g. \AppData\Roaming\Lost Marble\Moho Pro\13\Moho Pro13.user.settings <br>
+<br>
+pfx_ScriptName:<b>LoadPrefs(prefs)</b> -  called at script activation<br>
+<br>
+pfx_ScriptName:<b>ResetPrefs()</b> -  called when the reset tool or reset all tools button is pressed. The script needs to reset its variables (?? moho does not do this automatically)<br>
+<br>
+pfx_ScriptName:<b>OnInputDeviceEvent(moho, InputDeviceEvent)</b> -  called when an event on a connected device (e.g. tablet) occurs -  not wholly clear to me if this is "any" input device (i.e. it's "pass through" by Moho) or just ones that moho will trap and pre-process (this seems more probable)<br>
+<br>
+pfx_ScriptName:<b>DrawMe(moho, view)</b> <br>
+<br>
+pfx_ScriptName:<b>DoLayout(moho, layout)</b> <br>
+<br>
+pfx_ScriptName:<b>HandleMessage(moho, view, msg)</b> <br>
+<br>
+For the dialog methods, see the <a href="classes/lm-simpledialog.html" class="class-link">LM_SimpleDialog</a> class.<br>
+<br>
+There is also a function:  string = MOHO.Localize ("Index string/=Base text")  used in localisation (see below) <br>
+<br>
+<br>
+<h2>Template tool script structure</h2><br>
+the following is an example of a script preamble. The example includes many optional functions. For example, if a script is not intended to support beginner mode calls relevant to beginner mode can be omitted. Similarly, Moho will take default action if any calls such as IsRelevant are omitted.<br>
+<pre><code>ScriptName = &quot;pfx_ScriptName&quot; -- Provide Moho with the name of this script object
+
+pfx_ScriptName = {} -- a table that will be used by Moho
+
+pfx_ScriptName.BASE_STR = nnnn  -- a numeric value that indexes the localisation files. if the script author wishes to provide localisation using Moho [method]135[/method] method, it will be necessary to update the localisation files provided as part of the release 
+
+function pfx_ScriptName:Name()
+	return &quot;text&quot;
+end
+
+function pfx_ScriptName:Version()
+	return &quot;text&quot; -- typically a text string that is of the form nn.n
+end
+
+function pfx_ScriptName:IsBeginnerScript()
+	return Boolean 
+end
+
+function pfx_ScriptName:Description()
+	return &quot;text&quot;
+end
+
+function pfx_ScriptName:BeginnerDescription()
+	return &quot;text&quot;
+end
+
+function pfx_ScriptName:BeginnerDisabledDescription()
+	return &quot;text&quot;
+end
+
+function pfx_ScriptName:Creator()
+	return &quot;text&quot;
+end
+
+function pfx_ScriptName:UILabel()
+	return &quot;text&quot;
+end
+
+function pfx_ScriptName:IsRelevant(moho)
+--     code to determine if the tool is relevant or not (i.e. will it appear in the tools window at all?)
+	return Boolean 
+end
+
+function pfx_ScriptName:IsEnabled(moho)
+--     code to determine if enabled (i.e. will the tool be active)  or not  (i.e. inactive with its icon greyed out)
+	return Boolean 
+end
+
+function pfx_ScriptName:SavePrefs(prefs)
+-- code to save variables between activations of the script. e.g. to remember if &quot;autofill&quot; is enabled for shapes that the tool creates e.g. 
+	self.autoFill = prefs:GetBool(&quot;pfx_ScriptName.autoFill&quot;, true)
+end
+
+function pfx_ScriptName:LoadPrefs(prefs)
+--   code to load variables
+	prefs:SetBool(&quot;pfx_ScriptName.autoFill&quot;, self.autoFill)
+end
+
+function pfx_ScriptName:ResetPrefs() 
+-- set variables to a default state
+	self.autoFill = true
+end</code></pre><br>
+<br>
+<br>
+After this basic set-up a menu script will have a top-level function<br>
+<pre><code>function pfx_ScriptName:Run(moho)
+--	code
+end</code></pre><br>
+<br>
+and a tool script will have a basic structure that is based on input device events - for example<br>
+<pre><code>function pfx_ScriptName:OnMouseDown(moho, mouseEvent)
+-- 	code
+end
+
+function pfx_ScriptName:OnMouseMoved(moho, mouseEvent)
+--	code
+end
+
+function pfx_ScriptName:OnMouseUp(moho, mouseEvent)
+--	code
+end</code></pre><br>
+<br>
+Both may need to set up a user dialogue:<br>
+<pre><code>function pfx_ScriptName:DoLayout(moho, layout)
+--	code
+end
+function pfx_ScriptName:HandleMessage(moho, view, msg)
+--	code
+end</code></pre><br>
+<br>
+Also see <a href="classes/lm-simpledialog.html" class="class-link">LM_SimpleDialog</a><br>
+<br>
+<br>
+<br>
+<h1>Script Structure for embedded (layer) scripts</h1><br>
+<br>
+Embedded scripts run whenever Moho refreshes the display - typically when you interact with the interface - and so can be run many times on each frame.<br>
+<br>
+An embedded script <b>must</b> have a top level function named <b>LayerScript</b>:<br>
+<br>
+<pre><code>function LayerScript(moho)
+   -- layer script code
+end</code></pre><br>
+<br>
+It is possible to include code in the layer script to check if the code has already executed without the frame having changed but this is often not necessary. The following gives an example of how to do this.<br>
+<br>
+<pre><code>function LayerScript(moho)
+	if type (HS_lastF) == &quot;nil&quot; then 
+		HS_lastF, HS_lastLF, HS_lastDF, HS_lastDLF = -1,0,0,0
+	end
+	local F, LF, DF, DLF
+	F, LF, DF, DLF = moho.frame, moho.layerFrame, moho.drawingFrame, moho.drawinglayerFrame
+	if not (HS_lastF == F and HS_lastLF == LF and HS_lastDF == DF and HS_lastDLF == DLF) then
+		print (F, &quot; &quot;, LF, &quot; &quot;, DF, &quot; &quot;, DLF)
+	end
+	HS_lastF, HS_lastLF, HS_lastDF, HS_lastDLF = F, LF, DF, DLF
+end</code></pre><br>
+Notice that variables to be preserved across invocations of the layer script need to be Global (and therefore follow global variable naming conventions). To check if a variable has been defined one approach is to see if it is of type "nil".<br>
+<br>
+The above code prints out the various "frame" numbers once on each selected frame.<br>
+<br>
+(timeline) Frame 0 (moho.frame) is a special case where some initialisation may be necessary and/or no "animation" (e.g. changing bone or point position) is required.<br>
+<br>
+for example:<br>
+<br>
+<pre><code>function LayerScript(moho)
+	if moho.frame == 0 then
+--	   do initialisation
+		return true
+	end
+--	do script body 
+end</code></pre><br>
+<br>
+Note that in the above example both initialisation and the code body may run many times without the timeline frame changing. This is particularly the case if onion-skins are enabled as onion-skinning needs to obtain the state of the vectors in all the "before" and "after" frames - so a layerscript will be invoked several times on different frames even though the actual timeline frame has not changed.
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

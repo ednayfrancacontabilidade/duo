@@ -1,0 +1,224 @@
+* { margin: 0; padding: 0; }
+body { font-family: Tahoma, Arial, sans-serif; }
+#main { width: 960px; margin: 0 auto; padding-bottom: 100px; }
+/* #main > div { position:relative; z-index: 0; } */
+/* custom radio-button https://www.w3schools.com/howto/howto_css_custom_checkbox.asp */
+.radio-container { display: inline-block; position: relative; padding-left: 35px; margin-bottom: 12px; cursor: pointer; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; margin-right: 30px; }
+.radio-container input { position: absolute; opacity: 0; cursor: pointer; }
+.radio-checkmark { position: absolute; top: 0; left: 0; height: 25px; width: 25px; background-color: #c7c7c7; border-radius: 50%; /* border: 1px solid #969696; */ }
+.radio-container:hover input ~ .radio-checkmark { background-color: #eee; }
+.radio-container input:checked ~ .radio-checkmark { background-color: #4545a2; }
+.radio-checkmark:after { content: ""; position: absolute; display: none; }
+.radio-container input:checked ~ .radio-checkmark:after { display: block; }
+.radio-container .radio-checkmark:after { top: 9px; left: 9px; width: 8px; height: 8px; border-radius: 50%; background-color: #FFF; }
+.checkbox-container { display: inline-block; position: relative; padding-left: 35px; margin-bottom: 12px; cursor: pointer; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; margin-right: 30px; }
+.checkbox-container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; }
+.checkbox-checkmark { position: absolute; top: 0; left: 0; height: 18px; width: 18px; background-color: #c7c7c7;  border: 1px solid #969696; border-radius: 3px; }
+.checkbox-container:hover input ~ .checkbox-checkmark { background-color: #eee; }
+.checkbox-container input:checked ~ .checkbox-checkmark { background-color: #4545a2; }
+.checkbox-checkmark:after { content: ""; position: absolute; display: none; }
+.checkbox-container input:checked ~ .checkbox-checkmark:after { display: block; }
+.checkbox-container .checkbox-checkmark:after { left: 5px; top: 1px; width: 5px; height: 10px; border: solid #FFF; border-width: 0 3px 3px 0; -webkit-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); }
+.radio-container span, .checkbox-container span { font: bold 17px var(--font-family-h1); } 
+.radio-container.disabled span, .checkbox-container.disabled span{ color: #aaaaaa; }
+
+.checkboxes-div { display: grid; grid-template-columns: 25% 25% 25% 25%; border-bottom: 1px solid #ddd; }
+
+#general_info table  { width: 100%; border-collapse: collapse; }
+#general_info table td { padding: 4px; vertical-align:top; font: bold 14px var(--font-family-h1); }
+#general_info table td:nth-child(1) { width: 90px; text-align:right; }
+#general_info table td:nth-child(2) { width: 250px; }
+#general_info table td:nth-child(3) { width: 100px; text-align:right; }
+#general_info table td:nth-child(4) { padding: 0; }
+#general_info table td textarea { width:100%; height:10em; box-sizing: border-box; }
+#general_info table td input[type=text], #general_info table td textarea { font: 14px "Courier New", Courier, monospace; padding: 4px; }
+#general_info table td input[type=text] { width: 200px; }
+
+
+.gui-settings { position: relative; min-height:400px; }
+.gui-tools { display: inline-flex; }
+#guiToolsPanelHolder, #buttonToolsPanelHolder { top: 0; left: 0; }
+#toolPanelHolder { top: 100px; left: 0; }
+#toolPanel { display: inline-block; padding-bottom: 7px; height: 32px; min-width: 800px; margin-top: 2px; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+#toolProperties, #buttonDialogProperties { top: 0; right: 0; }
+
+#buttonDialogPanelHolder { display:inline-block; top: 100px; left: 0; padding-bottom: 10px; }
+#button_controls { display: none; }
+
+#common_properties { margin-bottom: 20px; }
+#mainDialog{ position:absolute; top:170px; left: 450px; }
+.gui-canvas, .popup-dialog { background-color: #515151; color: #DADADA; padding: 1px 5px; font-size:11px; padding-top:3px; }
+.gui-canvas .cursor { display:hidden; }
+.gui-canvas .cursor:after { color:#ccc; text-align:center; vertical-align:middle; padding:2px; }
+.gui-canvas .horizontal>.cursor:after { content: '〉 Horizontal Block 〉'; }
+.gui-canvas .vertical>.cursor:after { content: '﹀ Vertical Block ﹀'; }
+.gui-canvas ul { list-style-type:none; display:inline-block; padding:0; border: 1px solid #515151; position: relative; }
+/* .gui-canvas li .selection-helper { display: none; position: absolute; top: -16px; right:-1px; height: 12px; width: 60px; padding:2px; font-size: 10px; border:1px solid #ccc; border-bottom:none; } */
+/* .gui-canvas li:hover .selection-helper { display: block; background-color: #755923; } */
+.gui-canvas li { border: 1px solid #515151; }
+.gui-canvas li:hover { border-color: #ccc; }
+.gui-canvas ul.horizontal { margin-left:-2px; }
+.gui-canvas ul.horizontal:last-child { margin-bottom:-2px; }
+.gui-canvas .horizontal>li { display: inline-block; margin: 0 0 0 4px; /* display: table-cell; padding-right: 7px; */ }
+.gui-canvas .vertical>li { display: block; }
+.gui-canvas .element-button .button { padding: 2px 10px; margin: 2px; }
+/* .gui-canvas .vertical>.element-button { padding: 0 0 6px; } */
+.gui-canvas .vertical>li:first-child { /* padding-top: 0 ;*/ margin-top:-2px; }
+.gui-canvas .vertical>li:last-child { /* padding-bottom: 0;*/ margin-bottom:-2px; }
+.gui-canvas .active { background-color: #836834; border-color: #836834; }
+.gui-canvas .active li { background-color: transparent; }
+.gui-canvas .active>.button, .gui-canvas .active>.menu, .gui-canvas .active>.image-button { background-color: #755923 !important; }
+.gui-canvas .active>ul>li .button, .gui-canvas .active>ul>li .menu, .gui-canvas .active>ul>li .image-button { background-color: #755923 !important; }
+/* .gui-canvas .active>ul>li>ul>li.button, .gui-canvas .active>ul>li>ul>li.menu { background-color: #755923 !important; } */
+.gui-canvas .checkbox{ background: url('../images/gui_designer/checkbox_unchecked.png'); }
+.gui-canvas .checkbox.checked{ background: url('../images/gui_designer/checkbox.png'); }
+.gui-canvas .radio-button{ background: url('../images/gui_designer/radio_button_unchecked.png'); }
+.gui-canvas .radio-button.checked{ background: url('../images/gui_designer/radio_button_checked.png'); }
+.gui-canvas .checkbox, .gui-canvas .radio-button { display:inline-block; }
+.gui-canvas .checkbox {  margin-bottom: -2px; margin-right: 4px; width: 13px; height: 13px; }
+.gui-canvas .radio-button { width: 16px; height: 16px;  margin-right: 4px; margin-bottom: -3px; }
+.gui-canvas .image-button { width: 24px; height: 24px; background-color: #333; background-image: url('../images/gui_designer/image-button.png'); }
+
+.gui-canvas .element-checkbox, .gui-canvas .element-radio-button { padding: 7px 2px 6px; }
+.gui-canvas .element-text-control .label:not(:empty) { margin-right: 5px; }
+.gui-canvas .text { display: inline-block; padding:2px 10px 2px 1px; border: 1px solid #333; background-color: #e7e7e7; color: #000; font-size: 12px; }
+
+.gui-canvas .element-dynamic-text { padding: 3px 0; }
+.gui-canvas .element-dynamic-text .label, .gui-canvas .element-dynamic-text .inline-label-edit { margin-top: 2px; }
+.gui-canvas .element-text-control { padding: 4px 0 3px; }
+.gui-canvas .element-menu { padding: 2px 0 3px; }
+.gui-canvas .element-menu .menu { background-color: #404040; min-width: 40px; padding-left:6px; height: 18px; border: 1px solid #262626; display: inline-block; text-align:center; line-height:22px; color: #DADADA; font-size: 11px; overflow:hidden; }
+.gui-canvas .element-menu .menu .label, .gui-canvas .element-menu .menu .inline-label-edit { display: inline-block; position:relative; bottom: 2px; }
+.gui-canvas .element-menu .menu-arrow { display:inline-block; width:19px; height:18px; background-image: url('../images/gui_designer/menu_arrow.png'); float:right; }
+.gui-canvas .element-popup-dialog { padding: 2px 0 3px; }
+.gui-canvas .element-popup-dialog .menu { background-color: #404040; min-width: 40px; padding-left:6px; height: 18px; border: 1px solid #262626; display: inline-block; text-align:center; line-height:22px; color: #DADADA; font-size: 11px; overflow:hidden; }
+.gui-canvas .element-popup-dialog .menu .label, .gui-canvas .element-popup-dialog .menu .inline-label-edit { display: inline-block; position:relative; bottom: 2px; }
+.gui-canvas .element-popup-dialog .menu-arrow { display:inline-block; width:19px; height:18px; background-image: url('../images/gui_designer/menu_arrow.png'); float:right; }
+.gui-canvas .element-padding { padding:3px 0; }
+.gui-canvas .align-center { vertical-align:middle; text-align:center; }
+.gui-canvas .align-top { vertical-align:top; text-align:center; }
+.gui-canvas .align-bottom { vertical-align:bottom; text-align:center; }
+.gui-canvas .align-left { vertical-align:top; text-align:left; }
+.gui-canvas .align-right { vertical-align:middle; text-align:right; }
+.gui-canvas .inline-label-edit-form { display:inline; }
+.gui-canvas .inline-label-edit { font-size:11px; padding: 0 1px; }
+.gui-canvas .label { white-space:pre; font-size:12px; }
+.gui-canvas .element-divider { text-align: center; vertical-align: middle; }
+.gui-canvas .element-divider .divider-rule { border-color: #616161; }
+.gui-canvas .element-divider.vertical .divider-rule { width: 0; height: 90%; display: inline; }
+.gui-canvas .element-divider.horizontal .divider-rule { width: 90%; height: 0; display: block; }
+.gui-canvas .popup-dialog { position: absolute; padding-bottom:5px; }
+#dialogButtons { text-align:right; padding:8px; padding-top: 3px; }
+#dialogButtons .dialog-button, .gui-canvas .button { background-color: #404040; height: 22px; padding:2px 8px; border: 1px solid #262626; display: inline-block; text-align:center; line-height:22px; color: #DADADA; font-size: 11px; }
+#dialogButtons .dialog-button { min-width: 50px; }
+#dialogButtons .dialog-button:first-child { margin-right: 5px; }
+/* .floating-panel { position:absolute; background-color: #515151; border: 3px ridge #ddd; } */
+/* .panel-title { background: #ccc; background: linear-gradient(to right, #0A246A, #A5C9EF); padding: 3px 3px 4px; font-weight: bold; font-size: 11px; color: #EEE; border-bottom: 1px solid #ddd; } */
+.floating-panel, .popup-dialog { position:absolute; z-index: 600; background-color: #515151; box-shadow: 4px 4px 12px 1px rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19); }
+.panel-title { background-color: #68768A; padding: 7px; font: 13px Tahoma, Arial, sans-serif; color: #EFEFEF; }
+.properties-window { width: 320px; color: #DDD; font-family: Tahoma, Arial, sans-serif; }
+.properties-window table { width: 100%; }
+.properties-window td:first-child { font-weight: bold; font-size: 12px; padding-left: 4px; color: #bdbdbd; text-align:left; width:95px; }
+.properties-window td:nth-child(2) { text-align:left; }
+.properties-value { font-size: 14px; white-space: pre-wrap; padding-left: 5px; }
+.propertiesHeader { font-size: 16px; padding: 4px; text-align: center; color: #deb463; }
+.alignmentProperty { margin-left: 0; }
+.properties-window select, .properties-window option, .properties-window input[type=number], .properties-window [contenteditable] { font-family: Tahoma, Arial, sans-serif; background-color: #646464; color: #DADADA; padding: 3px; border: none; outline: none; }
+/* .properties-window [contenteditable], .properties-window select, .properties-window input { background-color: #646464; } */
+.properties-window [contenteditable] { width:205px; min-height:17px; }
+.properties-window [contenteditable]:focus { background-color: #353535; }
+.paddingProperty { width: 40px;}
+.controlsTable { width: 100%; }
+.controlsTable td { width: 50%; }
+.moveButton { width: 100px; height: 24px; margin:0 auto; }
+.deletionControls { min-height: 36px; }
+.moveBack { background-image: url('../images/gui_designer/vertical_arrow.png'); background-position: 0 0; }
+.moveBack:hover { background-position: 0 -24px; }
+.moveBack:active { background-position: 0 -48px; }
+.moveForward { background-image: url('../images/gui_designer/vertical_arrow.png'); background-position: 100px 0; }
+.moveForward:hover { background-position: 100px -24px; }
+.moveForward:active { background-position: 100px -48px; }
+.select-parent-holder { text-align: center; display: none; }
+.select-parent { background-color: #404040; min-width: 50px; height: 22px; padding:2px 8px; border: 1px solid #262626; display: inline-block; text-align:center; line-height:22px; color: #DADADA; font-size: 13px; cursor: pointer; margin-bottom: 10px; }
+
+.result { max-height: 400px; overflow-y:auto; }
+.statistics { font: 11px Arial, Verdana, sans-serif; margin-top:20px; color:#aaa; position: absolute; bottom: 0; display:none; }
+.statistics li { list-style-type: none; display: inline-block; padding: 4px; /* border: 1px solid #ccc; margin-left: -1px; */ }
+#storageBox { display:none; }
+
+.gui-tools .tools-button { width: 48px; height: 48px; border: 1px solid #888; margin: 1px; display: inline-block; background-image: url('../images/gui_designer/tools.png'); }
+.gui-tools .tools-button:hover { background-position-x: -48px; border-color:#AAA; }
+.gui-tools .tools-button:active { background-position-x: -96px; }
+.gui-tools .addVerticalBlock { background-position-y: -48px; }
+.gui-tools .addCheckBox { background-position-y: -96px; }
+.gui-tools .addButton { background-position-y: -144px; }
+.gui-tools .addImageButton { background-position-y: -528px; }
+.gui-tools .addTextControl { background-position-y: -192px; }
+.gui-tools .addDynamicText { background-position-y: -240px; }
+.gui-tools .addRadioButton { background-position-y: -288px; }
+.gui-tools .addMenu { background-position-y: -336px; }
+.gui-tools .addPadding { background-position-y: -384px; }
+.gui-tools .addDivider { background-position-y: -432px; }
+.gui-tools .addPopupDialog { background-position-y: -480px; }
+
+#newScriptButtons { margin-top: 40px; margin-bottom: 220px; }
+
+.shroud { width: 100%; height: 100%; background-color: black; opacity: 0.8; position: fixed; top: 0; left: 0; z-index: 800; }
+.preview { position: fixed; max-width: 90%; height: 90%; top: 20px; left: 50%; z-index: 801; transform: translateX(-50%); display: none; padding: 0; }
+.preview .code { overflow-y: auto; padding: 10px 30px; max-height: 95%; }
+.throbber { z-index: 801; position: fixed; transform: translateX(-50%); left: 50%; top: 50%; }
+
+pre {
+	font-size: 12px;
+}
+.header {
+    padding: 20px;
+    margin-left: -40px;
+    font-size: 28px;
+    font-family: var(--font-family-h1);
+    color: var(--color-h1);
+}
+.header2 {
+    padding: 20px;
+    margin-left: -30px;
+    font-size: 24px;
+    font-family: var(--font-family-h2);
+    color: var(--color-h2);
+}
+tr:nth-child(odd), tr:hover, tr:nth-child(odd):hover {
+    background-color: inherit;
+}
+#general_info td {
+	white-space: nowrap;
+}
+td {
+	border: none;
+	padding: 1px;
+}
+ul {
+	margin: 0;
+}
+
+li {
+	line-height: inherit;
+}
+
+.button {
+	border-radius: 0 !important;
+	font-family: inherit;
+	line-height: inherit
+}
+select, input[type="number"] {
+	font-size: inherit;
+	width: inherit;
+}
+input[type="text"]{
+	border-radius: 0;
+}
+label {
+	margin: inherit;
+}
+label span {
+	color: inherit;
+}
+

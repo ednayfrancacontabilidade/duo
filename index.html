@@ -20,6 +20,7 @@
       <a href="#cores">cores</a>
       <a href="#tipografia">tipografia</a>
       <a href="#ilustracao">ilustração</a>
+      <a href="#moho">moho</a>
       <a href="#galeria">galeria</a>
     </nav>
     <a class="header-cta" href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">github ↗</a>
@@ -544,10 +545,40 @@
       </div>
     </section>
 
-    <!-- ============ 07 GALERIA ============ -->
+    <!-- ============ 07 MOHO ============ -->
+    <section class="section" id="moho">
+      <header class="section-head">
+        <p class="section-index">07 / moho pro</p>
+        <h2>scripting no moho pro</h2>
+        <p class="section-lead">Documentação completa de scripting em Lua para o Moho Pro, agora dentro deste repo: módulos LM, LM.GUI e MOHO, 91 classes, 1.346 métodos e snippets prontos para copiar.</p>
+      </header>
+      <div class="split">
+        <div class="split-art">
+          <div class="moho-code-card">
+            <div class="code-card-bar"><span>duo-script.lua</span><span>lua</span></div>
+            <pre><code><span class="c-key">function</span> DuoScript:<span class="c-fn">Run</span>(moho, view)
+    <span class="c-key">local</span> layer = moho.layer
+    <span class="c-key">if</span> layer == <span class="c-key">nil</span> <span class="c-key">then return end</span>
+    <span class="c-fn">print</span>(<span class="c-str">"camada: "</span> .. layer:<span class="c-fn">Name</span>())
+<span class="c-key">end</span></code></pre>
+          </div>
+        </div>
+        <div class="split-text">
+          <h3>todo o mohoscripting.com, preservado</h3>
+          <p>O espelho completo do site de documentação está em <code>moho/</code>: introdução, estrutura de scripts, convenções, códigos de canais, classes, métodos, módulos, snippets, temas e versões do Moho.</p>
+          <p>O hub do duo adiciona um catálogo pesquisável sobre esse material.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="moho.html">explorar o catálogo</a>
+            <a class="btn btn-ghost" href="moho/index.htm">abrir os docs originais</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 GALERIA ============ -->
     <section class="section" id="galeria">
       <header class="section-head">
-        <p class="section-index">07 / galeria</p>
+        <p class="section-index">08 / galeria</p>
         <h2>as pranchas originais</h2>
         <p class="section-lead">As 58 páginas que deram origem a este guia, preservadas na íntegra. Clique para ampliar e navegue com as setas do teclado.</p>
       </header>
@@ -565,6 +596,7 @@
       <img class="footer-flower" src="assets/svg/flor.svg" alt="" width="120" height="120">
       <nav class="footer-nav" aria-label="Links do rodapé">
         <a href="#inicio">voltar ao topo ↑</a>
+        <a href="moho.html">moho pro</a>
         <a href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">repositório</a>
         <a href="#galeria">prints originais</a>
       </nav>

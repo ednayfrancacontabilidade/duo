@@ -1,0 +1,763 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Class MohoView - MohoScripting.com">
+    <meta property="og:description" content="The MohoView class is a script&#039;s interface to the Moho editing view.">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="../site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="../css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/trongate.css">
+    <link rel="stylesheet" href="../css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="../css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="../css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="../ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/functions.js"></script>
+    <script src="../js/mohoscripting.js"></script>
+    <script src="../js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="../gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="../js/ga4.js"></script>    <title>Class MohoView - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="../index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="../users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="../introduction.html">Introduction</a>
+                    <a href="../script_structure.html">Script Structure</a>
+                    <a href="../channel_codes.html">Channel Codes</a>
+                    <a href="../code_snippets.html">Code Snippets</a>
+                    <a href="../lm_utilities.html">LM Utilities</a>
+                    <a href="../scripting-conventions.html">Scripting Conventions</a>
+                    <a href="../new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="../modules/lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="math.html">Math</a></li>
+                                                        <li class="class-link"><a href="matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="point.html">Point</a></li>
+                                                        <li class="class-link"><a href="rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="string.html">String</a></li>
+                                                        <li class="class-link"><a href="vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link selected"><a href="mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="../site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1 class="module-heading">Class <span class="module-name">MohoView</span></h1>
+<div class="version-div">Version added: <span class="version-number">before 9.5</span></div>
+
+<div class="inheritance-div"><a href="lm-view.html" class="parent-class-link">LM_View</a><span class="inheritance-divider">&gt;</span><span class="current-class-name">MohoView</span></div>
+<div class="module-description">The MohoView class is a script's interface to the Moho editing view.</div>
+
+
+        <h2>Methods of <span class="class-name">MohoView</span>:</h2>
+<table class="methods-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Returns</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-drawme.html" class="method-link">DrawMe</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DrawMe</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Causes the view to completely redraw the current scene</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-drawpreviewshape.html" class="method-link">DrawPreviewShape</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DrawPreviewShape</span><span class="signature-parenthesis">(</span><span class="signature-arguments">fill, outline</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Draws a "preview" shape by evaluating the selected points in the current vector layer as a shape, and drawing it in a highlighted mode</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-floodfillalllayers.html" class="method-link">FloodFillAllLayers</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FloodFillAllLayers</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, gapSize, fillExpansion</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 14.5 with the following note: "Deprecated. The paint bucket now uses FloodFillRaster.".</td>
+                <td class="version-td">14.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-floodfillraster.html" class="method-link">FloodFillRaster</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FloodFillRaster</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, includeConstructionCurves, curveEndExtensionDistance, fillExpansion, allLayers, referenceLayer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 14.5.</td>
+                <td class="version-td">14.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-floodselect.html" class="method-link">FloodSelect</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FloodSelect</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, tolerance, skipImageEdges, curveEndExtensionDistance, useShapeStrokes, expansionOnStrokes, layerToUse</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-gpumode.html" class="method-link">GPUMode</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GPUMode</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 10</td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-graphics.html" class="method-link">Graphics</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Graphics</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="xgraphics.html" class="return-type return-class-link">XGraphics</a></td>
+                <td>Returns a graphics object to use for custom drawing in the view</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-isstereoenabled.html" class="method-link">IsStereoEnabled</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsStereoEnabled</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-isstereoon.html" class="method-link">IsStereoOn</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsStereoOn</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-istracingenabled.html" class="method-link">IsTracingEnabled</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsTracingEnabled</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-istracingon.html" class="method-link">IsTracingOn</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsTracingOn</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-orbitdown.html" class="method-link">OrbitDown</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">OrbitDown</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-orbitmoved.html" class="method-link">OrbitMoved</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">OrbitMoved</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-orbitup.html" class="method-link">OrbitUp</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">OrbitUp</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pandown.html" class="method-link">PanDown</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PanDown</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, displayLayer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-panmoved.html" class="method-link">PanMoved</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PanMoved</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-panup.html" class="method-link">PanUp</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PanUp</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickbone.html" class="method-link">PickBone</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickBone</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, clickVec, layer, exact, pickWidth, ignoreBone</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Picks a bone near the given pixel location</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickedge.html" class="method-link">PickEdge</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickEdge</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, curveID, segID, pickWidth</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span>, <span class="return-type">int32</span></td>
+                <td>Picks an edge near the given pixel location</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickedgealongcurve.html" class="method-link">PickEdgeAlongCurve</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickEdgeAlongCurve</span><span class="signature-parenthesis">(</span><span class="signature-arguments">cpt1, cpt2, cpt3, cpt4, curveID, segID, skipMinSegID, skipMaxSegID, skipBeginning, skipEnd</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="point.html" class="return-type return-class-link">Point</a></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickedgealongline.html" class="method-link">PickEdgeAlongLine</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickEdgeAlongLine</span><span class="signature-parenthesis">(</span><span class="signature-arguments">lineEnd1, lineEnd2, curveID, segID, skipMinSegID, skipMaxSegID</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="point.html" class="return-type return-class-link">Point</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickface.html" class="method-link">PickFace</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickFace</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, pickWidth</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickglobaledge.html" class="method-link">PickGlobalEdge</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickGlobalEdge</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, curveID, segID, pickWidth</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span>, <span class="return-type">int32</span>, <a href="moholayer.html" class="return-type return-class-link">MohoLayer</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickgloballayer.html" class="method-link">PickGlobalLayer</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickGlobalLayer</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, pickWidth, ignoreLayer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="moholayer.html" class="return-type return-class-link">MohoLayer</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickglobalshape.html" class="method-link">PickGlobalShape</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickGlobalShape</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, noHigherThan, pickWidth</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="m-shape.html" class="return-type return-class-link">M_Shape</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickpoint.html" class="method-link">PickPoint</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickPoint</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, pickWidth</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Picks a point near the given pixel location</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-pickshape.html" class="method-link">PickShape</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PickShape</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, noHigherThan, pickWidth</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Picks a shape near the given pixel location</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-point2vec.html" class="method-link">Point2Vec</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Point2Vec</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, layerM</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="vector2.html" class="return-type return-class-link">Vector2</a></td>
+                <td>Converts a pixel location to a 2D vector location, given a specific transformation matrix</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-qualityflags.html" class="method-link">QualityFlags</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">QualityFlags</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Get the current display quality of the viewport</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-refreshview.html" class="method-link">RefreshView</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">RefreshView</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-resetview.html" class="method-link">ResetView</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ResetView</span><span class="signature-parenthesis">(</span><span class="signature-arguments">mode, redraw, layer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Reset or zoom in on the view</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-rotatedown.html" class="method-link">RotateDown</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">RotateDown</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, displayLayer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-rotatemoved.html" class="method-link">RotateMoved</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">RotateMoved</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-rotateup.html" class="method-link">RotateUp</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">RotateUp</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-samplecolor.html" class="method-link">SampleColor</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SampleColor</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="rgb-color.html" class="return-type return-class-link">rgb_color</a></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-setqualityflags.html" class="method-link">SetQualityFlags</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetQualityFlags</span><span class="signature-parenthesis">(</span><span class="signature-arguments">qualityFlags</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Set the display quality of the viewport</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-settracingimage.html" class="method-link">SetTracingImage</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetTracingImage</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-turnstereoon.html" class="method-link">TurnStereoOn</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">TurnStereoOn</span><span class="signature-parenthesis">(</span><span class="signature-arguments">b</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-turntracingon.html" class="method-link">TurnTracingOn</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">TurnTracingOn</span><span class="signature-parenthesis">(</span><span class="signature-arguments">b</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-zoomdown.html" class="method-link">ZoomDown</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ZoomDown</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where, displayLayer</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-zoommoved.html" class="method-link">ZoomMoved</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ZoomMoved</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/mohoview-zoomup.html" class="method-link">ZoomUp</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ZoomUp</span><span class="signature-parenthesis">(</span><span class="signature-arguments">where</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>
+                <h2>Methods inherited from <a class="class-link" href="lm-view.html">LM_View</a>:</h2>
+<table class="methods-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Returns</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/lm_view-enable.html" class="method-link">Enable</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Enable</span><span class="signature-parenthesis">(</span><span class="signature-arguments">enable</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Enables or disables a view object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/lm_view-height.html" class="method-link">Height</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Height</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the height of the widget</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/lm_view-isenabled.html" class="method-link">IsEnabled</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsEnabled</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Tells whether the view is currently enabled</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/lm_view-ismousedragging.html" class="method-link">IsMouseDragging</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsMouseDragging</span><span class="signature-parenthesis">(</span><span class="signature-arguments">button</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Verifies if dragging mouse button matches the given argument</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/lm_view-setcursor.html" class="method-link">SetCursor</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetCursor</span><span class="signature-parenthesis">(</span><span class="signature-arguments">cursor</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Change the cursor</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/lm_view-settooltip.html" class="method-link">SetToolTip</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetToolTip</span><span class="signature-parenthesis">(</span><span class="signature-arguments">tooltip</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Sets the tooltip text for a user interface control</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/lm_view-width.html" class="method-link">Width</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Width</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the height of the widget</td>
+                <td class="version-td">11.0</td>
+            </tr>
+            </tbody>
+</table>
+        
+                                
+
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="../about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="../help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="../moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="../moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

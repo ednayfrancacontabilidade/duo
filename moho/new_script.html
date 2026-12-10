@@ -1,0 +1,463 @@
+﻿        <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Create new Lua script">
+    <meta property="og:description" content="This online app allows you to create a boilerplate for new Lua script for Moho animation software">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/trongate.css">
+    <link rel="stylesheet" href="css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/functions.js"></script>
+    <script src="js/mohoscripting.js"></script>
+    <script src="js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="js/ga4.js"></script>    <link rel="stylesheet" href="ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">    
+    <title>Script Constructor - MohoScripting.com</title>
+    <link rel="stylesheet" type="text/css" href="script_constructor_module/css/new_script.css">
+    <!-- <link rel="stylesheet" type="text/css" href="script_constructor_module/css/common.css" /> -->
+	<script type="text/javascript" src="script_constructor_module/js/jquery/jquery-1.9.1.min.js"></script>
+	<script type="text/javascript" src="script_constructor_module/js/jquery/jquery.cookie.js"></script>
+	<script type="text/javascript" src="script_constructor_module/js/extend_jquery.js"></script>
+	<script type="text/javascript" src="script_constructor_module/js/highlight.pack.js"></script>
+	<script type="text/javascript" src="script_constructor_module/js/new_script.js"></script>
+	<script type="text/javascript">
+        $(function(){
+            $('#back').click(function(evt){
+                evt.preventDefault();
+                window.location='https://mohoscripting.com/channel_codes';
+            });
+        });
+	</script>
+</head>
+<body>
+    <div class="main-container-no-menu">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Main Content Area -->
+        <main class="main-content-no-menu with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                
+<div id="main">
+	<p class="header">Create new Lua script - v2</p>
+	<p class="header4"><a class="internal" target="_blank" href="https://youtu.be/VsOMlw2axyQ">Watch video</a></p>
+	<p class="header2">Script Type</p>
+	<div id="select-type-div">
+		<label class="radio-container">
+			<span>Tool</span>
+			<input type="radio" checked="checked" name="type" value="tool">
+			<span class="radio-checkmark"></span>
+		</label>
+		<label class="radio-container">
+			<span>Button/Menu</span>
+			<input type="radio" name="type" value="button">
+			<span class="radio-checkmark"></span>
+		</label>
+	</div>
+	<div id="general_info">
+		<p class="header2">General Information</p>
+		<table>
+			<tbody>
+				<tr>
+					<td>Script Name:</td><td><input class="setting" type="text" name="script_name" id="script_name" placeholder="e.g. AB_MyNewScript"></td>
+					<td rowspan="4">Description:</td>
+					<td rowspan="4"><textarea class="setting" name="description" id="description" placeholder="Enter Description"></textarea></td>
+				</tr>
+				<tr>
+					<td>File Name:</td><td><input class="setting" type="text" name="filename" id="filename" placeholder="e.g. ab_my_new_script">.lua</td>
+				</tr>
+				<tr>
+					<td>UI Label:</td><td><input class="setting" type="text" name="ui_label" id="ui_label" placeholder="e.g. My New Script"></td>
+				</tr>
+				<tr>
+					<td>Creator:</td><td><input class="setting" type="text" name="creator" id="creator" placeholder="Your Name"></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	<div id="common_controls">
+		<p class="header2">Preferences/Colorization Settings</p>
+		<div>
+			<label class="checkbox-container">
+	<span>Load/Save/Reset Prefs()</span>
+	<input class="setting" type="checkbox" name="Prefs" checked="checked">
+	<span class="checkbox-checkmark"></span>
+</label>			<label class="checkbox-container">
+	<span>ColorizeIcon()</span>
+	<input class="setting" type="checkbox" name="ColorizeIcon" checked="checked">
+	<span class="checkbox-checkmark"></span>
+</label>		</div>
+	</div>
+	<div id="tool_controls">
+		<p class="header2">Keyboard/Mouse Controls</p>
+		<div class="checkboxes-div">
+			<label class="checkbox-container disabled" title="This method is required for tools">
+	<span>OnMouseDown()</span>
+	<input class="setting" type="checkbox" name="OnMouseDown" checked="checked" disabled="">
+	<span class="checkbox-checkmark"></span>
+</label>			<label class="checkbox-container">
+	<span>OnMouseMoved()</span>
+	<input class="setting" type="checkbox" name="OnMouseMoved" checked="checked">
+	<span class="checkbox-checkmark"></span>
+</label>			<label class="checkbox-container">
+	<span>OnMouseUp()</span>
+	<input class="setting" type="checkbox" name="OnMouseUp" checked="checked">
+	<span class="checkbox-checkmark"></span>
+</label>			<label class="checkbox-container">
+	<span>OnKeyDown()</span>
+	<input class="setting" type="checkbox" name="OnKeyDown" checked="checked">
+	<span class="checkbox-checkmark"></span>
+</label>			<label class="checkbox-container">
+	<span>OnKeyUp()</span>
+	<input class="setting" type="checkbox" name="OnKeyUp" checked="checked">
+	<span class="checkbox-checkmark"></span>
+</label>			<label class="checkbox-container">
+	<span>OnInputDeviceEvent()</span>
+	<input class="setting" type="checkbox" name="OnInputDeviceEvent">
+	<span class="checkbox-checkmark"></span>
+</label>			<label class="checkbox-container">
+	<span>DrawMe()</span>
+	<input class="setting" type="checkbox" name="DrawMe">
+	<span class="checkbox-checkmark"></span>
+</label>			<label class="checkbox-container">
+	<span>NonDragMouseMove()</span>
+	<input class="setting" type="checkbox" name="NonDragMouseMove">
+	<span class="checkbox-checkmark"></span>
+</label>		</div>
+		<p class="header2">GUI Settings</p>
+		<div class="gui-settings gui-designer-section">
+			<div class="statistics" id="toolStatistics">
+				<ul>
+					<li>Total Elements: <span class="count totalElementsCount">0</span></li>
+					<li>Checkboxes: <span class="count checkboxesCount">0</span></li>
+					<li>Buttons: <span class="count buttonsCount">0</span></li>
+					<li>Image Buttons: <span class="count imageButtonsCount">0</span></li>
+					<li>Text Controls: <span class="count textControlsCount">0</span></li>
+					<li>Dynamic Texts: <span class="count dynamicTextsCount">0</span></li>
+					<li>Radio Buttons: <span class="count radioButtonsCount">0</span></li>
+					<li>Menus: <span class="count menusCount">0</span></li>
+					<li>Popup Dialogs: <span class="count popupDialogsCount">0</span></li>
+				</ul>
+			</div>
+			<div class="floating-panel" id="guiToolsPanelHolder">
+			<div class="panel-title">GUI Elements</div>
+				<div class="gui-tools" data-target="toolPanel">
+					<div class="tools-button addTextControl" data-element="TextControl" title="Text Control"></div>
+					<div class="tools-button addButton" data-element="Button" title="Button"></div>
+					<div class="tools-button addImageButton" data-element="ImageButton" title="Image Button"></div>
+					<div class="tools-button addCheckBox" data-element="CheckBox" title="CheckBox"></div>
+					<div class="tools-button addRadioButton" data-element="RadioButton" title="Radio Button"></div>
+					<div class="tools-button addMenu" data-element="Menu" title="Menu"></div>
+					<div class="tools-button addDynamicText" data-element="DynamicText" title="Dynamic Text"></div>
+					<div class="tools-button addPopupDialog" data-element="PopupDialog" title="PopupDialog"></div>
+					<div class="tools-button addPadding" data-element="Padding" title="Padding"></div>
+					<div class="tools-button addDivider" data-element="Divider" title="Divider"></div>
+					<div class="tools-button addVerticalBlock" data-element="block" data-element-param="vertical" title="Vertical Block"></div>
+					<div class="tools-button addHorizontalBlock" data-element="block" data-element-param="horizontal" title="Horizontal Block"></div>
+				</div>
+			</div>
+			<div class="floating-panel" id="toolPanelHolder">
+				<div class="panel-title">Tool Panel</div>
+				<div id="toolPanel" class="gui-canvas" data-properties="toolProperties" data-statistics="toolStatistics">
+					<ul class="horizontal sz-container topLevelList">
+						<li id="tool_cursor" class="cursor active"></li>
+					</ul>
+				</div>
+			</div>
+			<div id="toolProperties" class="floating-panel properties-window">
+				<div class="panel-title">Tool Panel Element Properties</div>
+				<div class="propertiesHeader"></div>
+				<table class="sz-properties-table">
+					<tr class="label"><td>Label:</td><td><div contenteditable="true" class="property-value" data-property="label" data-event="changeLabel"></div></td></tr>
+					<tr class="name"><td>Widget Name:</td><td><div contenteditable="true" class="property-value" data-property="name" data-datatype="onlyWordChars"></div></td></tr>
+					<tr class="dialogName"><td>Dialog Name:</td><td><div contenteditable="true" class="property-value" data-property="dialogName"></div></td></tr>
+					<tr class="message"><td>Message:</td><td><div contenteditable="true" class="property-value" data-property="message" data-datatype="onlyWordChars"></div></td></tr>
+					<tr class="alignment">
+						<td>Alignment:</td>
+						<td>
+							<select class="alignmentProperty property-value" data-property="alignment">
+								<option value="LM.GUI.ALIGN_LEFT">Left</option>
+								<option value="LM.GUI.ALIGN_RIGHT">Right</option>
+								<option value="LM.GUI.ALIGN_CENTER">Center</option>
+								<option value="LM.GUI.ALIGN_BOTTOM">Bottom</option>
+								<option value="LM.GUI.ALIGN_TOP">Top</option>
+								<option value="LM.GUI.ALIGN_FILL">Fill</option>
+							</select>
+						</td>
+					</tr>
+					<tr class="padding"><td>Padding:</td><td><input type="number" class="paddingProperty" data-property="padding"></td></tr>
+					<tr class="comment"><td>Comment:</td><td><div contenteditable="true" class="property-value comment" data-property="comment"></div></td></tr>
+					<tr class="tooltip"><td>ToolTip:</td><td><div contenteditable="true" class="property-value tooltip" data-property="tooltip"></div></td></tr>
+					<tr class="width"><td>Width:</td><td><input type="number" class="widthProperty property-value" data-property="width"></td></tr>
+					<tr class="vertical"><td>Direction:</td>					
+						<td>
+							<select class="verticalProperty property-value" data-property="vertical">
+								<option value="true">Vertical</option>
+								<option value="false">Horizontal</option>
+							</select>
+						</td>
+					</tr>
+					<tr class="lockOpen"><td class="lock-open-name">Lock Dialog:</td><td><input type="checkbox" class="property-value" data-property="lockOpen"></td></tr>
+					<tr class="textType">
+						<td>Field Type:</td>
+						<td>
+							<select class="textTypeProperty property-value" data-property="textType">
+								<option value="LM.GUI.FIELD_FLOAT">Float</option>
+								<option value="LM.GUI.FIELD_UFLOAT">Unsigned Float</option>
+								<option value="LM.GUI.FIELD_INT">Integer</option>
+								<option value="LM.GUI.FIELD_UINT">Unsigned Integer</option>
+								<option value="LM.GUI.FIELD_TEXT">Text</option>
+								<option value="LM.GUI.FIELD_NODIGITS">No Digits</option>
+							</select>
+						</td>
+					</tr>
+					<tr class="initialText"><td class="initialText-name">Initial Text:</td><td><div contenteditable="true" class="property-value" data-property="initialText" data-event="changeText"></div></td></tr>
+					<tr class="actAsCheckbox">
+						<td class="path-name" title="Act as a checkbox">Checkbox:</td>
+						<td>
+							<select class="boolean-property-select actAsCheckbox" data-property="actAsCheckbox">
+								<option value="true">Yes</option>
+								<option value="false">No</option>
+							</select>
+						</td>
+					</tr>
+					<tr class="variable"><td class="variable-name">Variable:</td><td><div contenteditable="true" class="property-value" data-property="variable" data-datatype="onlyWordChars"></div></td></tr>
+					<tr class="value"><td class="variable-name">Default Value:</td><td><div contenteditable="true" class="property-value" data-property="value"></div></td></tr>
+					<tr class="path"><td class="path-name">Path:</td><td><div contenteditable="true" class="property-value" data-property="path"></div></td></tr>
+					<tr class="recolor">
+						<td class="recolor">Recolor:</td>
+						<td>
+							<select class="recolor boolean-property-select" data-property="recolor">
+								<option value="true">Yes</option>
+								<option value="false">No</option>
+							</select>
+						</td>
+					</tr>
+				</table>
+				<table class="controlsTable movingControls">
+					<tr>
+						<td><div class="moveButton vertical moveBack"></div></td>
+						<td><div class="moveButton vertical moveForward"></div></td>
+					</tr>
+				</table>
+				<table class="controlsTable deletionControls">
+					<tr>
+						<td><label for="deleteCheckbox"><input type="checkbox" class="deleteCheckbox"> Delete</label></td>
+						<td><input type="button" class="deleteButton" value="Delete"></td>
+					</tr>
+				</table>
+				<div class="select-parent-holder">
+					<div class="select-parent">Select Parent</div>
+				</div>
+			</div>
+			<div class="storageBox"></div>
+		</div>
+	</div>
+	<div id="button_controls">
+		<p class="header2">Dialog</p>
+		<div class="checkboxes-div">
+			<label class="checkbox-container">
+	<span>Enable Dialog</span>
+	<input class="setting" type="checkbox" name="enableDialog" checked="checked">
+	<span class="checkbox-checkmark"></span>
+</label>		</div>
+		<div id="buttonDialogHolder">
+			<p class="header2">Dialog Settings</p>
+			<div class="gui-settings gui-designer-section">
+				<div class="statistics" id="buttonDialogStatistics">
+					<ul>
+						<li>Total Elements: <span class="count totalElementsCount">0</span></li>
+						<li>Checkboxes: <span class="count checkboxesCount">0</span></li>
+						<li>Buttons: <span class="count buttonsCount">0</span></li>
+						<li>Image Buttons: <span class="count imageButtonsCount">0</span></li>
+						<li>Text Controls: <span class="count textControlsCount">0</span></li>
+						<li>Dynamic Texts: <span class="count dynamicTextsCount">0</span></li>
+						<li>Radio Buttons: <span class="count radioButtonsCount">0</span></li>
+						<li>Menus: <span class="count menusCount">0</span></li>
+						<li>Popup Dialogs: <span class="count popupDialogsCount">0</span></li>
+					</ul>
+				</div>
+				<div class="floating-panel" id="buttonToolsPanelHolder">
+				<div class="panel-title">GUI Elements</div>
+					<div class="gui-tools" data-target="buttonDialogPanel">
+						<div class="tools-button addTextControl" data-element="TextControl" title="Text Control"></div>
+						<div class="tools-button addButton" data-element="Button" title="Button"></div>
+						<div class="tools-button addImageButton" data-element="ImageButton" title="Image Button"></div>
+						<div class="tools-button addCheckBox" data-element="CheckBox" title="CheckBox"></div>
+						<div class="tools-button addRadioButton" data-element="RadioButton" title="Radio Button"></div>
+						<div class="tools-button addMenu" data-element="Menu" title="Menu"></div>
+						<div class="tools-button addDynamicText" data-element="DynamicText" title="Dynamic Text"></div>
+						<div class="tools-button addPopupDialog" data-element="PopupDialog" title="PopupDialog"></div>
+						<div class="tools-button addPadding" data-element="Padding" title="Padding"></div>
+						<div class="tools-button addDivider" data-element="Divider" title="Divider"></div>
+						<div class="tools-button addVerticalBlock" data-element="block" data-element-param="vertical" title="Vertical Block"></div>
+						<div class="tools-button addHorizontalBlock" data-element="block" data-element-param="horizontal" title="Horizontal Block"></div>
+					</div>
+				</div>
+				<div class="floating-panel" id="buttonDialogPanelHolder">
+					<div class="panel-title">Dialog</div>
+					<div id="buttonDialogPanel" class="gui-canvas" data-properties="buttonDialogProperties" data-statistics="buttonDialogStatistics">
+						<ul class="vertical sz-container topLevelList">
+							<li id="button_cursor" class="cursor active"></li>
+						</ul>
+					</div>
+				</div>
+				<div id="buttonDialogProperties" class="floating-panel properties-window">
+					<div class="panel-title">Dialog Element Properties</div>
+					<div class="propertiesHeader"></div>
+					<table class="sz-properties-table">
+						<tr class="label"><td>Label:</td><td><div contenteditable="true" class="property-value" data-property="label" data-event="changeLabel"></div></td></tr>
+						<tr class="name"><td>Widget Name:</td><td><div contenteditable="true" class="property-value" data-property="name" data-datatype="onlyWordChars"></div></td></tr>
+						<tr class="dialogName"><td>Dialog Name:</td><td><div contenteditable="true" class="property-value" data-property="dialogName"></div></td></tr>
+						<tr class="message"><td>Message:</td><td><div contenteditable="true" class="property-value" data-property="message" data-datatype="onlyWordChars"></div></td></tr>
+						<tr class="alignment">
+							<td>Alignment:</td>
+							<td>
+								<select class="alignmentProperty property-value" data-property="alignment">
+									<option value="LM.GUI.ALIGN_LEFT">Left</option>
+									<option value="LM.GUI.ALIGN_RIGHT">Right</option>
+									<option value="LM.GUI.ALIGN_CENTER">Center</option>
+									<option value="LM.GUI.ALIGN_BOTTOM">Bottom</option>
+									<option value="LM.GUI.ALIGN_TOP">Top</option>
+									<option value="LM.GUI.ALIGN_FILL">Fill</option>
+								</select>
+							</td>
+						</tr>
+						<tr class="padding"><td>Padding:</td><td><input type="number" class="paddingProperty" data-property="padding"></td></tr>
+						<tr class="comment"><td>Comment:</td><td><div contenteditable="true" class="property-value comment" data-property="comment"></div></td></tr>
+						<tr class="tooltip"><td>ToolTip:</td><td><div contenteditable="true" class="property-value tooltip" data-property="tooltip"></div></td></tr>
+						<tr class="width"><td>Width:</td><td><input type="number" class="widthProperty property-value" data-property="width"></td></tr>
+						<tr class="vertical"><td>Direction:</td>					
+							<td>
+								<select class="verticalProperty property-value" data-property="vertical">
+									<option value="true">Vertical</option>
+									<option value="false">Horizontal</option>
+								</select>
+							</td>
+						</tr>
+						<tr class="lockOpen"><td class="lock-open-name">Lock Dialog:</td><td><input type="checkbox" class="property-value" data-property="lockOpen"></td></tr>
+						<tr class="textType">
+							<td>Field Type:</td>
+							<td>
+								<select class="textTypeProperty property-value" data-property="textType">
+									<option value="LM.GUI.FIELD_FLOAT">Float</option>
+									<option value="LM.GUI.FIELD_UFLOAT">Unsigned Float</option>
+									<option value="LM.GUI.FIELD_INT">Integer</option>
+									<option value="LM.GUI.FIELD_UINT">Unsigned Integer</option>
+									<option value="LM.GUI.FIELD_TEXT">Text</option>
+									<option value="LM.GUI.FIELD_NODIGITS">No Digits</option>
+								</select>
+							</td>
+						</tr>
+						<tr class="initialText"><td class="initialText-name">Initial Text:</td><td><div contenteditable="true" class="property-value" data-property="initialText" data-event="changeText"></div></td></tr>
+						<tr class="actAsCheckbox">
+							<td class="path-name" title="Act as a checkbox">Checkbox:</td>
+							<td>
+								<select class="boolean-property-select actAsCheckbox" data-property="actAsCheckbox">
+									<option value="true">Yes</option>
+									<option value="false">No</option>
+								</select>
+							</td>
+						</tr>
+						<tr class="variable"><td class="variable-name">Variable:</td><td><div contenteditable="true" class="property-value" data-property="variable" data-datatype="onlyWordChars"></div></td></tr>
+						<tr class="value"><td class="variable-name">Default Value:</td><td><div contenteditable="true" class="property-value" data-property="value"></div></td></tr>
+						<tr class="path"><td class="path-name">Path:</td><td><div contenteditable="true" class="property-value" data-property="path"></div></td></tr>
+						<tr class="recolor">
+							<td class="recolor">Recolor:</td>
+							<td>
+								<select class="boolean-property-select recolor" data-property="recolor">
+									<option value="true">Yes</option>
+									<option value="false">No</option>
+								</select>
+							</td>
+						</tr>
+					</table>
+					<table class="controlsTable movingControls">
+						<tr>
+							<td><div class="moveButton vertical moveBack"></div></td>
+							<td><div class="moveButton vertical moveForward"></div></td>
+						</tr>
+					</table>
+					<table class="controlsTable deletionControls">
+						<tr>
+							<td><label for="deleteCheckbox"><input type="checkbox" class="deleteCheckbox"> Delete</label></td>
+							<td><input type="button" class="deleteButton" value="Delete"></td>
+						</tr>
+					</table>
+					<div class="select-parent-holder">
+						<div class="select-parent">Select Parent</div>
+					</div>
+				</div>
+				<div class="storageBox"></div>
+			</div>
+		</div>
+	</div>
+	<div id="localization_controls">
+		<p class="header2">Localization Settings</p>
+		<div class="checkboxes-div">
+			<label class="checkbox-container">
+	<span>Enable Localization</span>
+	<input class="setting" type="checkbox" name="EnableLocalization">
+	<span class="checkbox-checkmark"></span>
+</label>		</div>
+	</div>
+	<div id="newScriptButtons">
+		<button id="download">Download</button>
+		<button id="preview">Preview</button>
+		<button id="cancel">Cancel</button>
+	</div>
+</div>            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Moho 14.2 build 20240604 -->
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.1" id="Frame_0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32px" height="32px">
+<g id="Plain-vectors">
+<path id="S15" fill="#ffffff" fill-rule="evenodd" stroke="none" d="M 20.033 2.691 C 21.938 2.692 22.777 3.937 22.732 4.922 C 22.685 5.938 21.697 6.935 19.730 6.936 C 18.012 6.936 17.160 6.110 17.075 5.225 C 16.970 4.133 17.914 2.691 20.033 2.691 Z"/>
+<path id="S13" fill="#ffffff" fill-rule="evenodd" stroke="none" d="M 16.033 30.763 C 16.055 30.769 17.242 30.837 18.786 30.564 C 18.786 30.563 22.951 25.509 22.956 20.167 C 22.963 12.060 13.972 12.317 14.901 9.160 C 15.240 8.009 16.999 7.782 16.999 7.781 C 16.999 7.781 16.095 6.886 15.858 6.404 C 15.593 5.865 15.425 4.446 15.425 4.446 C 15.425 4.446 12.126 5.536 11.461 8.041 C 10.024 13.450 14.185 14.747 15.406 18.320 C 16.231 20.734 6.256 26.999 6.255 27.000 C 8.323 28.813 11.006 30.162 13.969 30.623 C 14.304 30.657 15.661 30.763 16.033 30.763 Z"/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 6.255 27.000 C 6.256 26.999 16.231 20.734 15.406 18.320 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 15.406 18.320 C 14.185 14.747 10.024 13.450 11.461 8.041 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 11.461 8.041 C 12.126 5.536 15.425 4.446 15.425 4.446 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 15.425 4.446 C 15.425 4.446 15.593 5.865 15.858 6.404 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 15.858 6.404 C 16.095 6.886 16.999 7.781 16.999 7.781 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 16.999 7.781 C 16.999 7.782 15.240 8.009 14.901 9.160 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 14.901 9.160 C 13.972 12.317 22.963 12.060 22.956 20.167 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 22.956 20.167 C 22.951 25.509 18.786 30.563 18.786 30.564 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 17.075 5.225 C 16.970 4.133 17.914 2.691 20.033 2.691 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 20.033 2.691 C 21.938 2.692 22.777 3.937 22.732 4.922 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 22.732 4.922 C 22.685 5.938 21.697 6.935 19.730 6.936 "/>
+<path fill="none" stroke="#0968b3" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round" d="M 19.730 6.936 C 18.012 6.936 17.160 6.110 17.075 5.225 "/>
+<path id="S14" fill="#0968b3" fill-rule="evenodd" stroke="none" d="M 3.496 23.796 C 4.222 24.950 5.146 26.027 6.255 27.000 C 6.256 26.999 16.231 20.734 15.406 18.320 C 14.185 14.747 10.024 13.450 11.461 8.041 C 12.126 5.536 15.425 4.446 15.425 4.446 C 15.425 4.446 15.593 5.865 15.858 6.404 C 16.095 6.886 16.999 7.781 16.999 7.781 C 16.999 7.782 15.240 8.009 14.901 9.160 C 13.972 12.317 22.963 12.060 22.956 20.167 C 22.951 25.509 18.786 30.563 18.786 30.564 C 19.670 30.407 20.686 30.132 21.654 29.660 C 26.814 27.143 30.782 22.219 30.782 16.015 C 30.782 7.852 24.197 1.266 16.034 1.267 C 7.871 1.267 1.285 7.852 1.285 16.015 C 1.285 18.844 2.076 21.483 3.496 23.796 M 17.075 5.225 C 16.970 4.133 17.914 2.691 20.033 2.691 C 21.938 2.692 22.777 3.937 22.732 4.922 C 22.685 5.938 21.697 6.935 19.730 6.936 C 18.012 6.936 17.160 6.110 17.075 5.225 Z"/>
+</g>
+</svg>

@@ -1,0 +1,1605 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Module MOHO - MohoScripting.com">
+    <meta property="og:description" content="MOHO is the module that is a direct interface into Moho itself. The objects and functions in the MOHO module allow scripts to create and manipulate layers, vector artwork, bone systems, and more. 
+
+Notice that the LM Utilities file adds a number of methods to the MOHO module. You can find them listed here: LM Utilities.">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="../../site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="../../css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/trongate.css">
+    <link rel="stylesheet" href="../../css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="../../css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="../../css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="../../ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="../../ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="../../ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="../../js/components.js"></script>
+    <script src="../../js/functions.js"></script>
+    <script src="../../js/mohoscripting.js"></script>
+    <script src="../../js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="../../gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="../../js/ga4.js"></script>    <title>Module MOHO - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="../../index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="../../users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="../../introduction.html">Introduction</a>
+                    <a href="../../script_structure.html">Script Structure</a>
+                    <a href="../../channel_codes.html">Channel Codes</a>
+                    <a href="../../code_snippets.html">Code Snippets</a>
+                    <a href="../../lm_utilities.html">LM Utilities</a>
+                    <a href="../../scripting-conventions.html">Scripting Conventions</a>
+                    <a href="../../new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="../lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../../classes/bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="../../classes/colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="../../classes/colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="../../classes/hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="../../classes/math.html">Math</a></li>
+                                                        <li class="class-link"><a href="../../classes/matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="../../classes/point.html">Point</a></li>
+                                                        <li class="class-link"><a href="../../classes/rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="../../classes/rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="../../classes/stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="../../classes/string.html">String</a></li>
+                                                        <li class="class-link"><a href="../../classes/vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="../../classes/vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../../classes/lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link selected"><a href="../moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../../classes/animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="../../classes/animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="../../classes/animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="../../classes/animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="../../classes/animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="../../classes/animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="../../classes/animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="../../classes/audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="../../classes/interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="../../classes/keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="../../classes/layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="../../classes/mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="../../classes/meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="../../classes/mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="../../classes/notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="../../classes/scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="../../classes/scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="../../classes/scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="../../classes/switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="../../classes/xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="../../site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1 class="module-heading">Module <span class="module-name">MOHO</span></h1>
+<div class="module-description"><b>MOHO</b> is the module that is a direct interface into Moho itself. The objects and functions in the <b>MOHO</b> module allow scripts to create and manipulate layers, vector artwork, bone systems, and more. <br>
+<br>
+Notice that the LM Utilities file adds a number of methods to the MOHO module. You can find them listed here: <a href="../../lm_utilities.html">LM Utilities</a>.</div>
+
+
+<div>
+    <h2>Methods:</h2>
+<table class="methods-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Returns</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/moho-fontpreview.html" class="method-link">FontPreview</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">FontPreview</span><span class="signature-parenthesis">(</span><span class="signature-arguments">width, height</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-fontpreview.html" class="return-type return-class-link">LM_FontPreview</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/moho-ismohopro.html" class="method-link">IsMohoPro</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsMohoPro</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Verify if current Moho is Pro version</td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/moho-localize.html" class="method-link">Localize</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Localize</span><span class="signature-parenthesis">(</span><span class="signature-arguments">str</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/moho-meshpreview.html" class="method-link">MeshPreview</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">MeshPreview</span><span class="signature-parenthesis">(</span><span class="signature-arguments">width, height</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-meshpreview.html" class="return-type return-class-link">LM_MeshPreview</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/moho-newkeyframe.html" class="method-link">NewKeyframe</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">NewKeyframe</span><span class="signature-parenthesis">(</span><span class="signature-arguments">channel</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/moho-redraw.html" class="method-link">Redraw</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Redraw</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Forces the Moho editing window to redraw itself</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>
+</div>
+<div>
+    <h2>Constants:</h2>
+            <h3 id="3d-conversion">
+    3D Conversion    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#3d-conversion">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.VECTOR3D_EXTRUDE</td>
+                <td>1</td>
+                <td>Extrude                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.VECTOR3D_INFLATE</td>
+                <td>3</td>
+                <td>Inflate                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.VECTOR3D_LATHE</td>
+                <td>2</td>
+                <td>Lathe                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.VECTOR3D_NONE</td>
+                <td>0</td>
+                <td>None                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="blending-modes">
+    Blending modes    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#blending-modes">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_ADD</td>
+                <td>4</td>
+                <td>Additive blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_COLOR</td>
+                <td>8</td>
+                <td>Color blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_COLOR_BURN</td>
+                <td>13</td>
+                <td>Masked layers - turns off masking, but also the layers that would have been masked                                    </td>
+                <td class="version-td">14.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_COLOR_DODGE</td>
+                <td>11</td>
+                <td>Color Dodge                                    </td>
+                <td class="version-td">13.5.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_DIFFERENCE</td>
+                <td>5</td>
+                <td>Difference blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_HUE</td>
+                <td>6</td>
+                <td>Hue blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_LINEAR_DODGE</td>
+                <td>12</td>
+                <td>Masked layers - turns off masking, but also the layers that would have been masked                                    </td>
+                <td class="version-td">14.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_LUMINOSITY</td>
+                <td>9</td>
+                <td>Luminosity blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_MULTIPLY</td>
+                <td>1</td>
+                <td>Multiply blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_NORMAL</td>
+                <td>0</td>
+                <td>Normal blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_OVERLAY</td>
+                <td>3</td>
+                <td>Overlay blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_SATURATION</td>
+                <td>7</td>
+                <td>Saturation blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_SCREEN</td>
+                <td>2</td>
+                <td>Screen blending                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.BM_SOFT_LIGHT</td>
+                <td>10</td>
+                <td>Soft Light                                    </td>
+                <td class="version-td">13.5.2</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="bone-binding">
+    Bone binding    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#bone-binding">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FLEXI_BINDING</td>
+                <td>1</td>
+                <td>Flexible binding                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.REGION_BINDING</td>
+                <td>2</td>
+                <td>Region binding                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="camera-following">
+    Camera following    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#camera-following">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_CAMERA_FREE</td>
+                <td>4</td>
+                <td>Rotate on all axes as needed to face the camera                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_CAMERA_X</td>
+                <td>1</td>
+                <td>Rotate on the X axis to face the camera                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_CAMERA_Y</td>
+                <td>2</td>
+                <td>Rotate on the Y axis to face the camera (this is what the original option allowed)                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_CAMERA_Z</td>
+                <td>3</td>
+                <td>Rotate on the Z axis to face the camera                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_NONE</td>
+                <td>0</td>
+                <td>Don't rotate to face the camera                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_PLANE_FREE</td>
+                <td>8</td>
+                <td>Rotate on all axes as needed to face the camera plane                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_PLANE_X</td>
+                <td>5</td>
+                <td>Rotate on the X axis to face the camera plane                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_PLANE_Y</td>
+                <td>6</td>
+                <td>Rotate on the Y axis to face the camera plane                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.FC_PLANE_Z</td>
+                <td>7</td>
+                <td>Rotate on the Z axis to face the camera plane                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="channel-types">
+    Channel types    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#channel-types">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CHANNEL_BOOL</td>
+                <td>4</td>
+                <td>A boolean (on/off) channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CHANNEL_COLOR</td>
+                <td>3</td>
+                <td>A color channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CHANNEL_STRING</td>
+                <td>5</td>
+                <td>A string (text) channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CHANNEL_UNKNOWN</td>
+                <td>0</td>
+                <td>An unknown type of channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CHANNEL_VAL</td>
+                <td>1</td>
+                <td>A single value (floating point) channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CHANNEL_VEC2</td>
+                <td>2</td>
+                <td>A 2D vector channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CHANNEL_VEC3</td>
+                <td>6</td>
+                <td>A 3D vector channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="curvature">
+    Curvature    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#curvature">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.PEAKED</td>
+                <td>0</td>
+                <td>Make a corner in a curve as it passes through a point                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.PEAK_WEIGHT</td>
+                <td>9.9999997473788e-05</td>
+                <td>Added in version 14.2                                    </td>
+                <td class="version-td">14.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.SMOOTH</td>
+                <td>0.30000001192093</td>
+                <td>Make a curve smooth as it passes through a point                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="curve-type">
+    Curve type    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#curve-type">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CURVE_INTERP_LEGACY</td>
+                <td>0</td>
+                <td>Legacy curve type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.CURVE_INTERP_V7</td>
+                <td>1</td>
+                <td>Curve type from version 7 and up                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="dialog-messages">
+    Dialog messages    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#dialog-messages">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MSG_BASE</td>
+                <td>-40000</td>
+                <td>The starting message code for use by Moho scripts                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MSG_CANCEL</td>
+                <td>-1008</td>
+                <td>The user clicked Cancel or pressed escape                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MSG_OK</td>
+                <td>-1007</td>
+                <td>The user clicked OK or pressed enter                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="gradients">
+    Gradients    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#gradients">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.GRADIENT_ANGLE</td>
+                <td>3</td>
+                <td>Angle gradient                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.GRADIENT_LINEAR</td>
+                <td>0</td>
+                <td>Linear gradient                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.GRADIENT_RADIAL</td>
+                <td>1</td>
+                <td>Radial gradient                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.GRADIENT_REFLECTED</td>
+                <td>2</td>
+                <td>Reflected gradient                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="group-mask">
+    Group mask    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#group-mask">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.GROUP_MASK_HIDE_ALL</td>
+                <td>2</td>
+                <td>Turn on masking, initially hiding all sub-layers                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.GROUP_MASK_NONE</td>
+                <td>0</td>
+                <td>No masking                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.GROUP_MASK_SHOW_ALL</td>
+                <td>1</td>
+                <td>Turn on masking, initially showing all sub-layers                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="image-sampling">
+    Image sampling    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#image-sampling">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.SM_BILINEAR</td>
+                <td>1</td>
+                <td>Bilinear sampling                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.SM_NEAREST</td>
+                <td>0</td>
+                <td>Nearest neighbor sampling                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="interpolation-modes">
+    Interpolation modes    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#interpolation-modes">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_BEZIER</td>
+                <td>9</td>
+                <td>Bezier interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_BOUNCE</td>
+                <td>10</td>
+                <td>Bounce interpolation (added in version 10)                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_CYCLE</td>
+                <td>5</td>
+                <td>Cycle interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_EASE</td>
+                <td>2</td>
+                <td>Ease in/out interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_EASE_IN</td>
+                <td>7</td>
+                <td>Ease in interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_EASE_OUT</td>
+                <td>8</td>
+                <td>Ease out interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_ELASTIC</td>
+                <td>11</td>
+                <td>Elastic interpolation (added in version 10)                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_LINEAR</td>
+                <td>0</td>
+                <td>Linear interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_NOISY</td>
+                <td>4</td>
+                <td>Noisy interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_POSE</td>
+                <td>6</td>
+                <td>Reference an action                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_SMOOTH</td>
+                <td>1</td>
+                <td>Smooth interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.INTERP_STEP</td>
+                <td>3</td>
+                <td>Step interpolation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="key-selected">
+    Key selected    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#key-selected">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.KEY_SELECTED</td>
+                <td>1</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="layer-display-quality">
+    Layer display quality    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#layer-display-quality">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_ANTIALIASING</td>
+                <td>256</td>
+                <td>General antialiasing                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_BRUSHES</td>
+                <td>512</td>
+                <td>Line brushes                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_FILLS</td>
+                <td>4</td>
+                <td>Vector fills                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_GRAY_UNSELECTED</td>
+                <td>4096</td>
+                <td>Gray out non-selected layers                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_IMAGES</td>
+                <td>16</td>
+                <td>Images                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_IMAGES_HQ</td>
+                <td>32</td>
+                <td>High quality images                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_LABELS</td>
+                <td>2048</td>
+                <td>Labels (like bone names)                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_MASKED_LAYERS</td>
+                <td>32768</td>
+                <td>Masked layers - turns off masking, but also the layers that would have been masked                                    </td>
+                <td class="version-td">14.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_MASKING</td>
+                <td>64</td>
+                <td>Masking effects                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_OUTLINES</td>
+                <td>8</td>
+                <td>Vector outlines                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_SHAPE_EFFECTS</td>
+                <td>1024</td>
+                <td>Fill and line effects                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_TRANSPARENCY</td>
+                <td>128</td>
+                <td>Transparency                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LDQ_WIREFRAME</td>
+                <td>2</td>
+                <td>Construction curves, bones, etc.                                    </td>
+                <td class="version-td">9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="layer-types">
+    Layer Types    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#layer-types">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_3D</td>
+                <td>8</td>
+                <td>3D layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_AUDIO</td>
+                <td>9</td>
+                <td>Audio layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_BONE</td>
+                <td>4</td>
+                <td>Bone layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_GROUP</td>
+                <td>3</td>
+                <td>Group layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_IMAGE</td>
+                <td>2</td>
+                <td>Image layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_NOTE</td>
+                <td>7</td>
+                <td>Note layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_PARTICLE</td>
+                <td>6</td>
+                <td>Particle layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_PATCH</td>
+                <td>10</td>
+                <td>Patch layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_SWITCH</td>
+                <td>5</td>
+                <td>Switch layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_TEXT</td>
+                <td>11</td>
+                <td>Text layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_UNKNOWN</td>
+                <td>0</td>
+                <td>Unkown layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LT_VECTOR</td>
+                <td>1</td>
+                <td>Vector layer type                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="layers-window-search-context">
+    Layers Window Search Context    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#layers-window-search-context">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_ALL</td>
+                <td>0</td>
+                <td>All                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_COMMENTSCONTAIN</td>
+                <td>9</td>
+                <td>Comments contain                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_COMPCONTAINS</td>
+                <td>3</td>
+                <td>Comp name contains                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_GROUPNAMECONTAINS</td>
+                <td>2</td>
+                <td>Group name contains                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_KINDCONTAINS</td>
+                <td>4</td>
+                <td>Kind contains                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABELIS</td>
+                <td>5</td>
+                <td>Label color is                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_NAMECONTAINS</td>
+                <td>1</td>
+                <td>Name contains                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_TAGSCONTAIN</td>
+                <td>8</td>
+                <td>Tags contain                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_TIMELINEVISIBILITYIS</td>
+                <td>7</td>
+                <td>Timeline visibility is                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_VISIBILITYIS</td>
+                <td>6</td>
+                <td>Visibility is                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="layers-window-search-context-label-color">
+    Layers Window Search Context Label Color    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#layers-window-search-context-label-color">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_BLUE</td>
+                <td>5</td>
+                <td>Blue                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_CADETBLUE</td>
+                <td>10</td>
+                <td>Cadet Blue                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_CORAL</td>
+                <td>11</td>
+                <td>Coral                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_GRAY</td>
+                <td>0</td>
+                <td>Gray                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_GREEN</td>
+                <td>4</td>
+                <td>Green                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_ORANGE</td>
+                <td>2</td>
+                <td>Orange                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_PINK</td>
+                <td>8</td>
+                <td>Pink                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_PURPLE</td>
+                <td>6</td>
+                <td>Purple                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_RED</td>
+                <td>1</td>
+                <td>Red                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_TAN</td>
+                <td>7</td>
+                <td>Tan                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_TURQUOISE</td>
+                <td>9</td>
+                <td>Turquoise                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_LABEL_YELLOW</td>
+                <td>3</td>
+                <td>Yellow                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="layers-window-search-context-visibility">
+    Layers Window Search Context Visibility    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#layers-window-search-context-visibility">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_VIS_ISNOTVISIBLE</td>
+                <td>1</td>
+                <td>Is not visible                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_VIS_ISORISNOTVISIBILE</td>
+                <td>2</td>
+                <td>Is or is not visible                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.LAYERWND_SEARCHCONTEXT_VIS_ISVISIBLE</td>
+                <td>0</td>
+                <td>Is visible                                    </td>
+                <td class="version-td">12.2</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="liquid-shapes">
+    Liquid Shapes    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#liquid-shapes">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.COMBO_ADD</td>
+                <td>1</td>
+                <td>Add                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.COMBO_INTERSECT</td>
+                <td>3</td>
+                <td>Clip                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.COMBO_NORMAL</td>
+                <td>0</td>
+                <td>Normal                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.COMBO_SUBTRACT</td>
+                <td>2</td>
+                <td>Subtract                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="masking-modes">
+    Masking modes    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#masking-modes">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MM_ADD_MASK</td>
+                <td>2</td>
+                <td>Add to the current mask                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MM_ADD_MASK_INVIS</td>
+                <td>4</td>
+                <td>Add to the current mask, but keep invisible                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MM_CLEAR_ADD_MASK</td>
+                <td>6</td>
+                <td>Clear the current mask, then add this layer                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MM_CLEAR_ADD_MASK_INVIS</td>
+                <td>7</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MM_MASKED</td>
+                <td>0</td>
+                <td>Normal masking                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MM_NOTMASKED</td>
+                <td>1</td>
+                <td>No masking                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MM_SUB_MASK</td>
+                <td>3</td>
+                <td>Subtract from current mask                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MM_SUB_MASK_INVIS</td>
+                <td>5</td>
+                <td>Subtract from current mask, but keep invisible                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="ming">
+    Ming    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#ming">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MING_VIEW_CAMERA</td>
+                <td>2</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MING_VIEW_DIRECTOR</td>
+                <td>1</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.MING_VIEW_PANEL</td>
+                <td>3</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="render-styles">
+    Render styles    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#render-styles">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_FILL_BACKGROUND</td>
+                <td>2</td>
+                <td>Fill style - Background                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_FILL_BACKGROUND_SHOWTHROUGH</td>
+                <td>3</td>
+                <td>Fill style - Background Transparent                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_FILL_CHALK</td>
+                <td>7</td>
+                <td>Fill style - Chalk                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_FILL_CRAYON</td>
+                <td>4</td>
+                <td>Fill style - Crayon                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_FILL_HATCHED</td>
+                <td>5</td>
+                <td>Fill style - Hatched                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_FILL_NONE</td>
+                <td>1</td>
+                <td>Fill style - None                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_FILL_NORMAL</td>
+                <td>0</td>
+                <td>Fill style - Normal                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_FILL_PEN</td>
+                <td>6</td>
+                <td>Fill style - Pen                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LAYER_CUTOUT</td>
+                <td>2</td>
+                <td>Layer style - Cutout                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LAYER_HEAVY_OUTLINE</td>
+                <td>1</td>
+                <td>Layer style - Heavy Outline                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LAYER_NORMAL</td>
+                <td>0</td>
+                <td>Layer style - Normal                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LINE_BLACK</td>
+                <td>2</td>
+                <td>Stroke style - Basic Black                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LINE_CHALK</td>
+                <td>6</td>
+                <td>Stroke style - Chalk                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LINE_CRAYON</td>
+                <td>4</td>
+                <td>Stroke style - Crayon                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LINE_NONE</td>
+                <td>1</td>
+                <td>Stroke style - None                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LINE_NORMAL</td>
+                <td>0</td>
+                <td>Stroke style - Normal                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LINE_PEN</td>
+                <td>5</td>
+                <td>Stroke style - Pen                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_LINE_SKETCHY</td>
+                <td>3</td>
+                <td>Stroke style - Sketchy                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_POSEBM_RELATIVETOCURRENT</td>
+                <td>2</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_POSEBM_RELATIVETODEFAULT</td>
+                <td>1</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.RS_POSEBM_STANDARD</td>
+                <td>0</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="shading">
+    Shading    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../moho.html#shading">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.SHADING_EXTRUDED_EDGE</td>
+                <td>4</td>
+                <td>Added in version 11                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.SHADING_HATCHED</td>
+                <td>2</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.SHADING_NONE</td>
+                <td>0</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">MOHO.SHADING_TOON</td>
+                <td>1</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>    </div>
+
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="../../about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="../../help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="../../moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="../../moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="../../js/app.js"></script>
+</body>
+
+</html>

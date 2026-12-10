@@ -1,0 +1,377 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Introduction - MohoScripting.com">
+    <meta property="og:description" content="Introduction
+
+The scripting interface in Moho (Anime Studio) is divided into three \&quot;modules\&quot;:
+
+LM is the lowest-level module, and includes very basic objects like vectors an...">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/trongate.css">
+    <link rel="stylesheet" href="css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/functions.js"></script>
+    <script src="js/mohoscripting.js"></script>
+    <script src="js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="js/ga4.js"></script>    <title>Introduction - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="introduction.html" class="selected">Introduction</a>
+                    <a href="script_structure.html">Script Structure</a>
+                    <a href="channel_codes.html">Channel Codes</a>
+                    <a href="code_snippets.html">Code Snippets</a>
+                    <a href="lm_utilities.html">LM Utilities</a>
+                    <a href="scripting-conventions.html">Scripting Conventions</a>
+                    <a href="new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="modules/lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="classes/colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="classes/colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="classes/hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="classes/math.html">Math</a></li>
+                                                        <li class="class-link"><a href="classes/matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="classes/point.html">Point</a></li>
+                                                        <li class="class-link"><a href="classes/rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="classes/rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="classes/stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="classes/string.html">String</a></li>
+                                                        <li class="class-link"><a href="classes/vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="classes/vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="modules/lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="classes/lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="classes/lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="classes/lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="classes/lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="classes/lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="classes/lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="classes/lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="classes/lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="classes/lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="classes/lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="classes/lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="classes/lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="classes/lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="classes/lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="classes/lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="classes/lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="classes/lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="classes/lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="classes/lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="classes/lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="classes/lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="classes/lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="modules/moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="classes/animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="classes/animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="classes/animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="classes/animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="classes/animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="classes/animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="classes/animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="classes/audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="classes/bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="classes/grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="classes/imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="classes/inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="classes/interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="classes/keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="classes/layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="classes/lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="classes/lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="classes/lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="classes/mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="classes/mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="classes/meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="classes/mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="classes/mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="classes/moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="classes/moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="classes/mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="classes/mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="classes/mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="classes/mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="classes/m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="classes/m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="classes/m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="classes/m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="classes/m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="classes/m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="classes/m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="classes/m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="classes/m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="classes/m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="classes/notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="classes/particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="classes/poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="classes/scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="classes/scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="classes/scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="classes/switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="classes/trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="classes/xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1>Introduction</h1><br>
+<br>
+The scripting interface in Moho (Anime Studio) is divided into three "modules":<br>
+<br>
+<b>LM</b> is the lowest-level module, and includes very basic objects like vectors and colors.<br>
+<br>
+<b>LM.GUI</b> is a user interface module that is built on top of Moho's cross-platform user interface library. Scripts can use the user interface widgets in this module to build dialog boxes, and to set up custom interfaces for toolbar buttons.<br>
+<br>
+<b>MOHO</b> is the module that is a direct interface into Moho itself. The objects and functions in the MOHO module allow scripts to create and manipulate layers, vector artwork, bone systems, and more.<br>
+<br>
+<h2>Getting started with scripting</h2><br>
+<h3>Lua</h3><br>
+Moho scripts are written in Lua. This describes the basics of Lua: <a href="https://www.lua.org/pil/contents.html">Programming in Lua</a><br>
+<br>
+If you're already familiar with block-structured languages then you shouldn't have any real problems with Lua.<br>
+<br>
+You will find many descriptions of constants (e.g. Channel Codes, Layer Types ...)  in this website. They include the identifier and its value. Note that the value can (and, indeed, on occasion does) change between different Moho versions. When writing code, always use the identifier and never use the value. (The value is provided only to help decipher the contents of moho data files.)<br>
+<br>
+A word about Global variables.<br>
+-------------------------------------------------<br>
+Rule 1 in the Moho context: if you MUST use a global, then prefix it with some unique to you identifier ... see <a href="script_structure.html"> Script Structure</a>. E.g. Moho uses LM_; other examples are HS_ ,  syn_, SZ_, AE_ ... It's best to use local variables by default except where necessary -- such as all your script functions that Moho expects to find (e.g. function HS_Myscript:Name() ).<br>
+<br>
+A cautionary word about creating Moho data objects.<br>
+-------------------------------------------------------------------------------------<br>
+Most of the Moho data objects will be of Lua type "userdata".  e.g. as shown below the code <br>
+  <b>local vec = LM.Vector2:new_local()</b><br>
+creates "vec" as an object of class <a href="classes/vector2.html" class="class-link">Vector2</a><br>
+Even though the Moho data type includes the word 'local' it is vital to add the Lua 'local' tag.<br>
+if you write:<br>
+ vec = LM.Vector2:new_local()<br>
+(i.e. not expressly defining vec as a local Lua item) this will create a Global variable vec<br>
+<br>
+<br>
+<h3>Lua Versions</h3><br>
+<b>Moho 14 uses Lua version is 5.4. There are some significant differences between 5.4 and 5.2, notably in the math.xxx library and in bitwise operations. The language reference manual for Lua 5.4 is <a href="http://www.lua.org/manual/5.4/"> here. </a> <br>
+<br>
+Earlier versions of Moho (from 12 up to and including version 13.5.x) use Lua version 5.2. The language reference manual is <a href="http://www.lua.org/manual/5.2/">here. </a></b><br>
+<br>
+If your script only uses Lua functions that are present and unchanged in both the two versions there is no need to take any specific action. Similarly, if your script is NOT intended to run in both environments unchanged, no action is necessary.<br>
+If your script uses Lua functions that were in 5.2 but are now changed / deprecated in 5.4 and you want your script to be usable in both Lua 5.2 and 5.4 environments (i.e. in Moho 13.5 and earlier as well as in Moho 14) there are mechanisms to achieve this.<br>
+One approach is:<br>
+>> write the script using Lua 5.2 functions<br>
+>> include a call to HS_LuaCompatibility () -- ideally this should be in any "run once" code (e.g. LoadPrefs or Run) but others such as IsRelevant will also work.<br>
+>> download HS_LuaCompatibility.lua and copy it to the Custom Content / Scripts / Utility folder. <br>
+This is a transitionary service and will be deprecated once there is no significant user base for Lua 5.2 (i.e. Moho 13.5 and earlier versions). (See the <a href="https://mohoscripts.com/script/HS_LuaCompatibility">script download page </a> for more details.)<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<h3>Interfacing with Moho</h3><br>
+You're already in the right place for understanding how to get Moho and your scripts talking to each other...<br>
+<br>
+A good place to start is to take a quick look (don't try to learn them!!) at the "core" classes in Moho : <a href="classes/animchannel.html" class="class-link">AnimChannel</a>, <a href="classes/m-bone.html" class="class-link">M_Bone</a>, <a href="classes/m-curve.html" class="class-link">M_Curve</a>, <a href="classes/m-mesh.html" class="class-link">M_Mesh</a>, <a href="classes/m-point.html" class="class-link">M_Point</a>, <a href="classes/m-shape.html" class="class-link">M_Shape</a>, <a href="classes/m-skeleton.html" class="class-link">M_Skeleton</a>, <a href="classes/mohodoc.html" class="class-link">MohoDoc</a>, <a href="classes/moholayer.html" class="class-link">MohoLayer</a>, <a href="classes/scriptinterface.html" class="class-link">ScriptInterface</a> and get a feel for what's in them and how they fit together.<br>
+<br>
+<h4> The "mesh" family</h4><br>
+Here's a summary of the mesh / point / shape /  curve relationships<br>
+<br>
+>> Mesh "holds" all the points. Points are numbered in the mesh from 0 ... mesh:CountPoints()-1<br>
+<br>
+>> Mesh also holds "curves" - which are ordered lists of points. Curves are numbered from 0 ... mesh:CountCurves()-1<br>
+<br>
+>> A path (a curve) is made up of points. Points are ALSO numbered in a curve from 0 ... curve:CountPoints()-1 Note that these numbers are different -- e.g. Curve(1): Point(3) might be Mesh:Point(44)<br>
+<br>
+>> A curve is made up of segments. They are numbered 0 ... curve:CountSegments() -1. Generally the start point of segment (x) is point in curve (x). If the curve is closed (i.e. a loop) segments = points; if it's not, there's one more point than segments.<br>
+<br>
+>> A shape has edges; they are numbered 0 ... Shape:CountEdges()-1. An edge is a segment of a curve. One segment can be in many shapes.<br>
+<br>
+<br>
+<h3>Writing your script</h3><br>
+This scripting documentation has a <a href="script_structure.html">Script Structure</a> page that sets out the fundamental elements for menu, tool and layer scripts. There's also template generator accessible <a href="new_script.html">here</a>.<br>
+<br>
+If you fancy trying something before starting on a "serious" script, you might like to set yourself a simple challenge - e.g. draw a circle - centre is mouse click, radius is where the "drag" ends. (You could use the LM_Shape tool as a crib sheet for that if you get stuck.) Then build on that to get the circle to glide across the screen ... etc<br>
+<br>
+<h4>a code snippet</h4><br>
+Most Moho data objects don't need to be explicitly created -- calling something that "returns" a class gives you the userdata object: (e.g.) an <a href="classes/m-point.html" class="class-link">M_Point</a> class is returned by M_Mesh:Point(n) so:<br>
+<pre><code>local x = 5                                  -- [url=&quot;https://www.lua.org/pil/4.1.html&quot;]assign a value[/url]
+local vec = LM.Vector2:new_local()    -- [class]LM_Vector2[/class]
+local mesh = moho:Mesh()              -- [method]78[/method]
+local pt = mesh:Point(x)                -- [method]836[/method]
+vec:Set(pt.fPos)                          -- [class]M_Point[/class]</code></pre><br>
+sets vec to be the position of point "5"<br>
+<br>
+<br>
+<h2>Creating objects</h2><br>
+As above, when a script creates new objects in Moho, it will most often not create them directly, but call a function to do the job. For example, a script never creates a new layer object directly, but tells Moho to insert a new layer:<br>
+<pre><code>-- *** Ask Moho to create a new vector layer ***
+local layer = moho:CreateNewLayer(MOHO.LT_VECTOR)</code></pre><br>
+<br>
+Typically the only time a script might need to directly create a new object is for very simple object types, such as points, vectors, and colors. For example, to create a new 2D vector object, a script might do the following:<br>
+<pre><code>-- *** Create a new local variable ***
+local vec = LM.Vector2:new_local()</code></pre><br>
+<br>
+<pre><code>-- *** Create a new global variable ***
+XX_globalVec = LM.Vector2:new()</code></pre><br>
+<br>
+Note that it is NOT possible to set the value of a new variable by including values or variables as part of the xxx:new() or xxx:new_local() call. That is to say: <br>
+local myVar = LM[object type]:new_local (v1, ...) will NOT set the value of myVar.<br>
+Instead create the object then subsequently set its value. For example:<br>
+<pre><code>local cv LM.ColorVector:new_local()
+cv:Set (0.8, 0.3, .0.0, 1.0)</code></pre><br>
+<br>
+<br>
+<br>
+<h2>Common Problems</h2><br>
+<h3>Your script throws an error such as "attempt to call method 'XXXXX' (a nil value)"</h3><br>
+This is often found where you have the correct method but not the correct class of object.<br>
+e.g. myLayer:Layer(0) requires myLayer to be of class <a href="classes/grouplayer.html" class="class-link">GroupLayer</a> and the error will be generated if myLayer has not been cast as such by using <a href="classes/scriptinterface.html" class="class-link">ScriptInterface</a>:<a href="methods/scriptinterface-layerasgroup.html" class="method-link">LayerAsGroup</a> (or, of course, is not any type of layer object)<br>
+<br>
+Generic classes used as the foundation for specific layer types are <a href="classes/moholayer.html" class="class-link">MohoLayer</a> and <a href="classes/animchannel.html" class="class-link">AnimChannel</a><br>
+<br>
+<h3>Your vector assignment looks right, but it doesn't work?!</h3><br>
+You've defined local MyVec = LM.Vector2:new_local()<br>
+You know that mouseEvent.vec is where the mouse event took place.<br>
+But MyVec  = mouseEvent.vec just doesn't work properly!?<br>
+<br>
+That's because MyVec  = mouseEvent.vec creates an instance of mouseEvent.vec -- and that means that MyVec will keep jumping to the mouse position.<br>
+<br>
+To get the value, it's necessary to set each element separately:<br>
+MyVec.x = mouseEvent.vec.x<br>
+MyVec.y = mouseEvent.vec.y<br>
+<br>
+or use the <a href="methods/155.html">LM_Vector2:Set(vec2)</a> method:  MyVec:Set(mouseEvent.vec)<br>
+<br>
+<br>
+Similarly for other moho vectors (LM_Vector3, LM_ColorVector ...)<br>
+<br>
+<br>
+<br>
+<h3>Moho crashes but your code looks right!</h3><br>
+Check that you've correctly called a method. e.g. moho:CountPoints() and not moho.CountPoints()<br>
+<br>
+function t:f(arg) has a implicit first arg of self so the definition is actually the same as function t.f(self, arg).<br>
+In other words moho:CountPoints() is just shorthand for moho.CountPoints(moho). Generally, scripters will use Class:Method() rather than Class.Method(Class)<br>
+<br>
+Note that attributes (properties) are properly referenced by Class.Attribute
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

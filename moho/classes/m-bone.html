@@ -1,0 +1,885 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Class M_Bone - MohoScripting.com">
+    <meta property="og:description" content="The M_Bone class represents one bone in a skeleton.">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="../site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="../css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/trongate.css">
+    <link rel="stylesheet" href="../css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="../css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="../css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="../ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/functions.js"></script>
+    <script src="../js/mohoscripting.js"></script>
+    <script src="../js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="../gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="../js/ga4.js"></script>    <title>Class M_Bone - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="../index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="../users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="../introduction.html">Introduction</a>
+                    <a href="../script_structure.html">Script Structure</a>
+                    <a href="../channel_codes.html">Channel Codes</a>
+                    <a href="../code_snippets.html">Code Snippets</a>
+                    <a href="../lm_utilities.html">LM Utilities</a>
+                    <a href="../scripting-conventions.html">Scripting Conventions</a>
+                    <a href="../new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="../modules/lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="math.html">Math</a></li>
+                                                        <li class="class-link"><a href="matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="point.html">Point</a></li>
+                                                        <li class="class-link"><a href="rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="string.html">String</a></li>
+                                                        <li class="class-link"><a href="vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link selected"><a href="m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="../site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1 class="module-heading">Class <span class="module-name">M_Bone</span></h1>
+<div class="version-div">Version added: <span class="version-number">before 9.5</span></div>
+
+
+<div class="module-description">The M_Bone class represents one bone in a skeleton.</div>
+
+
+        <h2>Methods of <span class="class-name">M_Bone</span>:</h2>
+<table class="methods-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Returns</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-angleweight.html" class="method-link">AngleWeight</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AngleWeight</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">real</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-aredynamicsactive.html" class="method-link">AreDynamicsActive</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AreDynamicsActive</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-deselectkeys.html" class="method-link">DeselectKeys</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DeselectKeys</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-displaywidth.html" class="method-link">DisplayWidth</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DisplayWidth</span><span class="signature-parenthesis">(</span><span class="signature-arguments">displayScale</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">real</span></td>
+                <td>Tells scripts how wide a particular bone will be displayed on screen. Takes into account the scaling of the layer, overall canvas zoom, etc.</td>
+                <td class="version-td">13.5.3</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-enablearcsolver.html" class="method-link">EnableArcSolver</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">EnableArcSolver</span><span class="signature-parenthesis">(</span><span class="signature-arguments">b</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-hasselectedkeys.html" class="method-link">HasSelectedKeys</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">HasSelectedKeys</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-isarcsolverenabled.html" class="method-link">IsArcSolverEnabled</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsArcSolverEnabled</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-isgroupvisible.html" class="method-link">IsGroupVisible</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsGroupVisible</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">13.5.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-islabelshowing.html" class="method-link">IsLabelShowing</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsLabelShowing</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-iszerolength.html" class="method-link">IsZeroLength</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsZeroLength</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-name.html" class="method-link">Name</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Name</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Returns the name of the bone</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-parentalflipfactor.html" class="method-link">ParentalFlipFactor</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ParentalFlipFactor</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">real</span></td>
+                <td>Added in version 11</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-posweight.html" class="method-link">PosWeight</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PosWeight</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">real</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-scaleweight.html" class="method-link">ScaleWeight</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ScaleWeight</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">real</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-setangleweight.html" class="method-link">SetAngleWeight</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetAngleWeight</span><span class="signature-parenthesis">(</span><span class="signature-arguments">w</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-setname.html" class="method-link">SetName</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetName</span><span class="signature-parenthesis">(</span><span class="signature-arguments">name</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Sets the name of the bone</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-setposweight.html" class="method-link">SetPosWeight</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetPosWeight</span><span class="signature-parenthesis">(</span><span class="signature-arguments">w</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-setscaleweight.html" class="method-link">SetScaleWeight</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetScaleWeight</span><span class="signature-parenthesis">(</span><span class="signature-arguments">w</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 14.0</td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-settags.html" class="method-link">SetTags</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetTags</span><span class="signature-parenthesis">(</span><span class="signature-arguments">tags</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Sets the bone color</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-showlabel.html" class="method-link">ShowLabel</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ShowLabel</span><span class="signature-parenthesis">(</span><span class="signature-arguments">b</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 9.5</td>
+                <td class="version-td">9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/m_bone-tags.html" class="method-link">Tags</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Tags</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the bone color</td>
+                <td class="version-td">9.5</td>
+            </tr>
+            </tbody>
+</table>
+        
+        <h2><span id="class_properties"></span>Properties of <span class="class-name">M_Bone</span>:</h2>
+<table class="properties-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Type</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAngle</td>
+                <td><span class="data-type">real</span></td>
+                <td>the bone's current angle                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAngleControlDelay</td>
+                <td><span class="data-type">int32</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAngleControlParent</td>
+                <td><span class="data-type">int32</span></td>
+                <td>an id number to the bone's angle control bone (-1 if the bone has no angle control)                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAngleControlScale</td>
+                <td><span class="data-type">real</span></td>
+                <td>the scale value for the bone's angle control                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAngleDampingForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0 to replace fDampingForce                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAngleDynamics</td>
+                <td><span class="data-type">bool</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAngleSpringForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0 to replace fSpringForce                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAngleTorqueForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0 to replace fTorqueForce                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAnimAngle</td>
+                <td><a href="animval.html" class="data-type property-class-link">AnimVal</a></td>
+                <td>the bon'e animated angle                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAnimParent</td>
+                <td><a href="animval.html" class="data-type property-class-link">AnimVal</a></td>
+                <td>the bon'e animated parent ID                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAnimPos</td>
+                <td><a href="animvec2.html" class="data-type property-class-link">AnimVec2</a></td>
+                <td>the bone's animated position                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fAnimScale</td>
+                <td><a href="animval.html" class="data-type property-class-link">AnimVal</a></td>
+                <td>the bone's animated scale                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fBoneDynamics</td>
+                <td><a href="animbool.html" class="data-type property-class-link">AnimBool</a></td>
+                <td>true if bone dynamics are on for this bone                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fConstraints</td>
+                <td><span class="data-type">bool</span></td>
+                <td>true if the bone has min/max angle constraints, otherwise false                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fDampingForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>the influence of damping on bone dynamics                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fFixedAngle</td>
+                <td><span class="data-type">bool</span></td>
+                <td>true if the bone's Independent Angle toggle is on                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fFlipH</td>
+                <td><a href="animbool.html" class="data-type property-class-link">AnimBool</a></td>
+                <td>the bone's animated end flip                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fFlipV</td>
+                <td><a href="animbool.html" class="data-type property-class-link">AnimBool</a></td>
+                <td>the bone's animated side flip                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fHidden</td>
+                <td><span class="data-type">bool</span></td>
+                <td>true if bone is hidden                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fIgnoredByIK</td>
+                <td><span class="data-type">bool</span></td>
+                <td>true if bone is ignored by IK                                    </td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fIKGlobalAngle</td>
+                <td><a href="animval.html" class="data-type property-class-link">AnimVal</a></td>
+                <td>the bone's IK angle animation channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fIKLock</td>
+                <td><a href="animbool.html" class="data-type property-class-link">AnimBool</a></td>
+                <td>the bone's IK lock animation channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fIKParentTarget</td>
+                <td><a href="animvec2.html" class="data-type property-class-link">AnimVec2</a></td>
+                <td>the bone's IK target animation channel                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fLength</td>
+                <td><span class="data-type">real</span></td>
+                <td>the bone's length                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fMaxAutoScaling</td>
+                <td><span class="data-type">real</span></td>
+                <td>the bone's Maximum IK Stretching value                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fMaxConstraint</td>
+                <td><span class="data-type">real</span></td>
+                <td>maximum angle                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fMinConstraint</td>
+                <td><span class="data-type">real</span></td>
+                <td>minimum angle                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fMovedMatrix</td>
+                <td><a href="matrix.html" class="data-type property-class-link">Matrix</a></td>
+                <td>the transformation matrix for the bone's current alignment                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fName</td>
+                <td><a href="string.html" class="data-type property-class-link">String</a></td>
+                <td>the name of the bone                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fOffset</td>
+                <td><a href="vector2.html" class="data-type property-class-link">Vector2</a></td>
+                <td>the bone's 2D offset value                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fParent</td>
+                <td><span class="data-type">int32</span></td>
+                <td>an id number to the bone's parent bone (-1 if the bone has no parent)                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPhysicsLockTip</td>
+                <td><span class="data-type">bool</span></td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPhysicsMotorSpeed</td>
+                <td><a href="animval.html" class="data-type property-class-link">AnimVal</a></td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPhysicsRadius</td>
+                <td><span class="data-type">real</span></td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPhysicsReturnToZero</td>
+                <td><span class="data-type">bool</span></td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPhysicsTorque</td>
+                <td><span class="data-type">real</span></td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPos</td>
+                <td><a href="vector2.html" class="data-type property-class-link">Vector2</a></td>
+                <td>the bone's current position                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPosControlDelay</td>
+                <td><span class="data-type">int32</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPosControlParent</td>
+                <td><span class="data-type">int32</span></td>
+                <td>an id number to the bone's position control bone (-1 if the bone has no position control)                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPosControlScale</td>
+                <td><a href="vector2.html" class="data-type property-class-link">Vector2</a></td>
+                <td>the scale value for the bone's position control                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPosDampingForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPosDynamics</td>
+                <td><span class="data-type">bool</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPosSpringForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPosTorqueForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fPtMatrix</td>
+                <td><a href="matrix.html" class="data-type property-class-link">Matrix</a></td>
+                <td>the transformation matrix for the influence the bone has over vector points                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fRestMatrix</td>
+                <td><a href="matrix.html" class="data-type property-class-link">Matrix</a></td>
+                <td>the transformation matrix for the bone at rest                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScale</td>
+                <td><span class="data-type">real</span></td>
+                <td>the bone's current scale                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScaleControlDelay</td>
+                <td><span class="data-type">int32</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScaleControlParent</td>
+                <td><span class="data-type">int32</span></td>
+                <td>an id number to the bone's scale control bone (-1 if the bone has no scale control)                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScaleControlScale</td>
+                <td><span class="data-type">real</span></td>
+                <td>the scale value for the bone's scale control                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScaleDampingForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScaleDynamics</td>
+                <td><span class="data-type">bool</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScaleSpringForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScaleTorqueForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>Added in version 14.0                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fScalingMode</td>
+                <td><span class="data-type">int32</span></td>
+                <td>Added in version 10. Values: 0 - manual, 1 - two-dimensional, 2 - squash/stretch                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fSelected</td>
+                <td><span class="data-type">bool</span></td>
+                <td>true if the bone is selected, otherwise false                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fShy</td>
+                <td><span class="data-type">bool</span></td>
+                <td>true if the bone is a shy bone                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fSpringForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>the influence of springiness on bone dynamics                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fSquashStretchScaling</td>
+                <td><span class="data-type">real</span></td>
+                <td>the bone's Squash-Stretch Scaling factor                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fStrength</td>
+                <td><span class="data-type">real</span></td>
+                <td>the bone's strength                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fTargetBone</td>
+                <td><a href="animval.html" class="data-type property-class-link">AnimVal</a></td>
+                <td>ID of the current target bone. Added in version 10                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fTempAngle</td>
+                <td><span class="data-type">real</span></td>
+                <td>a temporary variable to store the angle                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fTempLength</td>
+                <td><span class="data-type">real</span></td>
+                <td>a temporary variable to store the length                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fTempPos</td>
+                <td><a href="vector2.html" class="data-type property-class-link">Vector2</a></td>
+                <td>a temporary variable to store the position                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fTempScale</td>
+                <td><span class="data-type">real</span></td>
+                <td>a temporary variable to store the scale                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fTorqueForce</td>
+                <td><span class="data-type">real</span></td>
+                <td>the influence of torque on bone dynamics                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">fWindDynamics</td>
+                <td><span class="data-type">bool</span></td>
+                <td>                                    </td>
+                <td class="version-td">13.5.2</td>
+            </tr>
+            </tbody>
+</table>
+        
+
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="../about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="../help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="../moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="../moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

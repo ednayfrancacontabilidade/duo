@@ -14,6 +14,7 @@ Guia de design online do **duo**, construído a partir do levantamento completo 
 | Tipografia | espécime da Feather Bold ("Pena Ousada"), alfabeto completo, exemplos e regras de uso (entrelinha 100–110%, mín. 30 px, sempre minúsculas, à esquerda) |
 | Ilustração | anatomia do Duo (coruja expressiva), expressões, kit do rosto (5 estilos de olhos, narizes, bocas, cabelo, corpo), do/don't e o elenco de personagens em SVG |
 | Exemplos | post, notificação, componentes de interface e card de mensagem |
+| Moho Pro | hub de scripting com catálogo pesquisável: 91 classes, 1.346 métodos, 11 snippets e os docs originais em `moho/` |
 | Galeria | as 58 pranchas originais com lightbox |
 
 ## Personagens em SVG
@@ -25,13 +26,23 @@ Guia de design online do **duo**, construído a partir do levantamento completo 
 - `flor.svg` · forma-assinatura da marca
 - `favicon.svg` · ícone do site
 
+## Scripting no Moho Pro
+
+- `moho.html` — hub no estilo do guia: os três módulos (LM, LM.GUI, MOHO), exemplo de script em Lua e catálogo pesquisável de classes, métodos, snippets, temas e versões.
+- `moho/` — espelho completo do mohoscripting.com (documentação não oficial de scripting do Moho, por Stan Zuliy), preservado offline com links relativos.
+- Dados do catálogo gerados em `js/moho-data.js`; interação em `js/moho.js`.
+
 ## Estrutura
 
 ```
 .
-├── index.html            # página única do guia
+├── index.html            # guia de design (página única)
+├── moho.html             # hub de scripting do Moho Pro
 ├── css/styles.css        # tokens e estilos
 ├── js/script.js          # galeria, lightbox, copiar cores, slider, nav
+├── js/moho-data.js       # catálogo do Moho (gerado do espelho)
+├── js/moho.js            # renderização + busca do catálogo
+├── moho/                 # espelho de mohoscripting.com
 └── assets
     ├── fonts/feather-bold.ttf
     ├── prints/001.png … 058.png

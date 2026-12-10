@@ -1,0 +1,792 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Class AnimVec3 - MohoScripting.com">
+    <meta property="og:description" content="The AnimVec3 class represents an animated sequence of 3D vector values.">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="../site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="../css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/trongate.css">
+    <link rel="stylesheet" href="../css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="../css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="../css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="../ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="../ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/functions.js"></script>
+    <script src="../js/mohoscripting.js"></script>
+    <script src="../js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="../gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="../js/ga4.js"></script>    <title>Class AnimVec3 - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="../index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="../users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="../introduction.html">Introduction</a>
+                    <a href="../script_structure.html">Script Structure</a>
+                    <a href="../channel_codes.html">Channel Codes</a>
+                    <a href="../code_snippets.html">Code Snippets</a>
+                    <a href="../lm_utilities.html">LM Utilities</a>
+                    <a href="../scripting-conventions.html">Scripting Conventions</a>
+                    <a href="../new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="../modules/lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="math.html">Math</a></li>
+                                                        <li class="class-link"><a href="matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="point.html">Point</a></li>
+                                                        <li class="class-link"><a href="rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="string.html">String</a></li>
+                                                        <li class="class-link"><a href="vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../modules/moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link selected"><a href="animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="../site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1 class="module-heading">Class <span class="module-name">AnimVec3</span></h1>
+<div class="version-div">Version added: <span class="version-number">before 9.5</span></div>
+
+<div class="inheritance-div"><a href="animchannel.html" class="parent-class-link">AnimChannel</a><span class="inheritance-divider">&gt;</span><span class="current-class-name">AnimVec3</span></div>
+<div class="module-description">The AnimVec3 class represents an animated sequence of 3D vector values.</div>
+
+
+        <h2>Methods of <span class="class-name">AnimVec3</span>:</h2>
+<table class="methods-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Returns</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animvec3-aredimensionssplit.html" class="method-link">AreDimensionsSplit</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AreDimensionsSplit</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animvec3-dimensionchannel.html" class="method-link">DimensionChannel</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DimensionChannel</span><span class="signature-parenthesis">(</span><span class="signature-arguments">dim</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animval.html" class="return-type return-class-link">AnimVal</a></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animvec3-getvalue.html" class="method-link">GetValue</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetValue</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="vector3.html" class="return-type return-class-link">Vector3</a></td>
+                <td>Return the value of this channel at a given frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animvec3-getvaluebyid.html" class="method-link">GetValueByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetValueByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="vector3.html" class="return-type return-class-link">Vector3</a></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animvec3-setvalue.html" class="method-link">SetValue</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetValue</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when, val</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Set the value at a given frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animvec3-setvaluebyid.html" class="method-link">SetValueByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetValueByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id, val</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animvec3-splitdimensions.html" class="method-link">SplitDimensions</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SplitDimensions</span><span class="signature-parenthesis">(</span><span class="signature-arguments">b</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animvec3-syncsplitdimensionsback.html" class="method-link">SyncSplitDimensionsBack</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SyncSplitDimensionsBack</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+            </tbody>
+</table>
+                <h2>Methods inherited from <a class="class-link" href="animchannel.html">AnimChannel</a>:</h2>
+<table class="methods-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Returns</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-action.html" class="method-link">Action</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Action</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animchannel.html" class="return-type return-class-link">AnimChannel</a></td>
+                <td>Returns action channel by index</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-actionbyname.html" class="method-link">ActionByName</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ActionByName</span><span class="signature-parenthesis">(</span><span class="signature-arguments">name</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="animchannel.html" class="return-type return-class-link">AnimChannel</a></td>
+                <td>Returns the action channel.</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-actionname.html" class="method-link">ActionName</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ActionName</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-activateaction.html" class="method-link">ActivateAction</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ActivateAction</span><span class="signature-parenthesis">(</span><span class="signature-arguments">name</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-addkey.html" class="method-link">AddKey</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AddKey</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Adds a new keyframe at the given frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-channeltype.html" class="method-link">ChannelType</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ChannelType</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the type of animation channel you're working with</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-clear.html" class="method-link">Clear</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Clear</span><span class="signature-parenthesis">(</span><span class="signature-arguments">zeroFrame</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Clears a channel, removing all keyframes</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-clearafter.html" class="method-link">ClearAfter</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ClearAfter</span><span class="signature-parenthesis">(</span><span class="signature-arguments">frame</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-clearbefore.html" class="method-link">ClearBefore</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ClearBefore</span><span class="signature-parenthesis">(</span><span class="signature-arguments">frame</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-countactions.html" class="method-link">CountActions</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountActions</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-countkeys.html" class="method-link">CountKeys</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CountKeys</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the number of keyframes in the channel</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-currentaction.html" class="method-link">CurrentAction</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CurrentAction</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-deletekey.html" class="method-link">DeleteKey</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DeleteKey</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Deletes a keyframe at the specified frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-deletekeybyid.html" class="method-link">DeleteKeyByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DeleteKeyByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-duration.html" class="method-link">Duration</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Duration</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the duration of the animation channel (basically, the time of the last keyframe)</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-getclosestkeyid.html" class="method-link">GetClosestKeyID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetClosestKeyID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the closest keyframe to the left from the given frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-getkeyinterp-1.html" class="method-link">GetKeyInterp</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetKeyInterp</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when, interp</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-getkeyinterp-2.html" class="method-link">GetKeyInterp</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetKeyInterp</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when, interpMode, val1, val2</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Gets basic information about a key</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-getkeyinterpbyid-1.html" class="method-link">GetKeyInterpByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetKeyInterpByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id, interp</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-getkeyinterpbyid-2.html" class="method-link">GetKeyInterpByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetKeyInterpByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id, interpMode, val1, val2</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-getkeyinterpmode.html" class="method-link">GetKeyInterpMode</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetKeyInterpMode</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-getkeyinterpmodebyid.html" class="method-link">GetKeyInterpModeByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetKeyInterpModeByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-getkeywhen.html" class="method-link">GetKeyWhen</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">GetKeyWhen</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int32</span></td>
+                <td>Returns the frame number for the key with the given id</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-haskey.html" class="method-link">HasKey</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">HasKey</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Tests whether the channel has a keyframe at a given frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-insertaction.html" class="method-link">InsertAction</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">InsertAction</span><span class="signature-parenthesis">(</span><span class="signature-arguments">name, when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-insertactionbyreference.html" class="method-link">InsertActionByReference</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">InsertActionByReference</span><span class="signature-parenthesis">(</span><span class="signature-arguments">name, when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-iskeyselected.html" class="method-link">IsKeySelected</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsKeySelected</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-iskeyselectedbyid.html" class="method-link">IsKeySelectedByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsKeySelectedByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-ismuted.html" class="method-link">IsMuted</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">IsMuted</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">bool</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-makekeyframesconsistent.html" class="method-link">MakeKeyframesConsistent</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">MakeKeyframesConsistent</span><span class="signature-parenthesis">(</span><span class="signature-arguments">deleteDuplicates</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>make sure the keyframes are all in order according to time, and remove any that overlap</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-mute.html" class="method-link">Mute</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Mute</span><span class="signature-parenthesis">(</span><span class="signature-arguments">b</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Added in version 12</td>
+                <td class="version-td">12.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-reset.html" class="method-link">Reset</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Reset</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Sets the value at a given frame to be the same as the value at frame 0</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-setkeyinterp-1.html" class="method-link">SetKeyInterp</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetKeyInterp</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when, interpMode, val1, val2</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Sets the interpolation mode at a specified frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-setkeyinterp-2.html" class="method-link">SetKeyInterp</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetKeyInterp</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when, interp</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Sets the interpolation mode at a specified frame</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-setkeyinterpbyid-1.html" class="method-link">SetKeyInterpByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetKeyInterpByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id, interpMode, val1, val2</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Sets the interpolation mode for a specified keyframe</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-setkeyinterpbyid-2.html" class="method-link">SetKeyInterpByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetKeyInterpByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id, interp</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Sets the interpolation mode for a specified keyframe</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-setkeyselected.html" class="method-link">SetKeySelected</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetKeySelected</span><span class="signature-parenthesis">(</span><span class="signature-arguments">when, sel</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-setkeyselectedbyid.html" class="method-link">SetKeySelectedByID</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetKeySelectedByID</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id, sel</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-setkeywhen.html" class="method-link">SetKeyWhen</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetKeyWhen</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id, when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-setkeywhennorestriction.html" class="method-link">SetKeyWhenNoRestriction</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SetKeyWhenNoRestriction</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id, when</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>allow keyframes to be set before/after each other, or even on top of each other</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-storevalue.html" class="method-link">StoreValue</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">StoreValue</span><span class="signature-parenthesis">(</span><span class="signature-arguments"></span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td>Stores the current value as a keyframe</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../methods/animchannel-swapkeys.html" class="method-link">SwapKeys</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SwapKeys</span><span class="signature-parenthesis">(</span><span class="signature-arguments">id1, id2</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">void</span></td>
+                <td></td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>
+        
+        <h2><span id="class_properties"></span>Properties of <span class="class-name">AnimVec3</span>:</h2>
+<table class="properties-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Type</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="property-name" onclick="copyText(this)" title="Click to Copy Property's Name to Clipboard">value</td>
+                <td><a href="vector3.html" class="data-type property-class-link">Vector3</a></td>
+                <td>The current value of the channel.                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>
+                        
+
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="../about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="../help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="../moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="../moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="../js/app.js"></script>
+</body>
+
+</html>

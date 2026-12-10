@@ -1,0 +1,1048 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Unofficial Moho (Anime Studio) Lua Scripting Documentation">
+	<meta name="keywords" content="Moho scripting, animation scripts, Moho tools, animation resources, scripting tutorials, Moho community, animation workflow, Moho script downloads, Lua scripts for Moho, animation automation, anime studio, documentation, graphic, lm, lm.gui, lost, lostmarble, lua, marble, moho, moho pro, scripting, smithmicro, studio, vector">
+	<meta name="author" content="Stan Zuliy">
+    <meta property="og:title" content="Module LM.GUI - MohoScripting.com">
+    <meta property="og:description" content="LM.GUI is a user interface module that is built on top of Anime Studio&#039;s cross-platform user interface library. Scripts can use the user interface widgets in this module to build dialog boxes, and to set up custom interfaces for toolbar buttons.">
+    <meta property="og:image" content="https://mohoscripting.com/site-images/mohoscripting-og-image.png">
+    <meta property="og:url" content="https://mohoscripting.com">
+    <meta property="og:type" content="website">
+    <!-- Removed by WebCopy --><!--<base href="https://mohoscripting.com/">--><!-- Removed by WebCopy -->
+    <link rel="icon" href="../../site-images/mohoscripting-favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="../../css2?family=Monda&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/trongate.css">
+    <link rel="stylesheet" href="../../css/mohoscripting.css?rev=20260807">
+    <link rel="stylesheet" href="../../css/themes/light.css?rev=1768520365">
+    <link rel="stylesheet" href="../../css/hljs-styles/atom-one-light.min.css">
+    <!-- <script src="js/highlight.min.js"></script> -->
+     <script src="../../ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+     <script src="../../ajax/libs/highlight.js/11.11.1/languages/lua.min.js"></script>
+     <script src="../../ajax/libs/highlight.js/11.11.1/languages/cpp.min.js"></script>
+    <script src="../../js/components.js"></script>
+    <script src="../../js/functions.js"></script>
+    <script src="../../js/mohoscripting.js"></script>
+    <script src="../../js/trongate-mx.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async="" src="../../gtag/js?id=G-F8N2T8TXT2"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-F8N2T8TXT2');
+    </script>
+    <script src="../../js/ga4.js"></script>    <title>Module LM.GUI - MohoScripting.com</title>
+</head>
+
+<body>
+    <div class="main-container">
+        <!-- Top Menu -->
+        <header class="top-menu">
+    <a href="../../index.htm" class="main-logo"></a>
+    <div class="menu-toggle" id="menuToggle">
+        &#9776; Menu
+    </div>
+    <nav class="top-nav">              
+        <div class="search">
+            <form class="top-search-form" action="search/general" method="get">
+                <input type="text" name="subject" class="search-subject-input" placeholder="Search...">
+                <input type="submit" value="" id="search-submit" name="" class="search-submit">
+            </form>
+        </div>
+
+                    <a href="../../users/login.html">Login</a>
+            </nav>
+</header>
+        <!-- Left Navigation Menu -->
+        <aside class="side-nav nav-menu" id="sideNav">
+    <div class="links">
+                    <a href="../../introduction.html">Introduction</a>
+                    <a href="../../script_structure.html">Script Structure</a>
+                    <a href="../../channel_codes.html">Channel Codes</a>
+                    <a href="../../code_snippets.html">Code Snippets</a>
+                    <a href="../../lm_utilities.html">LM Utilities</a>
+                    <a href="../../scripting-conventions.html">Scripting Conventions</a>
+                    <a href="../../new_script.html">Create New Script</a>
+            </div>
+    <div class="modules-divider">Modules:</div>
+    <div class="modules">
+                                <div class="module-link"><a href="../lm.html">LM</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../../classes/bbox.html">BBox</a></li>
+                                                        <li class="class-link"><a href="../../classes/colorops.html">ColorOps</a></li>
+                                                        <li class="class-link"><a href="../../classes/colorvector.html">ColorVector</a></li>
+                                                        <li class="class-link"><a href="../../classes/hsv-color.html">hsv_color</a></li>
+                                                        <li class="class-link"><a href="../../classes/math.html">Math</a></li>
+                                                        <li class="class-link"><a href="../../classes/matrix.html">Matrix</a></li>
+                                                        <li class="class-link"><a href="../../classes/point.html">Point</a></li>
+                                                        <li class="class-link"><a href="../../classes/rect.html">Rect</a></li>
+                                                        <li class="class-link"><a href="../../classes/rgb-color.html">rgb_color</a></li>
+                                                        <li class="class-link"><a href="../../classes/stopwatch.html">Stopwatch</a></li>
+                                                        <li class="class-link"><a href="../../classes/string.html">String</a></li>
+                                                        <li class="class-link"><a href="../../classes/vector2.html">Vector2</a></li>
+                                                        <li class="class-link"><a href="../../classes/vector3.html">Vector3</a></li>
+                            </ul>
+                                <div class="module-link selected"><a href="../lm-gui.html">LM.GUI</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../../classes/lm-anglewidget.html">LM_AngleWidget</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-basewidget.html">LM_BaseWidget</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-button.html">LM_Button</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-checkbox.html">LM_CheckBox</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-colorswatch.html">LM_ColorSwatch</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-dialog.html">LM_Dialog</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-divider.html">LM_Divider</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-dynamictext.html">LM_DynamicText</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-graphics.html">LM_Graphics</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-graphics-opengl-fixed.html">LM_Graphics_OpenGL_Fixed</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-imagetextlist.html">LM_ImageTextList</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-layoutview.html">LM_LayoutView</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-menu.html">LM_Menu</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-message.html">LM_Message</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-popupdialog.html">LM_PopupDialog</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-popupmenu.html">LM_PopupMenu</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-radiobutton.html">LM_RadioButton</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-scrollbar.html">LM_ScrollBar</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-shortbutton.html">LM_ShortButton</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-simpledialog.html">LM_SimpleDialog</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-slider.html">LM_Slider</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-statictext.html">LM_StaticText</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-textcontrol.html">LM_TextControl</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-textlist.html">LM_TextList</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-view.html">LM_View</a></li>
+                            </ul>
+                                <div class="module-link"><a href="../moho.html">MOHO</a></div>
+            <ul>
+                                                        <li class="class-link"><a href="../../classes/animbool.html">AnimBool</a></li>
+                                                        <li class="class-link"><a href="../../classes/animchannel.html">AnimChannel</a></li>
+                                                        <li class="class-link"><a href="../../classes/animcolor.html">AnimColor</a></li>
+                                                        <li class="class-link"><a href="../../classes/animstring.html">AnimString</a></li>
+                                                        <li class="class-link"><a href="../../classes/animval.html">AnimVal</a></li>
+                                                        <li class="class-link"><a href="../../classes/animvec2.html">AnimVec2</a></li>
+                                                        <li class="class-link"><a href="../../classes/animvec3.html">AnimVec3</a></li>
+                                                        <li class="class-link"><a href="../../classes/audiolayer.html">AudioLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/bonelayer.html">BoneLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/grouplayer.html">GroupLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/imagelayer.html">ImageLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/inputdeviceevent.html">InputDeviceEvent</a></li>
+                                                        <li class="class-link"><a href="../../classes/interpsetting.html">InterpSetting</a></li>
+                                                        <li class="class-link"><a href="../../classes/keyevent.html">KeyEvent</a></li>
+                                                        <li class="class-link"><a href="../../classes/layercomp.html">LayerComp</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-fontpreview.html">LM_FontPreview</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-meshpreview.html">LM_MeshPreview</a></li>
+                                                        <li class="class-link"><a href="../../classes/lm-secureaccess.html">LM_SecureAccess</a></li>
+                                                        <li class="class-link"><a href="../../classes/mesh3dlayer.html">Mesh3DLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/mesh3doptions.html">Mesh3DOptions</a></li>
+                                                        <li class="class-link"><a href="../../classes/meshlayer.html">MeshLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohodoc.html">MohoDoc</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohoglobals.html">MohoGlobals</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayer.html">MohoLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayerchannel.html">MohoLayerChannel</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayerref.html">MohoLayerRef</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayerrefsyncoptions.html">MohoLayerRefSyncOptions</a></li>
+                                                        <li class="class-link"><a href="../../classes/moholayerrenderoptions.html">MohoLayerRenderOptions</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohophysicsoptions.html">MohoPhysicsOptions</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohorenderstyle.html">MohoRenderStyle</a></li>
+                                                        <li class="class-link"><a href="../../classes/mohoview.html">MohoView</a></li>
+                                                        <li class="class-link"><a href="../../classes/mouseevent.html">MouseEvent</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-bone.html">M_Bone</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-bonegroup.html">M_BoneGroup</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-curve.html">M_Curve</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-face3d.html">M_Face3D</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-material3d.html">M_Material3D</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-mesh.html">M_Mesh</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-mesh3d.html">M_Mesh3D</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-point.html">M_Point</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-pointgroup.html">M_PointGroup</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-shape.html">M_Shape</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-skeleton.html">M_Skeleton</a></li>
+                                                        <li class="class-link"><a href="../../classes/m-style.html">M_Style</a></li>
+                                                        <li class="class-link"><a href="../../classes/notelayer.html">NoteLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/particlelayer.html">ParticleLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/poseractorgroup.html">PoserActorGroup</a></li>
+                                                        <li class="class-link"><a href="../../classes/scriptinterface.html">ScriptInterface</a></li>
+                                                        <li class="class-link"><a href="../../classes/scriptinterfacehelper.html">ScriptInterfaceHelper</a></li>
+                                                        <li class="class-link"><a href="../../classes/scriptprefs.html">ScriptPrefs</a></li>
+                                                        <li class="class-link"><a href="../../classes/switchlayer.html">SwitchLayer</a></li>
+                                                        <li class="class-link"><a href="../../classes/trackingpoint.html">TrackingPoint</a></li>
+                                                        <li class="class-link"><a href="../../classes/xgraphics.html">XGraphics</a></li>
+                            </ul>
+            </div>
+</aside>
+        <!-- Main Content Area -->
+        <main class="main-content with-tv">
+                 
+            <div class="tv">
+                <a id="lm-tv" href="https://mohoanimation.com/update" target="_blank" rel="noopener">
+                    <img src="../../site_images/lm/tv_14.5.png" alt="Image">
+                </a>
+            </div>
+                <section class="main-section">
+                <h1 class="module-heading">Module <span class="module-name">LM.GUI</span></h1>
+<div class="module-description"><b>LM.GUI</b> is a user interface module that is built on top of Anime Studio's cross-platform user interface library. Scripts can use the user interface widgets in this module to build dialog boxes, and to set up custom interfaces for toolbar buttons.</div>
+
+
+<div>
+    <h2>Methods:</h2>
+<table class="methods-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Returns</td>
+            <td>Description</td>
+            <td>Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-alert.html" class="method-link">Alert</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Alert</span><span class="signature-parenthesis">(</span><span class="signature-arguments">alertType, str1, str2, str3, but1, but2, but3</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">int</span></td>
+                <td>Presents the user with an alert box</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-anglewidget.html" class="method-link">AngleWidget</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">AngleWidget</span><span class="signature-parenthesis">(</span><span class="signature-arguments">msg, horizontal</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-anglewidget.html" class="return-type return-class-link">LM_AngleWidget</a></td>
+                <td>Creates a new <a href="../../classes/lm-anglewidget.html" class="class-link">LM_AngleWidget</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-button.html" class="method-link">Button</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Button</span><span class="signature-parenthesis">(</span><span class="signature-arguments">label, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-button.html" class="return-type return-class-link">LM_Button</a></td>
+                <td>Creates a new <a href="../../classes/lm-button.html" class="class-link">LM_Button</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-checkbox.html" class="method-link">CheckBox</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">CheckBox</span><span class="signature-parenthesis">(</span><span class="signature-arguments">label, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-checkbox.html" class="return-type return-class-link">LM_CheckBox</a></td>
+                <td>Creates a new <a href="../../classes/lm-checkbox.html" class="class-link">LM_CheckBox</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-colorswatch.html" class="method-link">ColorSwatch</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ColorSwatch</span><span class="signature-parenthesis">(</span><span class="signature-arguments">allowAlpha, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-colorswatch.html" class="return-type return-class-link">LM_ColorSwatch</a></td>
+                <td>Creates a new <a href="../../classes/lm-colorswatch.html" class="class-link">LM_ColorSwatch</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-cursor.html" class="method-link">Cursor</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Cursor</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path, hotX, hotY</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">LM_Cursor</span></td>
+                <td>Creates a new Cursor object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-divider.html" class="method-link">Divider</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Divider</span><span class="signature-parenthesis">(</span><span class="signature-arguments">vertical</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-divider.html" class="return-type return-class-link">LM_Divider</a></td>
+                <td>Creates a new <a href="../../classes/lm-divider.html" class="class-link">LM_Divider</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-dynamictext.html" class="method-link">DynamicText</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">DynamicText</span><span class="signature-parenthesis">(</span><span class="signature-arguments">label, width</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-dynamictext.html" class="return-type return-class-link">LM_DynamicText</a></td>
+                <td>Creates a new <a href="../../classes/lm-dynamictext.html" class="class-link">LM_DynamicText</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-imagebutton.html" class="method-link">ImageButton</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ImageButton</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path, tooltip, checkbox, msg, recolor</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-button.html" class="return-type return-class-link">LM_Button</a></td>
+                <td>Creates a button with a .png image background</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-imagepopupmenu.html" class="method-link">ImagePopupMenu</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ImagePopupMenu</span><span class="signature-parenthesis">(</span><span class="signature-arguments">path, radioMode, recolor</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-popupmenu.html" class="return-type return-class-link">LM_PopupMenu</a></td>
+                <td>Creates a PopupMenu with a .png image background</td>
+                <td class="version-td">11.1</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-imagetextlist.html" class="method-link">ImageTextList</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ImageTextList</span><span class="signature-parenthesis">(</span><span class="signature-arguments">width, height, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-imagetextlist.html" class="return-type return-class-link">LM_ImageTextList</a></td>
+                <td>Creates a new <a href="../../classes/lm-imagetextlist.html" class="class-link">LM_ImageTextList</a> object</td>
+                <td class="version-td">12.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-menu.html" class="method-link">Menu</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Menu</span><span class="signature-parenthesis">(</span><span class="signature-arguments">title</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-menu.html" class="return-type return-class-link">LM_Menu</a></td>
+                <td>Creates a new <a href="../../classes/lm-menu.html" class="class-link">LM_Menu</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-openfile.html" class="method-link">OpenFile</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">OpenFile</span><span class="signature-parenthesis">(</span><span class="signature-arguments">caption</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Prompts the user to select a file to open</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-popupdialog.html" class="method-link">PopupDialog</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PopupDialog</span><span class="signature-parenthesis">(</span><span class="signature-arguments">label, lockOpen, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-popupdialog.html" class="return-type return-class-link">LM_PopupDialog</a></td>
+                <td>Creates a new <a href="../../classes/lm-popupdialog.html" class="class-link">LM_PopupDialog</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-popupmenu.html" class="method-link">PopupMenu</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">PopupMenu</span><span class="signature-parenthesis">(</span><span class="signature-arguments">width, radioMode</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-popupmenu.html" class="return-type return-class-link">LM_PopupMenu</a></td>
+                <td>Creates a new <a href="../../classes/lm-popupmenu.html" class="class-link">LM_PopupMenu</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-radiobutton.html" class="method-link">RadioButton</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">RadioButton</span><span class="signature-parenthesis">(</span><span class="signature-arguments">label, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-radiobutton.html" class="return-type return-class-link">LM_RadioButton</a></td>
+                <td>Creates a new <a href="../../classes/lm-radiobutton.html" class="class-link">LM_RadioButton</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-savefile.html" class="method-link">SaveFile</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SaveFile</span><span class="signature-parenthesis">(</span><span class="signature-arguments">caption</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Prompts the user to select a file to save</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-scrollbar.html" class="method-link">ScrollBar</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ScrollBar</span><span class="signature-parenthesis">(</span><span class="signature-arguments">length, vertical, msg, resizingMode</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-scrollbar.html" class="return-type return-class-link">LM_ScrollBar</a></td>
+                <td>Creates a new <a href="../../classes/lm-scrollbar.html" class="class-link">LM_ScrollBar</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-selectfolder.html" class="method-link">SelectFolder</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SelectFolder</span><span class="signature-parenthesis">(</span><span class="signature-arguments">caption</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><span class="return-type">char</span></td>
+                <td>Prompts the user to select a folder to open	</td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-shortbutton.html" class="method-link">ShortButton</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ShortButton</span><span class="signature-parenthesis">(</span><span class="signature-arguments">label, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-shortbutton.html" class="return-type return-class-link">LM_ShortButton</a></td>
+                <td>Creates a new <a href="../../classes/lm-shortbutton.html" class="class-link">LM_ShortButton</a> object</td>
+                <td class="version-td">13.5.2</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-shortcolorswatch.html" class="method-link">ShortColorSwatch</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">ShortColorSwatch</span><span class="signature-parenthesis">(</span><span class="signature-arguments">allowAlpha, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-colorswatch.html" class="return-type return-class-link">LM_ColorSwatch</a></td>
+                <td>Creates a new ShortColorSwatch, more compact version of the <a href="../../classes/lm-colorswatch.html" class="class-link">LM_ColorSwatch</a> object</td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-simpledialog.html" class="method-link">SimpleDialog</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">SimpleDialog</span><span class="signature-parenthesis">(</span><span class="signature-arguments">title, subClass</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-simpledialog.html" class="return-type return-class-link">LM_SimpleDialog</a></td>
+                <td>Creates a new <a href="../../classes/lm-simpledialog.html" class="class-link">LM_SimpleDialog</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-slider.html" class="method-link">Slider</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">Slider</span><span class="signature-parenthesis">(</span><span class="signature-arguments">length, vertical, showTicks, msg, resizingMode</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-slider.html" class="return-type return-class-link">LM_Slider</a></td>
+                <td>Creates a new <a href="../../classes/lm-slider.html" class="class-link">LM_Slider</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-statictext.html" class="method-link">StaticText</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">StaticText</span><span class="signature-parenthesis">(</span><span class="signature-arguments">label</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-statictext.html" class="return-type return-class-link">LM_StaticText</a></td>
+                <td>Creates a new <a href="../../classes/lm-statictext.html" class="class-link">LM_StaticText</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-textcontrol.html" class="method-link">TextControl</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">TextControl</span><span class="signature-parenthesis">(</span><span class="signature-arguments">width, text, msg, fieldType, label</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-textcontrol.html" class="return-type return-class-link">LM_TextControl</a></td>
+                <td>Creates a new <a href="../../classes/lm-textcontrol.html" class="class-link">LM_TextControl</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="method-name-td">
+                    <span class="method-name-span">
+                        <a href="../../methods/lm.gui-textlist.html" class="method-link">TextList</a>                        <span class="method-signature" onclick="copyText(this, event)" title="Click to copy signature, Ctrl+Click to copy name only"><span class="signature-method-name">TextList</span><span class="signature-parenthesis">(</span><span class="signature-arguments">width, height, msg</span><span class="signature-parenthesis">)</span></span>
+                    </span>
+                </td>
+                <td><a href="../../classes/lm-textlist.html" class="return-type return-class-link">LM_TextList</a></td>
+                <td>Creates a new <a href="../../classes/lm-textlist.html" class="class-link">LM_TextList</a> object</td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>
+</div>
+<div>
+    <h2>Constants:</h2>
+            <h3 id="alert-boxes">
+    Alert boxes    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#alert-boxes">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALERT_INFO</td>
+                <td>0</td>
+                <td>This type of alert is used to give the user non-critical information.                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALERT_QUESTION</td>
+                <td>2</td>
+                <td>This type of alert is used to ask the user a question.                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALERT_WARNING</td>
+                <td>1</td>
+                <td>This type of alert is used to warn the user (perhaps that they are about to perform some action that cannot be undone).                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="control-alignment">
+    Control alignment    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#control-alignment">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALIGN_BOTTOM</td>
+                <td>2</td>
+                <td>Align control on the bottom side of its container                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALIGN_CENTER</td>
+                <td>1</td>
+                <td>Align control in the center of its container                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALIGN_FILL</td>
+                <td>3</td>
+                <td>Resize control to fill its container                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALIGN_LEFT</td>
+                <td>0</td>
+                <td>Align control on the left side of its container                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALIGN_RIGHT</td>
+                <td>2</td>
+                <td>Align control on the right side of its container                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.ALIGN_TOP</td>
+                <td>0</td>
+                <td>Align control on the top side of its container                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="dialog-messages">
+    Dialog messages    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#dialog-messages">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.MSG_BASE</td>
+                <td>-40000</td>
+                <td>The starting message code for use by Moho scripts                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.MSG_CANCEL</td>
+                <td>-1008</td>
+                <td>The user clicked Cancel or pressed escape                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.MSG_OK</td>
+                <td>-1007</td>
+                <td>The user clicked OK or pressed enter                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="follow">
+    Follow    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#follow">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FOLLOW_BOTTOM</td>
+                <td>8</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FOLLOW_LEFT</td>
+                <td>1</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FOLLOW_RIGHT</td>
+                <td>4</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FOLLOW_TOP</td>
+                <td>2</td>
+                <td>                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="key-codes">
+    Key codes    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#key-codes">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_BACKSPACE</td>
+                <td>-4</td>
+                <td>The Backspace key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_BIND</td>
+                <td>-50</td>
+                <td>Added in version 11                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_DELETE</td>
+                <td>-5</td>
+                <td>The Delete key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_DESELECT</td>
+                <td>-51</td>
+                <td>Added in version 11                                    </td>
+                <td class="version-td">11.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_DOWN</td>
+                <td>-13</td>
+                <td>The down arrow key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_END</td>
+                <td>-7</td>
+                <td>The End key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_ESCAPE</td>
+                <td>-2</td>
+                <td>The Escape key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F1</td>
+                <td>-20</td>
+                <td>The F1 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F10</td>
+                <td>-29</td>
+                <td>The F10 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F11</td>
+                <td>-30</td>
+                <td>The F11 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F12</td>
+                <td>-31</td>
+                <td>The F12 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F2</td>
+                <td>-21</td>
+                <td>The F2 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F3</td>
+                <td>-22</td>
+                <td>The F3 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F4</td>
+                <td>-23</td>
+                <td>The F4 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F5</td>
+                <td>-24</td>
+                <td>The F5 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F6</td>
+                <td>-25</td>
+                <td>The F6 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F7</td>
+                <td>-26</td>
+                <td>The F7 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F8</td>
+                <td>-27</td>
+                <td>The F8 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_F9</td>
+                <td>-28</td>
+                <td>The F9 key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_HOME</td>
+                <td>-6</td>
+                <td>The Home key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_LEFT</td>
+                <td>-10</td>
+                <td>The left arrow key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_PAGEDOWN</td>
+                <td>-9</td>
+                <td>The Page Down key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_PAGEUP</td>
+                <td>-8</td>
+                <td>The Page Up key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_RETURN</td>
+                <td>-1</td>
+                <td>The Return or Enter key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_RIGHT</td>
+                <td>-12</td>
+                <td>The right arrow key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_TAB</td>
+                <td>-3</td>
+                <td>The Tab key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.KEY_UP</td>
+                <td>-11</td>
+                <td>The up arrow key                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="layout-padding">
+    Layout padding    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#layout-padding">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.DEFAULT_INDENT</td>
+                <td>16</td>
+                <td>The default amount of indentation                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.DEFAULT_PADDING</td>
+                <td>8</td>
+                <td>The default amount of padding                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="mouse-buttons">
+    Mouse buttons    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#mouse-buttons">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.BUT_LEFT</td>
+                <td>1</td>
+                <td>Left mouse button                                    </td>
+                <td class="version-td">14.4</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.BUT_MIDDLE</td>
+                <td>4</td>
+                <td>Middle mouse button                                    </td>
+                <td class="version-td">14.4</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.BUT_RIGHT</td>
+                <td>2</td>
+                <td>Right mouse button                                    </td>
+                <td class="version-td">14.4</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="text-controls">
+    Text controls    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#text-controls">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FIELD_FLOAT</td>
+                <td>2</td>
+                <td>A text control that only accepts floating-point input                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FIELD_INT</td>
+                <td>1</td>
+                <td>A text control that only accepts integer input                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FIELD_NODIGITS</td>
+                <td>5</td>
+                <td>A text control that does not accept any numerical input                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FIELD_TEXT</td>
+                <td>0</td>
+                <td>A regular text control                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FIELD_UFLOAT</td>
+                <td>4</td>
+                <td>A text control that only accepts non-negative floating-point input                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.FIELD_UINT</td>
+                <td>3</td>
+                <td>A text control that only accepts non-negative integer input                                    </td>
+                <td class="version-td">< 9.5</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="units">
+    Units    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#units">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.UNIT_DEGREES</td>
+                <td>2</td>
+                <td>Degrees                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.UNIT_FPS</td>
+                <td>3</td>
+                <td>FPS                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.UNIT_FRAMES</td>
+                <td>5</td>
+                <td>Frames                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.UNIT_MULT</td>
+                <td>4</td>
+                <td>Multiple                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.UNIT_NONE</td>
+                <td>-1</td>
+                <td>None                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.UNIT_PERCENT</td>
+                <td>0</td>
+                <td>Percent                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.UNIT_PIXELS</td>
+                <td>1</td>
+                <td>Pixels                                    </td>
+                <td class="version-td">14.0</td>
+            </tr>
+            </tbody>
+</table>            <h3 id="view-mode">
+    View mode    <a class="constant-department-permalink" title="You can copy this link to this constant group" href="../lm-gui.html#view-mode">Link</a>
+</h3>
+<div class="constant-department-description"></div>
+<table class="constants-table mg-table">
+    <thead>
+        <tr>
+            <td>Name</td>
+            <td>Value</td>
+            <td>Description</td>
+            <td class="version-td">Ver</td>
+        </tr>
+    </thead>
+    <tbody>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.VIEW_MODE_PIXEL</td>
+                <td>1</td>
+                <td>Added in version 10                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+                    <tr>
+                <td class="constant-name" onclick="copyText(this)" title="Click to Copy Constant's Name to Clipboard">LM.GUI.VIEW_MODE_VECTOR</td>
+                <td>2</td>
+                <td>Added in version 10                                    </td>
+                <td class="version-td">10.0</td>
+            </tr>
+            </tbody>
+</table>    </div>
+
+            </section>
+            <footer>
+    <div class="footer-div">
+        <ul>
+            <li>
+                <a href="../../about.html">About This Site</a>
+            </li>
+            <li>
+                <a target="_blank" href="https://www.paypal.com/donate/?business=D22NPU2FDZ3VW&no_recurring=0&item_name=Support+Moho+Scripting%21+Your+donation+helps+fund+updates%2C+tools%2C+and+resources+to+boost+creativity+and+workflows.+Thanks+a+lot%21&currency_code=USD">Support Us</a>
+            </li>            
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/site_settings" mx-after-swap="initializeSettingDropdowns" mx-build-modal='{
+                        "id": "settings-modal",
+                        "modalHeading": "Site Settings",
+                        "showCloseButton": true							
+                    }'>Site Settings</a>
+            </li>
+            <li><a href="../../help.html">Help</a></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" onclick="return false;" mx-get="top_menu/tools" mx-build-modal='{
+                        "id": "tools-modal",
+                        "modalHeading": "Tools",
+                        "showCloseButton": true							
+                    }'>Tools</a>
+            </li>
+            <li><a href="../../moho_versions/index.html">Moho Versions</a></li>
+            <li><a href="../../moho_pkg/index.html">PKG Files</a></li>
+            <li><a href="https://mohoscripts.com">MohoScripts.com</a></li>
+        </ul>
+    </div>
+</footer>        </main>
+    </div>
+
+
+    <!-- Script for toggling menu -->
+    <script>
+        document.getElementById('menuToggle').addEventListener('click', function() {
+            const sideNav = document.getElementById('sideNav');
+            sideNav.classList.toggle('active');
+        });
+        initScrollLogic();
+        highlightCodeBlocks();
+        initCollapsibleElements();
+    </script>
+    <script src="../../js/app.js"></script>
+</body>
+
+</html>
