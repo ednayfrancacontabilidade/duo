@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Estrela personagem">
+  <path d="M100 22l20.5 45.5L168 74l-35 33 9 51-42-24.5L58 158l9-51L32 74l47.5-6.5Z" fill="#ffcc00"/>
+  <path d="M100 22l20.5 45.5L168 74l-35 33 4 20-28-46Z" fill="#ffe066" opacity=".7"/>
+  <circle cx="86" cy="98" r="4.5" fill="#3c3c3c"/>
+  <circle cx="114" cy="98" r="4.5" fill="#3c3c3c"/>
+  <path d="M88 112c3.5 4 7.5 6 12 6s8.5-2 12-6" fill="none" stroke="#3c3c3c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="72" cy="108" r="5.5" fill="#f4b1b3" opacity=".7"/>
+  <circle cx="128" cy="108" r="5.5" fill="#f4b1b3" opacity=".7"/>
+</svg>

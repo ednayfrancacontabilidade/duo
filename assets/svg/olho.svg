@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Olho personagem">
+  <path d="M18 100C45 58 70 40 100 40s55 18 82 60c-27 42-52 60-82 60s-55-18-82-60Z" fill="#fff" stroke="#3c3c3c" stroke-width="7"/>
+  <circle cx="100" cy="100" r="40" fill="#1cb0f6"/>
+  <circle cx="100" cy="100" r="20" fill="#3c3c3c"/>
+  <circle cx="108" cy="92" r="7" fill="#fff"/>
+  <path d="M60 34l-8-16M88 22l-2-17M116 22l4-17M142 34l10-16" stroke="#3c3c3c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M52 148c8 10 18 16 30 20" stroke="#c0f1ff" stroke-width="8" stroke-linecap="round" fill="none"/>
+</svg>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>duo · guia de design</title>
+  <meta name="description" content="Guia de design do duo: cores, tipografia Feather Bold, formas, personagens em SVG e exemplos montados.">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/feather-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="#inicio" aria-label="duo, ir para o início">duo<span class="wordmark-dot"></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Seções do guia">
+      <a href="#cores">cores</a>
+      <a href="#tipografia">tipografia</a>
+      <a href="#formas">formas</a>
+      <a href="#personagens">personagens</a>
+      <a href="#exemplos">exemplos</a>
+      <a href="#galeria">galeria</a>
+    </nav>
+    <a class="header-cta" href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">github ↗</a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>guia de design · versão 1.0</p>
+        <h1 class="hero-title">a cara do <span class="hero-duo">duo</span>.</h1>
+        <p class="hero-sub">Cores, tipografia, formas e personagens que fazem a marca acontecer. Um guia vivo, direto do estúdio para a tela.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cores">explorar o guia</a>
+          <a class="btn btn-ghost" href="#galeria">ver as 58 pranchas</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>13</strong><span>cores</span></li>
+          <li><strong>8</strong><span>personagens svg</span></li>
+          <li><strong>58</strong><span>pranchas originais</span></li>
+        </ul>
+      </div>
+      <div class="sticker-wall" aria-hidden="true">
+        <div class="sticker sticker--green sticker--lg"><img src="assets/svg/duo-mascote.svg" alt="" width="210" height="210"></div>
+        <div class="sticker sticker--purple"><img src="assets/svg/flor.svg" alt="" width="130" height="130"></div>
+        <div class="sticker sticker--yellow"><img src="assets/svg/estrela.svg" alt="" width="110" height="110"></div>
+        <div class="sticker sticker--pink"><img src="assets/svg/coracao.svg" alt="" width="100" height="100"></div>
+        <div class="sticker sticker--blue"><img src="assets/svg/olho.svg" alt="" width="120" height="120"></div>
+        <div class="sticker sticker--paper"><span class="sticker-word">bold<br>é o<br>mínimo</span></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>duo · design system · cores · tipografia · formas · personagens · </span><span>duo · design system · cores · tipografia · formas · personagens · </span>
+      </div>
+    </div>
+
+    <section class="section" id="cores">
+      <header class="section-head">
+        <p class="section-index">01 / cores</p>
+        <h2>a paleta que pinta tudo</h2>
+        <p class="section-lead">Cores cheias, alegres e sem medo do contraste. O verde é a casa; o roxo, o azul e o amarelo são os convidados que nunca vão embora. Clique em qualquer cor para copiar o código.</p>
+      </header>
+
+      <div class="swatches">
+        <button class="swatch" data-hex="#58cc02" style="--chip: #58cc02">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>verde duo</strong><code>#58cc02</code><small>cor primária · ações e destaques</small></span>
+        </button>
+        <button class="swatch" data-hex="#89e219" style="--chip: #89e219">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>verde lima</strong><code>#89e219</code><small>apoio do verde · luz e volume</small></span>
+        </button>
+        <button class="swatch" data-hex="#ce82ff" style="--chip: #ce82ff">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>roxo uva</strong><code>#ce82ff</code><small>ludicidade · personagens e seções</small></span>
+        </button>
+        <button class="swatch" data-hex="#1cb0f6" style="--chip: #1cb0f6">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>azul céu</strong><code>#1cb0f6</code><small>informação · links e olhos</small></span>
+        </button>
+        <button class="swatch" data-hex="#c0f1ff" style="--chip: #c0f1ff">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>azul nuvem</strong><code>#c0f1ff</code><small>fundo suave · respiro</small></span>
+        </button>
+        <button class="swatch" data-hex="#ffcc00" style="--chip: #ffcc00">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>amarelo sol</strong><code>#ffcc00</code><small>energia · estrelas e avisos</small></span>
+        </button>
+        <button class="swatch" data-hex="#f4b1b3" style="--chip: #f4b1b3">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>rosa chiclete</strong><code>#f4b1b3</code><small>carinho · bochechas e corações</small></span>
+        </button>
+        <button class="swatch" data-hex="#db8e73" style="--chip: #db8e73">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>pêssego</strong><code>#db8e73</code><small>pele dos personagens</small></span>
+        </button>
+        <button class="swatch" data-hex="#c25c46" style="--chip: #c25c46">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>terracota</strong><code>#c25c46</code><small>sombra de pele · calor</small></span>
+        </button>
+        <button class="swatch" data-hex="#885a59" style="--chip: #885a59">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>marrom cacau</strong><code>#885a59</code><small>profundidade · contornos</small></span>
+        </button>
+        <button class="swatch" data-hex="#7577b8" style="--chip: #7577b8">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>lavanda escura</strong><code>#7577b8</code><small>contraste suave · apoio</small></span>
+        </button>
+        <button class="swatch" data-hex="#3c3c3c" style="--chip: #3c3c3c">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>tinta</strong><code>#3c3c3c</code><small>texto · olhos e contornos</small></span>
+        </button>
+        <button class="swatch" data-hex="#f8fafb" style="--chip: #f8fafb">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>papel</strong><code>#f8fafb</code><small>fundo padrão</small></span>
+        </button>
+      </div>
+
+      <div class="combo-row">
+        <figure class="combo">
+          <div class="combo-chips"><span style="--c:#58cc02"></span><span style="--c:#ffcc00"></span><span style="--c:#ce82ff"></span></div>
+          <figcaption><strong>festa</strong><small>verde + amarelo + roxo</small></figcaption>
+        </figure>
+        <figure class="combo">
+          <div class="combo-chips"><span style="--c:#1cb0f6"></span><span style="--c:#c0f1ff"></span><span style="--c:#3c3c3c"></span></div>
+          <figcaption><strong>mar calmo</strong><small>azul + nuvem + tinta</small></figcaption>
+        </figure>
+        <figure class="combo">
+          <div class="combo-chips"><span style="--c:#f4b1b3"></span><span style="--c:#db8e73"></span><span style="--c:#c25c46"></span></div>
+          <figcaption><strong>afeto</strong><small>rosa + pêssego + terracota</small></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="tipografia">
+      <header class="section-head">
+        <p class="section-index">02 / tipografia</p>
+        <h2>feather bold, sem sussurro</h2>
+        <p class="section-lead">Uma só família, um só tom de voz: cheio, redondo e direto. A Feather Bold é usada para tudo — do título gigante à legenda miúda. Se não couber, encurte o texto; nunca a fonte.</p>
+      </header>
+
+      <div class="type-specimen">
+        <div class="specimen-main">
+          <span class="specimen-label">feather bold</span>
+          <span class="specimen-aa">Aa</span>
+          <span class="specimen-note">arquivo: feather-bold.ttf</span>
+        </div>
+        <div class="specimen-alphabet">
+          <p class="alpha-line">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+          <p class="alpha-line">abcdefghijklmnopqrstuvwxyz</p>
+          <p class="alpha-line">0123456789 !?&amp;@#%()[]{}</p>
+          <p class="alpha-line">áàâãéêíóôõúüç ÁÀÂÃÉÊÍÓÔÕÚÜÇ</p>
+        </div>
+      </div>
+
+      <div class="type-scale">
+        <div class="scale-row" style="--size: clamp(44px, 7vw, 84px)"><span class="scale-sample">display</span><span class="scale-meta"><strong>84</strong><small>manchetes e hero</small></span></div>
+        <div class="scale-row" style="--size: clamp(34px, 5vw, 56px)"><span class="scale-sample">título</span><span class="scale-meta"><strong>56</strong><small>títulos de seção</small></span></div>
+        <div class="scale-row" style="--size: clamp(26px, 3.5vw, 40px)"><span class="scale-sample">subtítulo</span><span class="scale-meta"><strong>40</strong><small>subtítulos e cards</small></span></div>
+        <div class="scale-row" style="--size: clamp(20px, 2.2vw, 24px)"><span class="scale-sample">corpo de texto</span><span class="scale-meta"><strong>24</strong><small>parágrafos curtos</small></span></div>
+        <div class="scale-row" style="--size: 14px"><span class="scale-sample">legenda e apoio</span><span class="scale-meta"><strong>14</strong><small>legendas, labels</small></span></div>
+      </div>
+
+      <div class="type-play">
+        <label class="type-play-label" for="type-slider">brinque com o tamanho</label>
+        <input class="type-slider" id="type-slider" type="range" min="24" max="160" value="72" step="1">
+        <div class="type-play-stage"><span id="type-preview">duo</span><small id="type-readout">72 px</small></div>
+      </div>
+
+      <div class="dos-donts">
+        <article class="dd dd--do">
+          <h3>faça</h3>
+          <ul>
+            <li>Títulos curtos, em caixa alta ou baixa, com muito respiro.</li>
+            <li>Contraste alto: tinta sobre claro, branco sobre cor cheia.</li>
+            <li>Uma ideia por linha. A fonte bold já grita sozinha.</li>
+          </ul>
+        </article>
+        <article class="dd dd--dont">
+          <h3>evite</h3>
+          <ul>
+            <li>Parágrafos longos em Feather Bold.</li>
+            <li>Escalar a fonte apertando ou esticando o desenho.</li>
+            <li>Textos claros demais sobre fundos claros.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="formas">
+      <header class="section-head">
+        <p class="section-index">03 / formas</p>
+        <h2>um vocabulário geométrico</h2>
+        <p class="section-lead">Flores, faíscas, ondas e rabiscos: formas simples montadas com arcos, círculos e traços grossos. Tudo em SVG, pronto para escalar sem perder o traço.</p>
+      </header>
+
+      <div class="shape-grid">
+        <article class="shape-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <g><ellipse cx="50" cy="24" rx="13" ry="22" fill="#ce82ff"/><ellipse cx="50" cy="24" rx="13" ry="22" fill="#ffcc00" transform="rotate(45 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" fill="#1cb0f6" transform="rotate(90 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" fill="#f4b1b3" transform="rotate(135 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" fill="#58cc02" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" fill="#ffcc00" transform="rotate(225 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" fill="#1cb0f6" transform="rotate(270 50 50)"/><ellipse cx="50" cy="24" rx="13" ry="22" fill="#f4b1b3" transform="rotate(315 50 50)"/></g>
+            <circle cx="50" cy="50" r="12" fill="#fff"/>
+          </svg>
+          <h3>flor</h4>
+          <p>Pétalas rotacionadas em 45°. A forma-assinatura do duo.</p>
+        </article>
+        <article class="shape-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2l8 40 40 8-40 8-8 40-8-40-40-8 40-8Z" fill="#ffcc00"/></svg>
+          <h3>faísca</h3>
+          <p>Quatro pontas que esticam. Usada para dar ênfase.</p>
+        </article>
+        <article class="shape-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 62 Q 12.5 34 25 62 T 50 62 T 75 62 T 100 62 V 100 H 0 Z" fill="#1cb0f6"/></svg>
+          <h3>onda</h3>
+          <p>Curvas contínuas. Ritmo para bordas e divisores.</p>
+        </article>
+        <article class="shape-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 68 C 18 28 28 28 38 68 S 58 28 68 68 S 88 28 92 60" fill="none" stroke="#ce82ff" stroke-width="9" stroke-linecap="round"/></svg>
+          <h3>rabisco</h3>
+          <p>Um traço solto, feito à mão. Imperfeição proposital.</p>
+        </article>
+        <article class="shape-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" fill="none" stroke="#58cc02" stroke-width="16"/></svg>
+          <h3>anel</h3>
+          <p>Círculo vazado. Recorte, moldura e foco.</p>
+        </article>
+        <article class="shape-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 58a32 32 0 0 1 64 0Z" fill="#ffcc00"/></svg>
+          <h3>meia-lua</h3>
+          <p>Metade de sol. Base para olhos e sorrisos.</p>
+        </article>
+        <article class="shape-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><polyline points="8,62 28,38 48,62 68,38 88,62" fill="none" stroke="#f4b1b3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>zigzag</h3>
+          <p>Energia em linha. Ótimo para preencher vazios.</p>
+        </article>
+        <article class="shape-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#3c3c3c"><circle cx="22" cy="22" r="5"/><circle cx="50" cy="22" r="5"/><circle cx="78" cy="22" r="5"/><circle cx="22" cy="50" r="5"/><circle cx="50" cy="50" r="5"/><circle cx="78" cy="50" r="5"/><circle cx="22" cy="78" r="5"/><circle cx="50" cy="78" r="5"/><circle cx="78" cy="78" r="5"/></g></svg>
+          <h3>pontilhado</h3>
+          <p>Grade de pontos. Textura discreta de fundo.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="personagens">
+      <header class="section-head">
+        <p class="section-index">04 / personagens</p>
+        <h2>todo mundo tem cara</h2>
+        <p class="section-lead">Objetos, bichos e sentimentos viram gente: olhos grandes, sorriso fácil e uma bochecha rosa. Cada personagem existe em SVG, com download liberado.</p>
+      </header>
+
+      <div class="character-grid">
+        <article class="character-card">
+          <div class="character-stage" style="--stage:#e9f9da"><img src="assets/svg/duo-mascote.svg" alt="Mascote Duo, criatura verde sorridente" loading="lazy"></div>
+          <div class="character-info"><h3>duo</h3><p>O anfitrião. Curioso, otimista e um pouco bochechudo.</p><a href="assets/svg/duo-mascote.svg" download>baixar svg ↓</a></div>
+        </article>
+        <article class="character-card">
+          <div class="character-stage" style="--stage:#f2e5ff"><img src="assets/svg/flor.svg" alt="Flor colorida com rosto sorridente" loading="lazy"></div>
+          <div class="character-info"><h3>flor</h3><p>Seis pétalas, seis humores. Sempre girando para o sol.</p><a href="assets/svg/flor.svg" download>baixar svg ↓</a></div>
+        </article>
+        <article class="character-card">
+          <div class="character-stage" style="--stage:#ffe9ea"><img src="assets/svg/coracao.svg" alt="Coração rosa com rosto" loading="lazy"></div>
+          <div class="character-info"><h3>coração</h3><p>Sente tudo em dobro. Trabalha no setor do afeto.</p><a href="assets/svg/coracao.svg" download>baixar svg ↓</a></div>
+        </article>
+        <article class="character-card">
+          <div class="character-stage" style="--stage:#fff6d6"><img src="assets/svg/pilula.svg" alt="Pílula amarela e branca com rosto" loading="lazy"></div>
+          <div class="character-info"><h3>pílula</h3><p>Cura dor de cabeça e mau humor. Dose: uma risada.</p><a href="assets/svg/pilula.svg" download>baixar svg ↓</a></div>
+        </article>
+        <article class="character-card">
+          <div class="character-stage" style="--stage:#dff4ff"><img src="assets/svg/olho.svg" alt="Olho azul com cílios" loading="lazy"></div>
+          <div class="character-info"><h3>olho</h3><p>Vê tudo, comenta pouco. O melhor crítico do estúdio.</p><a href="assets/svg/olho.svg" download>baixar svg ↓</a></div>
+        </article>
+        <article class="character-card">
+          <div class="character-stage" style="--stage:#f2e5ff"><img src="assets/svg/fantasma.svg" alt="Fantasma roxo com rosto" loading="lazy"></div>
+          <div class="character-info"><h3>fantasma</h3><p>Tímido, mas adora aparecer em lugar nenhum.</p><a href="assets/svg/fantasma.svg" download>baixar svg ↓</a></div>
+        </article>
+        <article class="character-card">
+          <div class="character-stage" style="--stage:#ffe9d9"><img src="assets/svg/mao-joinha.svg" alt="Mão fazendo joinha com rosto" loading="lazy"></div>
+          <div class="character-info"><h3>joinha</h3><p>Aprova tudo. Seu feedback favorito é um polegar.</p><a href="assets/svg/mao-joinha.svg" download>baixar svg ↓</a></div>
+        </article>
+        <article class="character-card">
+          <div class="character-stage" style="--stage:#fff6d6"><img src="assets/svg/estrela.svg" alt="Estrela amarela com rosto" loading="lazy"></div>
+          <div class="character-info"><h3>estrela</h3><p>Brilha por esporte. Só aparece quando vale a pena.</p><a href="assets/svg/estrela.svg" download>baixar svg ↓</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="exemplos">
+      <header class="section-head">
+        <p class="section-index">05 / exemplos</p>
+        <h2>tudo junto, agora funciona</h2>
+        <p class="section-lead">Peças montadas com os mesmos ingredientes: cor cheia, Feather Bold e um personagem no canto. Use como ponto de partida, não como regra.</p>
+      </header>
+
+      <div class="example-grid">
+        <figure class="example example--post">
+          <div class="post-canvas">
+            <span class="post-kicker">duo · design</span>
+            <h3 class="post-title">o que a gente sente cabe num post.</h3>
+            <img class="post-flower" src="assets/svg/flor.svg" alt="" width="180" height="180">
+            <span class="post-footer">@duo · 2026</span>
+          </div>
+          <figcaption>post quadrado · 1080 × 1080</figcaption>
+        </figure>
+
+        <figure class="example example--poster">
+          <div class="poster-canvas">
+            <span class="poster-big">oi!</span>
+            <img class="poster-eye" src="assets/svg/olho.svg" alt="" width="140" height="140">
+            <span class="poster-note">bom te ver<br>de novo.</span>
+          </div>
+          <figcaption>pôster · roxo uva + azul céu</figcaption>
+        </figure>
+
+        <figure class="example example--ui">
+          <div class="ui-canvas">
+            <span class="ui-label">botões</span>
+            <div class="ui-buttons">
+              <button class="btn btn-primary" type="button">começar agora</button>
+              <button class="btn btn-ghost" type="button">saber mais</button>
+              <button class="btn btn-purple" type="button">doar um sorriso</button>
+            </div>
+            <span class="ui-label">chips</span>
+            <div class="ui-chips">
+              <span class="chip chip--green">novo</span>
+              <span class="chip chip--purple">humor</span>
+              <span class="chip chip--yellow">quente</span>
+              <span class="chip chip--blue">calma</span>
+            </div>
+          </div>
+          <figcaption>componentes de interface</figcaption>
+        </figure>
+
+        <figure class="example example--card">
+          <div class="app-card">
+            <div class="app-card-top">
+              <img src="assets/svg/duo-mascote.svg" alt="" width="90" height="90">
+              <div><strong>domingo, 21h</strong><small>um recado do duo</small></div>
+            </div>
+            <p>“respira fundo, sorri largo e manda o arquivo final.”</p>
+            <div class="app-card-actions"><span class="chip chip--green">recebido</span><span class="chip chip--purple">com carinho</span></div>
+          </div>
+          <figcaption>card de mensagem</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="galeria">
+      <header class="section-head">
+        <p class="section-index">06 / galeria</p>
+        <h2>as pranchas originais</h2>
+        <p class="section-lead">As 58 páginas que deram origem a este guia, preservadas na íntegra. Clique para ampliar e navegue com as setas do teclado.</p>
+      </header>
+      <div class="prints" id="prints-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <p class="footer-word">duo</p>
+        <p class="footer-note">guia de design · feito com a Feather Bold<br>e uma quantidade saudável de cor.</p>
+      </div>
+      <img class="footer-flower" src="assets/svg/flor.svg" alt="" width="150" height="150">
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="#inicio">voltar ao topo ↑</a>
+        <a href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">repositório</a>
+        <a href="#galeria">prints originais</a>
+      </nav>
+    </div>
+    <p class="footer-fine">© 2026 duo. este guia é vivo: cores, formas e personagens podem mudar a qualquer momento.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Visualizador de pranchas">
+    <div class="lightbox-bar">
+      <span class="lightbox-count" id="lightbox-count"></span>
+      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar">×</button>
+    </div>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Prancha anterior">←</button>
+    <img class="lightbox-img" id="lightbox-img" alt="">
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima prancha">→</button>
+  </dialog>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pílula personagem">
+  <ellipse cx="100" cy="178" rx="46" ry="7" fill="#3c3c3c" opacity=".1"/>
+  <g transform="rotate(-24 100 100)">
+    <rect x="40" y="76" width="120" height="48" rx="24" fill="#ffcc00"/>
+    <path d="M100 76h36a24 24 0 0 1 0 48h-36Z" fill="#fff"/>
+    <path d="M100 76v48" stroke="#e6e6e6" stroke-width="2"/>
+    <circle cx="72" cy="93" r="4.5" fill="#3c3c3c"/>
+    <circle cx="72" cy="107" r="4.5" fill="#3c3c3c"/>
+    <path d="M82 101c2.5 3 5 4.5 7.5 4.5s5-1.5 7.5-4.5" fill="none" stroke="#3c3c3c" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <path d="M150 52l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#ce82ff"/>
+  <circle cx="52" cy="142" r="7" fill="#1cb0f6"/>
+</svg>

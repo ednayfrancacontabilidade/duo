@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Flor geométrica">
+  <g>
+    <ellipse cx="100" cy="46" rx="27" ry="45" fill="#ce82ff"/>
+    <ellipse cx="100" cy="46" rx="27" ry="45" fill="#ffcc00" transform="rotate(60 100 100)"/>
+    <ellipse cx="100" cy="46" rx="27" ry="45" fill="#1cb0f6" transform="rotate(120 100 100)"/>
+    <ellipse cx="100" cy="46" rx="27" ry="45" fill="#f4b1b3" transform="rotate(180 100 100)"/>
+    <ellipse cx="100" cy="46" rx="27" ry="45" fill="#58cc02" transform="rotate(240 100 100)"/>
+    <ellipse cx="100" cy="46" rx="27" ry="45" fill="#ce82ff" transform="rotate(300 100 100)"/>
+  </g>
+  <circle cx="100" cy="100" r="34" fill="#fff"/>
+  <circle cx="100" cy="100" r="29" fill="#ffcc00"/>
+  <circle cx="91" cy="96" r="4" fill="#3c3c3c"/>
+  <circle cx="109" cy="96" r="4" fill="#3c3c3c"/>
+  <path d="M91 107c3 4 6 5.5 9 5.5s6-1.5 9-5.5" fill="none" stroke="#3c3c3c" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

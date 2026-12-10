@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Fantasma personagem">
+  <path d="M56 168V96a44 44 0 0 1 88 0v72l-14.6-11-14.7 11-14.7-11-14.7 11-14.7-11L56 168Z" fill="#ce82ff"/>
+  <path d="M56 96a44 44 0 0 1 44-44c8 0 15 2 21 6-30 4-52 28-52 58v40L56 168V96Z" fill="#e3b3ff"/>
+  <ellipse cx="84" cy="98" rx="6.5" ry="8" fill="#3c3c3c"/>
+  <ellipse cx="116" cy="98" rx="6.5" ry="8" fill="#3c3c3c"/>
+  <path d="M88 116c4 4.5 8 6.5 12 6.5s8-2 12-6.5" fill="none" stroke="#3c3c3c" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="70" cy="112" r="6" fill="#f4b1b3" opacity=".8"/>
+  <circle cx="130" cy="112" r="6" fill="#f4b1b3" opacity=".8"/>
+</svg>
