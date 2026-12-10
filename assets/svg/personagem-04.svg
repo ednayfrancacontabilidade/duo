@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Personagem do elenco: cabelo azul-claro comprido">
+  <path d="M42 200c0-36 26-54 58-54s58 18 58 54Z" fill="#0084C2"/>
+  <rect x="88" y="116" width="24" height="34" rx="10" fill="#FFC6B7"/>
+  <path d="M54 92C48 52 70 28 100 28s52 24 46 64l4 76c-8 8-18 4-22-6l-6-64c-8-8-36-8-44 0l-6 64c-4 10-14 14-22 6Z" fill="#2FE3FF"/>
+  <ellipse cx="100" cy="88" rx="34" ry="37" fill="#FFC6B7"/>
+  <path d="M64 72c8-14 22-20 36-20s28 6 36 20c-12-5-24-7-36-7s-24 2-36 7Z" fill="#2FE3FF"/>
+  <circle cx="68" cy="92" r="7" fill="#FFC6B7"/>
+  <circle cx="132" cy="92" r="7" fill="#FFC6B7"/>
+  <circle cx="85" cy="90" r="3.6" fill="#3D3D3D"/>
+  <circle cx="115" cy="90" r="3.6" fill="#3D3D3D"/>
+  <path d="M76 78c4-3 8-3 12 -1" fill="none" stroke="#3D3D3D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M124 78c-4-3-8-3-12 -1" fill="none" stroke="#3D3D3D" stroke-width="3" stroke-linecap="round"/>
+  <rect x="95" y="100" width="10" height="10" rx="5" fill="#E39A85"/>
+  <path d="M90 117c6 4 12 4 18 0" fill="none" stroke="#3D3D3D" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

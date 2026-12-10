@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 264" role="img" aria-label="Duo, a coruja mascote de corpo inteiro">
+  <!-- pés laranja flutuando abaixo do corpo -->
+  <path d="M74 234c-3 11 4 18 15 18h8c9 0 14-7 11-16l-5-14Z" fill="#F49000"/>
+  <path d="M166 234c3 11-4 18-15 18h-8c-9 0-14-7-11-16l5-14Z" fill="#F49000"/>
+  <!-- corpo -->
+  <path d="M120 26c56 0 90 43 90 104 0 63-38 102-90 102S30 193 30 130C30 69 64 26 120 26Z" fill="#58CC02"/>
+  <!-- barriga -->
+  <path d="M120 138c33 0 60 24 60 52 0 18-13 32-32 38-9 3-18 4-28 4s-19-1-28-4c-19-6-32-20-32-38 0-28 27-52 60-52Z" fill="#89E219"/>
+  <!-- asas -->
+  <path d="M42 108c-15 27-11 58 9 77 9-26 7-56-9-77Z" fill="#58CC02" stroke="#43C000" stroke-width="3"/>
+  <path d="M198 108c15 27 11 58-9 77-9-26-7-56 9-77Z" fill="#58CC02" stroke="#43C000" stroke-width="3"/>
+  <!-- tufos/orelhas -->
+  <path d="M66 42C51 24 55 8 72 10c15 2 24 15 26 32Z" fill="#58CC02"/>
+  <path d="M174 42c15-18 11-34-6-32-15 2-24 15-26 32Z" fill="#58CC02"/>
+  <!-- máscara dos olhos -->
+  <ellipse cx="87" cy="94" rx="35" ry="37" fill="#FFFFFF"/>
+  <ellipse cx="153" cy="94" rx="35" ry="37" fill="#FFFFFF"/>
+  <!-- pupilas -->
+  <circle cx="91" cy="100" r="14" fill="#122431"/>
+  <circle cx="149" cy="100" r="14" fill="#122431"/>
+  <circle cx="96" cy="95" r="4.5" fill="#FFFFFF"/>
+  <circle cx="154" cy="95" r="4.5" fill="#FFFFFF"/>
+  <!-- sobrancelhas -->
+  <path d="M56 62c10-11 25-14 38-8" fill="none" stroke="#2F7A00" stroke-width="8" stroke-linecap="round"/>
+  <path d="M184 62c-10-11-25-14-38-8" fill="none" stroke="#2F7A00" stroke-width="8" stroke-linecap="round"/>
+  <!-- bico -->
+  <path d="M120 114c10 0 19 4 19 10 0 9-9 17-19 17s-19-8-19-17c0-6 9-10 19-10Z" fill="#F49000"/>
+  <path d="M120 114c-8 0-15 3-17 7 5-2 11-3 17-3s12 1 17 3c-2-4-9-7-17-7Z" fill="#FFB200"/>
+</svg>

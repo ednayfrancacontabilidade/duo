@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Personagem do elenco: cabelo crespo escuro e camisa azul">
+  <path d="M40 200c0-36 27-54 60-54s60 18 60 54Z" fill="#1CB0F6"/>
+  <rect x="88" y="116" width="24" height="34" rx="10" fill="#A46648"/>
+  <ellipse cx="100" cy="86" rx="38" ry="41" fill="#A46648"/>
+  <circle cx="66" cy="88" r="8" fill="#A46648"/>
+  <circle cx="134" cy="88" r="8" fill="#A46648"/>
+  <circle cx="100" cy="58" r="33" fill="#3D3D3D"/>
+  <circle cx="74" cy="68" r="17" fill="#3D3D3D"/>
+  <circle cx="126" cy="68" r="17" fill="#3D3D3D"/>
+  <circle cx="82" cy="44" r="15" fill="#3D3D3D"/>
+  <circle cx="118" cy="44" r="15" fill="#3D3D3D"/>
+  <circle cx="100" cy="38" r="16" fill="#3D3D3D"/>
+  <ellipse cx="85" cy="88" rx="6" ry="7.5" fill="#FFFFFF"/>
+  <ellipse cx="115" cy="88" rx="6" ry="7.5" fill="#FFFFFF"/>
+  <circle cx="86.5" cy="89" r="3.2" fill="#3D3D3D"/>
+  <circle cx="113.5" cy="89" r="3.2" fill="#3D3D3D"/>
+  <path d="M80 74c3-3 7-3.5 10-2" fill="none" stroke="#3D3D3D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 74c-3-3-7-3.5-10-2" fill="none" stroke="#3D3D3D" stroke-width="3" stroke-linecap="round"/>
+  <rect x="95" y="99" width="10" height="11" rx="5" fill="#7E4A30"/>
+  <path d="M88 118c7 5 12 5 18 -1" fill="none" stroke="#3D3D3D" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Personagem do elenco: cabelo ruivo cacheado e camisa amarela">
+  <path d="M40 200c0-36 27-54 60-54s60 18 60 54Z" fill="#FFB100"/>
+  <rect x="88" y="116" width="24" height="34" rx="10" fill="#FFC6B7"/>
+  <circle cx="100" cy="52" r="28" fill="#FF4B4B"/>
+  <circle cx="72" cy="68" r="18" fill="#FF4B4B"/>
+  <circle cx="128" cy="68" r="18" fill="#FF4B4B"/>
+  <circle cx="76" cy="44" r="15" fill="#FF4B4B"/>
+  <circle cx="124" cy="44" r="15" fill="#FF4B4B"/>
+  <ellipse cx="100" cy="90" rx="34" ry="37" fill="#FFC6B7"/>
+  <circle cx="68" cy="94" r="7" fill="#FFC6B7"/>
+  <circle cx="132" cy="94" r="7" fill="#FFC6B7"/>
+  <path d="M80 92c4-4 8-5 11 -5s7 1 9 3" fill="none" stroke="#3D3D3D" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M120 92c-4-4-8-5-11 -5s-7 1-9 3" fill="none" stroke="#3D3D3D" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M78 80c4-4 9-5 13 -3" fill="none" stroke="#A63500" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M122 80c-4-4-9-5-13 -3" fill="none" stroke="#A63500" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="95" y="102" width="10" height="11" rx="5" fill="#E39A85"/>
+  <path d="M88 120c6 5 14 5 20 -1" fill="none" stroke="#3D3D3D" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

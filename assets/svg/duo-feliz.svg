@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Expressão do Duo: feliz">
+  <path d="M100 24c39 0 63 28 63 70 0 42-26 72-63 72s-63-30-63-72c0-42 24-70 63-70Z" fill="#58CC02"/>
+  <path d="M53 40C43 26 47 14 60 16c12 2 18 12 20 26Z" fill="#58CC02"/>
+  <path d="M147 40c10-14 6-26-7-24-12 2-18 12-20 26Z" fill="#58CC02"/>
+  <ellipse cx="78" cy="86" rx="25" ry="27" fill="#FFFFFF"/>
+  <ellipse cx="122" cy="86" rx="25" ry="27" fill="#FFFFFF"/>
+  <circle cx="81" cy="92" r="11" fill="#122431"/>
+  <circle cx="119" cy="92" r="11" fill="#122431"/>
+  <circle cx="84.5" cy="88" r="3.5" fill="#FFFFFF"/>
+  <circle cx="122.5" cy="88" r="3.5" fill="#FFFFFF"/>
+  <path d="M54 54c8-10 21-12 31-6" fill="none" stroke="#2F7A00" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M146 54c-8-10-21-12-31-6" fill="none" stroke="#2F7A00" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M100 104c8 0 15 3.5 15 8.5 0 7.5-7 14.5-15 14.5s-15-7-15-14.5c0-5 7-8.5 15-8.5Z" fill="#F49000"/>
+  <path d="M100 104c-6 0-12 2.5-14 6 4-1.5 9-2.5 14-2.5s10 1 14 2.5c-2-3.5-8-6-14-6Z" fill="#FFB200"/>
+</svg>

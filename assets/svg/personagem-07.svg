@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Personagem do elenco: coque laranja e camisa escura">
+  <path d="M40 200c0-36 27-54 60-54s60 18 60 54Z" fill="#3D3D3D"/>
+  <rect x="88" y="116" width="24" height="34" rx="10" fill="#FFCBA3"/>
+  <circle cx="100" cy="40" r="16" fill="#C86902"/>
+  <ellipse cx="100" cy="88" rx="35" ry="38" fill="#FFCBA3"/>
+  <path d="M64 80c2-24 16-38 36-38s34 14 36 38c-10-10-22-15-36-15s-26 5-36 15Z" fill="#C86902"/>
+  <circle cx="67" cy="94" r="7" fill="#FFCBA3"/>
+  <circle cx="133" cy="94" r="7" fill="#FFCBA3"/>
+  <path d="M78 88h14a3 3 0 0 1 0 8H82a4 4 0 0 0 0 8h8" fill="none" stroke="#3D3D3D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M122 88h-14a3 3 0 0 0 0 8h10a4 4 0 0 1 0 8h-8" fill="none" stroke="#3D3D3D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M78 78c4-3 8-3 11 0" fill="none" stroke="#8C432A" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M122 78c-4-3-8-3-11 0" fill="none" stroke="#8C432A" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="95" y="102" width="10" height="11" rx="5" fill="#D99A6C"/>
+  <path d="M90 121c5 3 11 3 17 -2" fill="none" stroke="#3D3D3D" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

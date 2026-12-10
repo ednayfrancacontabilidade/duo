@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Expressão do Duo: apaixonado">
+  <path d="M100 24c39 0 63 28 63 70 0 42-26 72-63 72s-63-30-63-72c0-42 24-70 63-70Z" fill="#58CC02"/>
+  <path d="M53 40C43 26 47 14 60 16c12 2 18 12 20 26Z" fill="#58CC02"/>
+  <path d="M147 40c10-14 6-26-7-24-12 2-18 12-20 26Z" fill="#58CC02"/>
+  <ellipse cx="78" cy="86" rx="25" ry="27" fill="#FFFFFF"/>
+  <ellipse cx="122" cy="86" rx="25" ry="27" fill="#FFFFFF"/>
+  <path d="M81 100c-8-6-14-11-14-17a7 7 0 0 1 14-4 7 7 0 0 1 14 4c0 6-6 11-14 17Z" fill="#FF4B4B"/>
+  <path d="M119 100c-8-6-14-11-14-17a7 7 0 0 1 14-4 7 7 0 0 1 14 4c0 6-6 11-14 17Z" fill="#FF4B4B"/>
+  <circle cx="72" cy="82" r="3" fill="#FFFFFF"/>
+  <circle cx="128" cy="82" r="3" fill="#FFFFFF"/>
+  <path d="M54 52c8-9 20-10 30-5" fill="none" stroke="#2F7A00" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M146 52c-8-9-20-10-30-5" fill="none" stroke="#2F7A00" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M100 106c8 0 15 3.5 15 8.5 0 7.5-7 14.5-15 14.5s-15-7-15-14.5c0-5 7-8.5 15-8.5Z" fill="#F49000"/>
+  <path d="M100 106c-6 0-12 2.5-14 6 4-1.5 9-2.5 14-2.5s10 1 14 2.5c-2-3.5-8-6-14-6Z" fill="#FFB200"/>
+</svg>

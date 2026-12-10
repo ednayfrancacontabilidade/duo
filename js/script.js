@@ -164,7 +164,7 @@
   /* ---------- animação de entrada ---------- */
   if (!reduceMotion && "IntersectionObserver" in window) {
     var revealTargets = document.querySelectorAll(
-      ".section-head, .swatch, .combo, .type-specimen, .scale-row, .type-play, .dd, .shape-card, .character-card, .example, .sticker"
+      ".section-head, .mission, .principle, .trait-list li, .voice, .duo-is-col, .notif, .split, .swatch, .type-specimen, .type-example, .type-rules, .type-play, .dd, .expression, .face-card, .cast-card, .bg-demo, .example, .section-divider, .anatomy-figure, .rule-card"
     );
     var revealer = new IntersectionObserver(
       function (entries) {
