@@ -311,9 +311,24 @@
       </div>
 
       <div class="type-play">
-        <label class="type-play-label" for="type-slider">brinque com o tamanho</label>
-        <input class="type-slider" id="type-slider" type="range" min="24" max="160" value="72" step="1">
+        <label class="type-play-label" for="type-text">brinque com o tamanho</label>
+        <input class="type-text" id="type-text" type="text" value="duo" maxlength="48" spellcheck="false" autocomplete="off" placeholder="escreva seu texto…">
+        <div class="type-presets" id="type-presets" role="group" aria-label="Tamanhos predefinidos">
+          <button type="button" data-size="14">legenda <span>14</span></button>
+          <button type="button" data-size="18">apoio <span>18</span></button>
+          <button type="button" data-size="24">corpo <span>24</span></button>
+          <button type="button" data-size="30">mínimo <span>30</span></button>
+          <button type="button" data-size="36">subtítulo <span>36</span></button>
+          <button type="button" data-size="48">título <span>48</span></button>
+          <button type="button" data-size="60">manchete <span>60</span></button>
+          <button type="button" data-size="72">display <span>72</span></button>
+          <button type="button" data-size="96">hero <span>96</span></button>
+          <button type="button" data-size="120">pôster <span>120</span></button>
+          <button type="button" data-size="144">outdoor <span>144</span></button>
+        </div>
+        <input class="type-slider" id="type-slider" type="range" min="12" max="160" value="72" step="1" aria-label="Tamanho do texto em pixels">
         <div class="type-play-stage"><span id="type-preview">duo</span><small id="type-readout">72 px</small></div>
+        <p class="type-play-note">a Pena Ousada pede 30 px ou mais em títulos. abaixo disso, use só para apoio.</p>
       </div>
     </section>
 

@@ -77,18 +77,45 @@
     });
   });
 
-  /* ---------- slider de tipografia ---------- */
+  /* ---------- testador de tipografia ---------- */
   var slider = document.getElementById("type-slider");
   var preview = document.getElementById("type-preview");
   var readout = document.getElementById("type-readout");
+  var textInput = document.getElementById("type-text");
+  var presets = document.getElementById("type-presets");
 
   if (slider && preview && readout) {
-    var applySize = function () {
-      preview.style.fontSize = slider.value + "px";
-      readout.textContent = slider.value + " px";
+    var syncPresets = function (size) {
+      if (!presets) return;
+      presets.querySelectorAll("button[data-size]").forEach(function (button) {
+        button.classList.toggle("is-active", Number(button.getAttribute("data-size")) === size);
+      });
     };
-    slider.addEventListener("input", applySize);
-    applySize();
+
+    var applySize = function (value) {
+      var size = Math.min(160, Math.max(12, Number(value)));
+      slider.value = size;
+      preview.style.fontSize = size + "px";
+      readout.textContent = size + " px";
+      syncPresets(size);
+    };
+
+    slider.addEventListener("input", function () { applySize(slider.value); });
+
+    if (presets) {
+      presets.addEventListener("click", function (event) {
+        var button = event.target.closest("button[data-size]");
+        if (button) applySize(button.getAttribute("data-size"));
+      });
+    }
+
+    if (textInput) {
+      textInput.addEventListener("input", function () {
+        preview.textContent = textInput.value.trim() ? textInput.value : "duo";
+      });
+    }
+
+    applySize(slider.value);
   }
 
   /* ---------- galeria de pranchas ---------- */
