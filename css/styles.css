@@ -59,6 +59,7 @@ body {
 h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
 ul, ol { padding: 0; }
 ul { list-style: none; }
+[hidden] { display: none !important; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font-family: inherit; }
@@ -809,7 +810,7 @@ button { font-family: inherit; }
   .moho-search { position: static; }
 }
 
-/* ---------- pranchas nas seções (v2.1) ---------- */
+/* ---------- pranchas nas seÃ§Ãµes (v2.1) ---------- */
 
 .print-strip {
   display: grid;
@@ -866,7 +867,7 @@ button { font-family: inherit; }
 .print-fan-item:nth-child(2) { right: 0; top: 28%; transform: rotate(6deg); z-index: 2; }
 .print-fan-item:nth-child(3) { left: 16%; bottom: 2%; transform: rotate(-1deg); z-index: 3; }
 
-/* divisor de seção sem SVG */
+/* divisor de seÃ§Ã£o sem SVG */
 
 .divider-dots { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .divider-dots span { display: block; border-radius: 50%; background: var(--neve); }
@@ -875,7 +876,7 @@ button { font-family: inherit; }
 .divider-dots span:nth-child(3) { width: 22px; height: 22px; background: var(--arara); }
 .divider-dots span:nth-child(4) { width: 14px; height: 14px; background: var(--rosa-moldura); }
 
-/* nota sobre a revisão dos SVGs */
+/* nota sobre a revisÃ£o dos SVGs */
 
 .svg-note {
   margin-top: 24px;
@@ -893,7 +894,7 @@ button { font-family: inherit; }
   .divider-dots { align-self: flex-end; }
 }
 
-/* ---------- idioma (EN padrão · PT-BR opcional) ---------- */
+/* ---------- idioma (EN padrÃ£o Â· PT-BR opcional) ---------- */
 
 html[data-lang-pending] body { visibility: hidden; }
 
@@ -968,7 +969,7 @@ html[data-theme="dark"] .block-title span { color: #eef1f2; }
 html[data-theme="dark"] .block-title::after { border-top-color: #333a3e; }
 html[data-theme="dark"] .block-title small { color: #7c878c; }
 
-/* superfícies */
+/* superfÃ­cies */
 html[data-theme="dark"] .principle,
 html[data-theme="dark"] .voice,
 html[data-theme="dark"] .notif,
@@ -1060,7 +1061,7 @@ html[data-theme="dark"] .toast { background: #eef1f2; color: #14181a; }
 
 html[data-theme="dark"] .site-footer { background: #0f1214; }
 
-/* ---------- catálogo de scripts da comunidade ---------- */
+/* ---------- catÃ¡logo de scripts da comunidade ---------- */
 
 .hero--slim { grid-template-columns: minmax(0, 1fr); }
 .hero--slim .hero-copy { max-width: 900px; }
