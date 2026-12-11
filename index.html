@@ -8,23 +8,31 @@
   <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/feather-bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.setAttribute("data-lang-pending", "");
+    setTimeout(function () { document.documentElement.removeAttribute("data-lang-pending"); }, 1500);
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">pular para o conteúdo</a>
 
   <header class="site-header">
     <a class="wordmark" href="#inicio" aria-label="duo, ir para o início">duo<span class="wordmark-dot"></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Seções do guia">
-      <a href="#narrativa">narrativa</a>
-      <a href="#identidade">identidade</a>
-      <a href="#cores">cores</a>
-      <a href="#tipografia">tipografia</a>
-      <a href="#ilustracao">ilustração</a>
-      <a href="#moho">moho</a>
-      <a href="#galeria">galeria</a>
+    <nav class="site-nav" id="site-nav" aria-label="Seções do guia" data-i18n-attr="aria-label:nav-aria">
+      <a href="#narrativa" data-i18n="nav-narrativa">narrativa</a>
+      <a href="#identidade" data-i18n="nav-identidade">identidade</a>
+      <a href="#cores" data-i18n="nav-cores">cores</a>
+      <a href="#tipografia" data-i18n="nav-tipografia">tipografia</a>
+      <a href="#ilustracao" data-i18n="nav-ilustracao">ilustração</a>
+      <a href="#moho" data-i18n="nav-moho">moho</a>
+      <a href="#galeria" data-i18n="nav-galeria">galeria</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang-btn="pt" aria-pressed="false">PT</button>
+    </div>
     <a class="header-cta" href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">github ↗</a>
-    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu" data-i18n-attr="aria-label:menu-open">
       <span></span><span></span>
     </button>
   </header>
@@ -34,17 +42,17 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span>guia de marca · versão 2.1</p>
-        <h1 class="hero-title">o guia do <span class="hero-duo">duo</span>.</h1>
-        <p class="hero-sub">Narrativa, identidade, cores, tipografia e ilustração — contados a partir das pranchas originais do manual.</p>
+        <p class="eyebrow" data-i18n="hero-eyebrow"><span class="eyebrow-dot"></span>guia de marca · versão 2.1</p>
+        <h1 class="hero-title" data-i18n="hero-title">o guia do <span class="hero-duo">duo</span>.</h1>
+        <p class="hero-sub" data-i18n="hero-sub">Narrativa, identidade, cores, tipografia e ilustração — contados a partir das pranchas originais do manual.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#narrativa">começar pela narrativa</a>
-          <a class="btn btn-ghost" href="#galeria">ver as 58 pranchas</a>
+          <a class="btn btn-primary" href="#narrativa" data-i18n="hero-cta1">começar pela narrativa</a>
+          <a class="btn btn-ghost" href="#galeria" data-i18n="hero-cta2">ver as 58 pranchas</a>
         </div>
         <ul class="hero-stats">
-          <li><strong>58</strong><span>pranchas originais</span></li>
-          <li><strong>10</strong><span>cores de marca</span></li>
-          <li><strong>1</strong><span>coruja expressiva</span></li>
+          <li><strong>58</strong><span data-i18n="hero-stat1">pranchas originais</span></li>
+          <li><strong>10</strong><span data-i18n="hero-stat2">cores de marca</span></li>
+          <li><strong>1</strong><span data-i18n="hero-stat3">coruja expressiva</span></li>
         </ul>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -61,7 +69,7 @@
     </section>
 
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
+      <div class="marquee-track" data-i18n="marquee">
         <span>verde pena · máscara verde · enguia · neve · arara · abelha · cardeal · besouro · jubarte · raposa · </span><span>verde pena · máscara verde · enguia · neve · arara · abelha · cardeal · besouro · jubarte · raposa · </span>
       </div>
     </div>
@@ -69,97 +77,97 @@
     <!-- ============ 01 NARRATIVA ============ -->
     <section class="section" id="narrativa">
       <header class="section-head">
-        <p class="section-index">01 / narrativa</p>
-        <h2>a marca que fala</h2>
-        <p class="section-lead">Cada palavra que escrevemos faz parte da história do duo. Esta seção captura a essência da marca: nossa missão, nossa personalidade e a voz que nos acompanha.</p>
+        <p class="section-index" data-i18n="s1-index">01 / narrativa</p>
+        <h2 data-i18n="s1-title">a marca que fala</h2>
+        <p class="section-lead" data-i18n="s1-lead">Cada palavra que escrevemos faz parte da história do duo. Esta seção captura a essência da marca: nossa missão, nossa personalidade e a voz que nos acompanha.</p>
       </header>
 
       <blockquote class="mission">
-        <p>“Nossa missão é desenvolver o melhor ensino de idiomas do mundo e torná-lo universalmente acessível.”</p>
-        <cite>qualquer pessoa pode usar o duo.</cite>
+        <p data-i18n="mission-p">“Nossa missão é desenvolver o melhor ensino de idiomas do mundo e torná-lo universalmente acessível.”</p>
+        <cite data-i18n="mission-cite">qualquer pessoa pode usar o duo.</cite>
       </blockquote>
 
-      <div class="block-title"><span>princípios</span></div>
+      <div class="block-title"><span data-i18n="bt-principles">princípios</span></div>
       <div class="principle-grid">
         <article class="principle">
-          <h3>por que</h3>
-          <p>Estamos aqui para tornar o aprendizado de idiomas acessível a todos. Antes, isso envolvia professores particulares, livros didáticos e muito dinheiro. Então, o duo abriu essa porta. Agora, tudo o que você precisa é de uma tela, uma conexão com a internet e alguns minutos por dia. O aprendizado de idiomas pertence a todos.</p>
+          <h3 data-i18n="p1-h">por que</h3>
+          <p data-i18n="p1-p">Estamos aqui para tornar o aprendizado de idiomas acessível a todos. Antes, isso envolvia professores particulares, livros didáticos e muito dinheiro. Então, o duo abriu essa porta. Agora, tudo o que você precisa é de uma tela, uma conexão com a internet e alguns minutos por dia. O aprendizado de idiomas pertence a todos.</p>
         </article>
         <article class="principle">
-          <h3>o que</h3>
-          <p>O taxista no Brasil que conseguiu o emprego dos sonhos no exterior? A garota do Brooklyn aprendendo mandarim para conversar com a avó? O empresário que só quer pronunciar “croissant” corretamente em Paris? O duo torna tudo isso possível todos os dias. Somos a maneira favorita de todos aprenderem um idioma.</p>
+          <h3 data-i18n="p2-h">o que</h3>
+          <p data-i18n="p2-p">O taxista no Brasil que conseguiu o emprego dos sonhos no exterior? A garota do Brooklyn aprendendo mandarim para conversar com a avó? O empresário que só quer pronunciar “croissant” corretamente em Paris? O duo torna tudo isso possível todos os dias. Somos a maneira favorita de todos aprenderem um idioma.</p>
         </article>
         <article class="principle">
-          <h3>como</h3>
-          <p>Acreditamos que aprender um idioma não deve ser motivo de medo, mas sim uma experiência divertida. Combinamos tecnologia com o poder da brincadeira para tornar o aprendizado uma alegria, não uma obrigação. E como o duo é gratuito, ele é realmente acessível a todos.</p>
+          <h3 data-i18n="p3-h">como</h3>
+          <p data-i18n="p3-p">Acreditamos que aprender um idioma não deve ser motivo de medo, mas sim uma experiência divertida. Combinamos tecnologia com o poder da brincadeira para tornar o aprendizado uma alegria, não uma obrigação. E como o duo é gratuito, ele é realmente acessível a todos.</p>
         </article>
       </div>
 
-      <div class="block-title"><span>personalidade da marca</span><small>como queremos que o mundo nos veja</small></div>
+      <div class="block-title"><span data-i18n="bt-personality">personalidade da marca</span><small data-i18n="bt-personality-note">como queremos que o mundo nos veja</small></div>
       <ul class="trait-list">
-        <li><strong>inspirador</strong><p>Com o duo, tudo é possível. Cada nova palavra expande seus horizontes.</p></li>
-        <li><strong>inclusivo</strong><p>Todos são bem-vindos para aprender, porque o aprendizado de idiomas pertence a todos. Nossas portas estão abertas. Gratuitamente, para sempre.</p></li>
-        <li><strong>capaz de fazer</strong><p>Nosso objetivo é apoiar nossos alunos e ajudá-los a progredir. Aprender um idioma? Não é um sonho impossível. Está ao seu alcance.</p></li>
-        <li><strong>curioso</strong><p>Conhecer um pouco de outro idioma torna sua vida melhor: mais interessante, mais cosmopolita e mais repleta de possibilidades.</p></li>
-        <li><strong>peculiar</strong><p>Tornamos o aprendizado dos fundamentos da linguagem divertido. Com o elenco de personagens animados e frases adoravelmente excêntricas, o duo jamais será entediante.</p></li>
+        <li><strong data-i18n="trait1-h">inspirador</strong><p data-i18n="trait1-p">Com o duo, tudo é possível. Cada nova palavra expande seus horizontes.</p></li>
+        <li><strong data-i18n="trait2-h">inclusivo</strong><p data-i18n="trait2-p">Todos são bem-vindos para aprender, porque o aprendizado de idiomas pertence a todos. Nossas portas estão abertas. Gratuitamente, para sempre.</p></li>
+        <li><strong data-i18n="trait3-h">capaz de fazer</strong><p data-i18n="trait3-p">Nosso objetivo é apoiar nossos alunos e ajudá-los a progredir. Aprender um idioma? Não é um sonho impossível. Está ao seu alcance.</p></li>
+        <li><strong data-i18n="trait4-h">curioso</strong><p data-i18n="trait4-p">Conhecer um pouco de outro idioma torna sua vida melhor: mais interessante, mais cosmopolita e mais repleta de possibilidades.</p></li>
+        <li><strong data-i18n="trait5-h">peculiar</strong><p data-i18n="trait5-p">Tornamos o aprendizado dos fundamentos da linguagem divertido. Com o elenco de personagens animados e frases adoravelmente excêntricas, o duo jamais será entediante.</p></li>
       </ul>
 
-      <div class="block-title"><span>qualidades da voz</span><small>quatro qualidades que fazem sentir tanto no que dizemos quanto em como dizemos</small></div>
+      <div class="block-title"><span data-i18n="bt-voice">qualidades da voz</span><small data-i18n="bt-voice-note">quatro qualidades que fazem sentir tanto no que dizemos quanto em como dizemos</small></div>
       <div class="voice-grid">
-        <article class="voice"><h3>expressivo</h3><p>Usamos palavras e frases simples para transmitir sentimentos profundos.</p></article>
-        <article class="voice"><h3>brincalhão</h3><p>Trazemos criatividade para a conversa.</p></article>
-        <article class="voice"><h3>acolhedor</h3><p>Seja quem você for, nós somos seus maiores fãs.</p></article>
-        <article class="voice"><h3>mundano</h3><p>Somos interessados e bem informados, e temos uma visão de mundo ampla.</p></article>
+        <article class="voice"><h3 data-i18n="voice1-h">expressivo</h3><p data-i18n="voice1-p">Usamos palavras e frases simples para transmitir sentimentos profundos.</p></article>
+        <article class="voice"><h3 data-i18n="voice2-h">brincalhão</h3><p data-i18n="voice2-p">Trazemos criatividade para a conversa.</p></article>
+        <article class="voice"><h3 data-i18n="voice3-h">acolhedor</h3><p data-i18n="voice3-p">Seja quem você for, nós somos seus maiores fãs.</p></article>
+        <article class="voice"><h3 data-i18n="voice4-h">mundano</h3><p data-i18n="voice4-p">Somos interessados e bem informados, e temos uma visão de mundo ampla.</p></article>
       </div>
 
       <div class="duo-is">
         <div class="duo-is-col duo-is-col--yes">
-          <h3>duo é</h3>
+          <h3 data-i18n="duois-yes-h">duo é</h3>
           <ul>
-            <li>útil, motivador, organizado</li>
-            <li>confiável e dedicado</li>
-            <li>persistente e positivo</li>
-            <li>emotivo (reações, expressões, rostos)</li>
-            <li>um pouco constrangedor</li>
+            <li data-i18n="duois-yes-1">útil, motivador, organizado</li>
+            <li data-i18n="duois-yes-2">confiável e dedicado</li>
+            <li data-i18n="duois-yes-3">persistente e positivo</li>
+            <li data-i18n="duois-yes-4">emotivo (reações, expressões, rostos)</li>
+            <li data-i18n="duois-yes-5">um pouco constrangedor</li>
           </ul>
         </div>
         <div class="duo-is-col duo-is-col--no">
-          <h3>duo não é</h3>
+          <h3 data-i18n="duois-no-h">duo não é</h3>
           <ul>
-            <li>negativo ou ameaçador</li>
-            <li>nervoso ou agressivo</li>
-            <li>beligerante ou violento</li>
-            <li>extremamente assustador</li>
+            <li data-i18n="duois-no-1">negativo ou ameaçador</li>
+            <li data-i18n="duois-no-2">nervoso ou agressivo</li>
+            <li data-i18n="duois-no-3">beligerante ou violento</li>
+            <li data-i18n="duois-no-4">extremamente assustador</li>
           </ul>
         </div>
       </div>
 
       <div class="notif-row">
         <article class="notif">
-          <span class="notif-tag">nas notificações, assim</span>
-          <p>Oi! Estou com saudades. Você quer praticar seu francês hoje? Precisando de uma pausa? Suas aulas de francês não vão se fazer sozinhas.</p>
+          <span class="notif-tag" data-i18n="notif1-tag">nas notificações, assim</span>
+          <p data-i18n="notif1-p">Oi! Estou com saudades. Você quer praticar seu francês hoje? Precisando de uma pausa? Suas aulas de francês não vão se fazer sozinhas.</p>
         </article>
         <article class="notif notif--alt">
-          <span class="notif-tag">e não assim</span>
-          <p>Essas notificações parecem não estar funcionando. Você ainda gosta de mim?</p>
+          <span class="notif-tag" data-i18n="notif2-tag">e não assim</span>
+          <p data-i18n="notif2-p">Essas notificações parecem não estar funcionando. Você ainda gosta de mim?</p>
         </article>
       </div>
 
-      <div class="block-title"><span>nas pranchas</span></div>
+      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span></div>
       <div class="print-strip">
-        <button class="print-card" type="button" data-print="001"><img src="assets/prints/001.png" alt="Prancha 001 do guia original" loading="lazy"><span class="print-caption"><strong>001</strong>capa · escrita</span></button>
-        <button class="print-card" type="button" data-print="002"><img src="assets/prints/002.png" alt="Prancha 002 do guia original" loading="lazy"><span class="print-caption"><strong>002</strong>princípios</span></button>
-        <button class="print-card" type="button" data-print="004"><img src="assets/prints/004.png" alt="Prancha 004 do guia original" loading="lazy"><span class="print-caption"><strong>004</strong>personalidade</span></button>
-        <button class="print-card" type="button" data-print="006"><img src="assets/prints/006.png" alt="Prancha 006 do guia original" loading="lazy"><span class="print-caption"><strong>006</strong>duo é / não é</span></button>
+        <button class="print-card" type="button" data-print="001"><img src="assets/prints/001.png" alt="Prancha 001 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc001"><strong>001</strong>capa · escrita</span></button>
+        <button class="print-card" type="button" data-print="002"><img src="assets/prints/002.png" alt="Prancha 002 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc002"><strong>002</strong>princípios</span></button>
+        <button class="print-card" type="button" data-print="004"><img src="assets/prints/004.png" alt="Prancha 004 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc004"><strong>004</strong>personalidade</span></button>
+        <button class="print-card" type="button" data-print="006"><img src="assets/prints/006.png" alt="Prancha 006 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc006"><strong>006</strong>duo é / não é</span></button>
       </div>
     </section>
 
     <!-- ============ 02 IDENTIDADE ============ -->
     <section class="section section--tint" id="identidade">
       <header class="section-head">
-        <p class="section-index">02 / identidade</p>
-        <h2>logotipos</h2>
-        <p class="section-lead">A forma como escrevemos nosso nome e usamos nossos símbolos é a assinatura mais próxima que temos da marca. Minúscula numa tela ou enorme num aeroporto, ela precisa nos fazer ser encontrados e reconhecidos.</p>
+        <p class="section-index" data-i18n="s2-index">02 / identidade</p>
+        <h2 data-i18n="s2-title">logotipos</h2>
+        <p class="section-lead" data-i18n="s2-lead">A forma como escrevemos nosso nome e usamos nossos símbolos é a assinatura mais próxima que temos da marca. Minúscula numa tela ou enorme num aeroporto, ela precisa nos fazer ser encontrados e reconhecidos.</p>
       </header>
 
       <div class="split">
@@ -171,103 +179,103 @@
           </div>
         </div>
         <div class="split-text">
-          <h3>logotipo</h3>
-          <p>Nossa assinatura tipográfica utiliza formas de letras personalizadas inspiradas nas curvas e formas do nosso famoso mascote, Duo. O traço do “g” espelha as sobrancelhas expressivas de Duo.</p>
-          <p>O logotipo pode ser usado em uma das três cores: <strong>verde-pena</strong>, <strong>branco</strong> ou <strong>cinza</strong>.</p>
+          <h3 data-i18n="id-logo-h">logotipo</h3>
+          <p data-i18n="id-logo-p1">Nossa assinatura tipográfica utiliza formas de letras personalizadas inspiradas nas curvas e formas do nosso famoso mascote, Duo. O traço do “g” espelha as sobrancelhas expressivas de Duo.</p>
+          <p data-i18n="id-logo-p2">O logotipo pode ser usado em uma das três cores: <strong>verde-pena</strong>, <strong>branco</strong> ou <strong>cinza</strong>.</p>
         </div>
       </div>
 
-      <div class="block-title"><span>nas pranchas</span><small>logotipo · lockup · ícone</small></div>
+      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span><small data-i18n="bt-prints-id">logotipo · lockup · ícone</small></div>
       <div class="print-strip">
-        <button class="print-card" type="button" data-print="008"><img src="assets/prints/008.png" alt="Prancha 008 do guia original" loading="lazy"><span class="print-caption"><strong>008</strong>logotipos</span></button>
-        <button class="print-card" type="button" data-print="009"><img src="assets/prints/009.png" alt="Prancha 009 do guia original" loading="lazy"><span class="print-caption"><strong>009</strong>logotipo</span></button>
-        <button class="print-card" type="button" data-print="010"><img src="assets/prints/010.png" alt="Prancha 010 do guia original" loading="lazy"><span class="print-caption"><strong>010</strong>lockup com o Duo</span></button>
-        <button class="print-card" type="button" data-print="011"><img src="assets/prints/011.png" alt="Prancha 011 do guia original" loading="lazy"><span class="print-caption"><strong>011</strong>ícone e avatares</span></button>
+        <button class="print-card" type="button" data-print="008"><img src="assets/prints/008.png" alt="Prancha 008 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc008"><strong>008</strong>logotipos</span></button>
+        <button class="print-card" type="button" data-print="009"><img src="assets/prints/009.png" alt="Prancha 009 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc009"><strong>009</strong>logotipo</span></button>
+        <button class="print-card" type="button" data-print="010"><img src="assets/prints/010.png" alt="Prancha 010 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc010"><strong>010</strong>lockup com o Duo</span></button>
+        <button class="print-card" type="button" data-print="011"><img src="assets/prints/011.png" alt="Prancha 011 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc011"><strong>011</strong>ícone e avatares</span></button>
       </div>
     </section>
 
     <!-- ============ 03 CORES ============ -->
     <section class="section" id="cores">
       <header class="section-head">
-        <p class="section-index">03 / cores</p>
-        <h2>a paleta da marca</h2>
-        <p class="section-lead">Nossas cores principais são inspiradas diretamente no nosso mascote, Duo. Clique em qualquer amostra para copiar o código.</p>
+        <p class="section-index" data-i18n="s3-index">03 / cores</p>
+        <h2 data-i18n="s3-title">a paleta da marca</h2>
+        <p class="section-lead" data-i18n="s3-lead">Nossas cores principais são inspiradas diretamente no nosso mascote, Duo. Clique em qualquer amostra para copiar o código.</p>
       </header>
 
-      <div class="block-title"><span>cores primárias</span><small>a hierarquia comum de uso</small></div>
+      <div class="block-title"><span data-i18n="bt-primary">cores primárias</span><small data-i18n="bt-primary-note">a hierarquia comum de uso</small></div>
       <div class="swatches swatches--primary">
         <button class="swatch" data-hex="#58CC02" style="--chip:#58CC02">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>verde pena</strong><code>#58CC02 · rgb(88 204 2)</code><small>1 · a cor principal da marca. Na dúvida, aposte no verde!</small></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-green">verde pena</strong><code>#58CC02 · rgb(88 204 2)</code><small data-i18n="c-green-desc">1 · a cor principal da marca. Na dúvida, aposte no verde!</small></span>
         </button>
         <button class="swatch" data-hex="#89E219" style="--chip:#89E219">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>máscara verde</strong><code>#89E219 · rgb(137 226 25)</code><small>2 · cor secundária sobre a qual o Duo pode ser colocado.</small></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-mask">máscara verde</strong><code>#89E219 · rgb(137 226 25)</code><small data-i18n="c-mask-desc">2 · cor secundária sobre a qual o Duo pode ser colocado.</small></span>
         </button>
         <button class="swatch" data-hex="#4B4B4B" style="--chip:#4B4B4B">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>enguia</strong><code>#4B4B4B · rgb(75 75 75)</code><small>3 · comumente usada em tipografia.</small></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-eel">enguia</strong><code>#4B4B4B · rgb(75 75 75)</code><small data-i18n="c-eel-desc">3 · comumente usada em tipografia.</small></span>
         </button>
         <button class="swatch" data-hex="#FFFFFF" style="--chip:#FFFFFF">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>neve</strong><code>#FFFFFF · rgb(255 255 255)</code><small>4 · nossa cor de fundo principal.</small></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-snow">neve</strong><code>#FFFFFF · rgb(255 255 255)</code><small data-i18n="c-snow-desc">4 · nossa cor de fundo principal.</small></span>
         </button>
       </div>
 
-      <div class="block-title"><span>cores secundárias</span><small>toques de alegria para interface e ilustração</small></div>
-      <p class="block-note">Usamos uma gama de cores secundárias vibrantes e ousadas para adicionar toques de alegria à interface e às ilustrações. Elas também podem ocupar páginas inteiras como fundo.</p>
+      <div class="block-title"><span data-i18n="bt-secondary">cores secundárias</span><small data-i18n="bt-secondary-note">toques de alegria para interface e ilustração</small></div>
+      <p class="block-note" data-i18n="secondary-note">Usamos uma gama de cores secundárias vibrantes e ousadas para adicionar toques de alegria à interface e às ilustrações. Elas também podem ocupar páginas inteiras como fundo.</p>
       <div class="swatches swatches--secondary">
         <button class="swatch" data-hex="#1CB0F6" style="--chip:#1CB0F6">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>arara</strong><code>#1CB0F6</code></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-blue">arara</strong><code>#1CB0F6</code></span>
         </button>
         <button class="swatch" data-hex="#FFC800" style="--chip:#FFC800">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>abelha</strong><code>#FFC800</code></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-yellow">abelha</strong><code>#FFC800</code></span>
         </button>
         <button class="swatch" data-hex="#FF4B4B" style="--chip:#FF4B4B">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>cardeal</strong><code>#FF4B4B</code></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-red">cardeal</strong><code>#FF4B4B</code></span>
         </button>
         <button class="swatch" data-hex="#CE82FF" style="--chip:#CE82FF">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>besouro</strong><code>#CE82FF</code></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-purple">besouro</strong><code>#CE82FF</code></span>
         </button>
         <button class="swatch" data-hex="#2B70C9" style="--chip:#2B70C9">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>jubarte</strong><code>#2B70C9</code></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-navy">jubarte</strong><code>#2B70C9</code></span>
         </button>
         <button class="swatch" data-hex="#FF9600" style="--chip:#FF9600">
-          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
-          <span class="swatch-info"><strong>raposa</strong><code>#FF9600</code></span>
+          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
+          <span class="swatch-info"><strong data-i18n="c-orange">raposa</strong><code>#FF9600</code></span>
         </button>
       </div>
 
       <div class="rule-card rule-card--wide">
-        <h3>muita cor</h3>
-        <p>Limite sua ilustração a poucas cores. Cores em excesso podem prejudicar a legibilidade quando o objeto é reduzido a um tamanho pequeno.</p>
+        <h3 data-i18n="rule-color-h">muita cor</h3>
+        <p data-i18n="rule-color-p">Limite sua ilustração a poucas cores. Cores em excesso podem prejudicar a legibilidade quando o objeto é reduzido a um tamanho pequeno.</p>
       </div>
 
-      <div class="block-title"><span>nas pranchas</span></div>
+      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span></div>
       <div class="print-strip">
-        <button class="print-card" type="button" data-print="012"><img src="assets/prints/012.png" alt="Prancha 012 do guia original" loading="lazy"><span class="print-caption"><strong>012</strong>cores primárias</span></button>
-        <button class="print-card" type="button" data-print="013"><img src="assets/prints/013.png" alt="Prancha 013 do guia original" loading="lazy"><span class="print-caption"><strong>013</strong>cores secundárias</span></button>
+        <button class="print-card" type="button" data-print="012"><img src="assets/prints/012.png" alt="Prancha 012 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc012"><strong>012</strong>cores primárias</span></button>
+        <button class="print-card" type="button" data-print="013"><img src="assets/prints/013.png" alt="Prancha 013 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc013"><strong>013</strong>cores secundárias</span></button>
       </div>
     </section>
 
     <!-- ============ 04 TIPOGRAFIA ============ -->
     <section class="section section--tint" id="tipografia">
       <header class="section-head">
-        <p class="section-index">04 / tipografia</p>
-        <h2>pena ousada</h2>
-        <p class="section-lead">A Feather Bold é a fonte que usamos para títulos, quando queremos chamar a atenção e nos destacar. Ela é exclusiva da marca, então vamos garantir que a usemos com elegância.</p>
+        <p class="section-index" data-i18n="s4-index">04 / tipografia</p>
+        <h2 data-i18n="s4-title">pena ousada</h2>
+        <p class="section-lead" data-i18n="s4-lead">A Feather Bold é a fonte que usamos para títulos, quando queremos chamar a atenção e nos destacar. Ela é exclusiva da marca, então vamos garantir que a usemos com elegância.</p>
       </header>
 
       <div class="type-specimen">
         <div class="specimen-main">
           <span class="specimen-label">feather bold</span>
           <span class="specimen-aa">Aa</span>
-          <span class="specimen-note">arquivo: feather-bold.ttf</span>
+          <span class="specimen-note" data-i18n="spec-note">arquivo: feather-bold.ttf</span>
         </div>
         <div class="specimen-alphabet">
           <p class="alpha-line">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
@@ -279,57 +287,57 @@
 
       <div class="type-examples">
         <div class="type-example">
-          <span class="type-example-label">manchetes</span>
+          <span class="type-example-label" data-i18n="te1-label">manchetes</span>
           <strong class="te-display">oui</strong>
         </div>
         <div class="type-example">
-          <span class="type-example-label">frases que contêm duo</span>
+          <span class="type-example-label" data-i18n="te2-label">frases que contêm duo</span>
           <strong class="te-phrase">it’s possible<br>with duo</strong>
         </div>
         <div class="type-example">
-          <span class="type-example-label">listas alinhadas à esquerda</span>
+          <span class="type-example-label" data-i18n="te3-label">listas alinhadas à esquerda</span>
           <strong class="te-list">uno<br>dos<br>tres</strong>
         </div>
       </div>
 
       <div class="type-rules">
-        <h3>regras de uso</h3>
+        <h3 data-i18n="tr-h">regras de uso</h3>
         <ol>
-          <li>Use a Feather Bold para títulos grandes e concisos, listas alinhadas à esquerda e frases que terminam com “duo”.</li>
-          <li>Entrelinhamento entre <strong>100% e 110%</strong>. Acima de 80 pt (impresso) ou 80 px (tela), pode reduzir conforme o tamanho aumenta.</li>
-          <li>Espaçamento entre letras <strong>-20</strong>; kerning óptico.</li>
-          <li>Nunca use tamanho inferior a <strong>30 pt</strong> na impressão ou <strong>30 px</strong> na tela.</li>
-          <li>Evite frases longas: com mais de 10 palavras, use o formato de texto corrido (DIN Next Rounded).</li>
-          <li>Sempre letras minúsculas, nunca tudo em maiúsculas. Maiúsculas só em nomes de pessoas e lugares.</li>
-          <li>Alinhamento sempre à esquerda. Nunca use texto totalmente justificado.</li>
+          <li data-i18n="tr1">Use a Feather Bold para títulos grandes e concisos, listas alinhadas à esquerda e frases que terminam com “duo”.</li>
+          <li data-i18n="tr2">Entrelinhamento entre <strong>100% e 110%</strong>. Acima de 80 pt (impresso) ou 80 px (tela), pode reduzir conforme o tamanho aumenta.</li>
+          <li data-i18n="tr3">Espaçamento entre letras <strong>-20</strong>; kerning óptico.</li>
+          <li data-i18n="tr4">Nunca use tamanho inferior a <strong>30 pt</strong> na impressão ou <strong>30 px</strong> na tela.</li>
+          <li data-i18n="tr5">Evite frases longas: com mais de 10 palavras, use o formato de texto corrido (DIN Next Rounded).</li>
+          <li data-i18n="tr6">Sempre letras minúsculas, nunca tudo em maiúsculas. Maiúsculas só em nomes de pessoas e lugares.</li>
+          <li data-i18n="tr7">Alinhamento sempre à esquerda. Nunca use texto totalmente justificado.</li>
         </ol>
       </div>
 
       <div class="type-play">
-        <label class="type-play-label" for="type-text">brinque com o tamanho</label>
-        <input class="type-text" id="type-text" type="text" value="duo" maxlength="48" spellcheck="false" autocomplete="off" placeholder="escreva seu texto…">
-        <div class="type-presets" id="type-presets" role="group" aria-label="Tamanhos predefinidos">
-          <button type="button" data-size="14">legenda <span>14</span></button>
-          <button type="button" data-size="18">apoio <span>18</span></button>
-          <button type="button" data-size="24">corpo <span>24</span></button>
-          <button type="button" data-size="30">mínimo <span>30</span></button>
-          <button type="button" data-size="36">subtítulo <span>36</span></button>
-          <button type="button" data-size="48">título <span>48</span></button>
-          <button type="button" data-size="60">manchete <span>60</span></button>
-          <button type="button" data-size="72">display <span>72</span></button>
-          <button type="button" data-size="96">hero <span>96</span></button>
-          <button type="button" data-size="120">pôster <span>120</span></button>
-          <button type="button" data-size="144">outdoor <span>144</span></button>
+        <label class="type-play-label" for="type-text" data-i18n="tp-label">brinque com o tamanho</label>
+        <input class="type-text" id="type-text" type="text" value="duo" maxlength="48" spellcheck="false" autocomplete="off" placeholder="escreva seu texto…" data-i18n-attr="placeholder:tp-placeholder">
+        <div class="type-presets" id="type-presets" role="group" aria-label="Tamanhos predefinidos" data-i18n-attr="aria-label:tp-presets-aria">
+          <button type="button" data-size="14" data-i18n="tp14">legenda <span>14</span></button>
+          <button type="button" data-size="18" data-i18n="tp18">apoio <span>18</span></button>
+          <button type="button" data-size="24" data-i18n="tp24">corpo <span>24</span></button>
+          <button type="button" data-size="30" data-i18n="tp30">mínimo <span>30</span></button>
+          <button type="button" data-size="36" data-i18n="tp36">subtítulo <span>36</span></button>
+          <button type="button" data-size="48" data-i18n="tp48">título <span>48</span></button>
+          <button type="button" data-size="60" data-i18n="tp60">manchete <span>60</span></button>
+          <button type="button" data-size="72" data-i18n="tp72">display <span>72</span></button>
+          <button type="button" data-size="96" data-i18n="tp96">hero <span>96</span></button>
+          <button type="button" data-size="120" data-i18n="tp120">pôster <span>120</span></button>
+          <button type="button" data-size="144" data-i18n="tp144">outdoor <span>144</span></button>
         </div>
-        <input class="type-slider" id="type-slider" type="range" min="12" max="160" value="72" step="1" aria-label="Tamanho do texto em pixels">
+        <input class="type-slider" id="type-slider" type="range" min="12" max="160" value="72" step="1" aria-label="Tamanho do texto em pixels" data-i18n-attr="aria-label:tp-slider-aria">
         <div class="type-play-stage"><span id="type-preview">duo</span><small id="type-readout">72 px</small></div>
-        <p class="type-play-note">a Pena Ousada pede 30 px ou mais em títulos. abaixo disso, use só para apoio.</p>
+        <p class="type-play-note" data-i18n="tp-note">a Pena Ousada pede 30 px ou mais em títulos. abaixo disso, use só para apoio.</p>
       </div>
 
-      <div class="block-title"><span>nas pranchas</span></div>
+      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span></div>
       <div class="print-strip">
-        <button class="print-card" type="button" data-print="014"><img src="assets/prints/014.png" alt="Prancha 014 do guia original" loading="lazy"><span class="print-caption"><strong>014</strong>pena ousada</span></button>
-        <button class="print-card" type="button" data-print="015"><img src="assets/prints/015.png" alt="Prancha 015 do guia original" loading="lazy"><span class="print-caption"><strong>015</strong>uso da tipografia</span></button>
+        <button class="print-card" type="button" data-print="014"><img src="assets/prints/014.png" alt="Prancha 014 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc014"><strong>014</strong>pena ousada</span></button>
+        <button class="print-card" type="button" data-print="015"><img src="assets/prints/015.png" alt="Prancha 015 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc015"><strong>015</strong>uso da tipografia</span></button>
       </div>
     </section>
 
@@ -337,100 +345,100 @@
     <section class="section" id="ilustracao">
       <div class="section-divider">
         <div>
-          <p>ilustração</p>
-          <h2>personagens</h2>
-          <span>Os personagens do duo são relativamente simples de criar, mas nosso objetivo é sempre fazer com que eles sejam mais do que a soma de suas partes. Estas diretrizes ajudam a criar essas partes, juntá-las e dar origem a algo exclusivamente duo.</span>
+          <p data-i18n="div-overline">ilustração</p>
+          <h2 data-i18n="div-title">personagens</h2>
+          <span data-i18n="div-text">Os personagens do duo são relativamente simples de criar, mas nosso objetivo é sempre fazer com que eles sejam mais do que a soma de suas partes. Estas diretrizes ajudam a criar essas partes, juntá-las e dar origem a algo exclusivamente duo.</span>
         </div>
         <div class="divider-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
 
       <header class="section-head section-head--sub">
-        <p class="section-index">05 / ilustração</p>
-        <h2>anatomia do Duo</h2>
-        <p class="section-lead">Uma coruja expressiva, feita de formas simples. Estas são as regras de construção do mascote, direto do manual.</p>
+        <p class="section-index" data-i18n="s5-index">05 / ilustração</p>
+        <h2 data-i18n="s5-title">anatomia do Duo</h2>
+        <p class="section-lead" data-i18n="s5-lead">Uma coruja expressiva, feita de formas simples. Estas são as regras de construção do mascote, direto do manual.</p>
       </header>
 
       <div class="anatomy-rules">
-        <article class="rule-card"><h3>orelhas</h3><p>As orelhas são a característica mais icônica. O ponto de ancoragem é o topo central: arrastar de um lado para o outro dá a ilusão de virada de cabeça. Não deslize demais — cria um pinçamento artificial.</p></article>
-        <article class="rule-card"><h3>asas</h3><p>Quando posicionadas sobre ou atrás do corpo, não é preciso adicionar nenhuma cor extra. Se estiverem na frente, mantenha a mesma linguagem de formas.</p></article>
-        <article class="rule-card"><h3>pés</h3><p>Podem se separar do corpo em movimento, dobrar, esticar e se mexer. Se o Duo andasse na areia, suas pegadas seriam círculos perfeitos.</p></article>
-        <article class="rule-card"><h3>articulações</h3><p>Ele pode dobrar a cintura, os cotovelos e os pulsos. Para dobrar a cintura, use um retângulo arredondado sobreposto ao corpo em vez de editar a forma atual.</p></article>
-        <article class="rule-card"><h3>braços e mãos</h3><p>Mantenha as mãos o mais abstratas possível, representando-as como círculos na maior parte do tempo. Se precisar mostrar os dedos, exiba apenas o mínimo necessário para a pose.</p></article>
-        <article class="rule-card"><h3>cabelo</h3><p>Sempre inclua algum cabelo acima da orelha. Ao adicionar pelos faciais, mantenha o nariz da mesma cor da pele — evita traços carregados e cores apagadas.</p></article>
+        <article class="rule-card"><h3 data-i18n="an1-h">orelhas</h3><p data-i18n="an1-p">As orelhas são a característica mais icônica. O ponto de ancoragem é o topo central: arrastar de um lado para o outro dá a ilusão de virada de cabeça. Não deslize demais — cria um pinçamento artificial.</p></article>
+        <article class="rule-card"><h3 data-i18n="an2-h">asas</h3><p data-i18n="an2-p">Quando posicionadas sobre ou atrás do corpo, não é preciso adicionar nenhuma cor extra. Se estiverem na frente, mantenha a mesma linguagem de formas.</p></article>
+        <article class="rule-card"><h3 data-i18n="an3-h">pés</h3><p data-i18n="an3-p">Podem se separar do corpo em movimento, dobrar, esticar e se mexer. Se o Duo andasse na areia, suas pegadas seriam círculos perfeitos.</p></article>
+        <article class="rule-card"><h3 data-i18n="an4-h">articulações</h3><p data-i18n="an4-p">Ele pode dobrar a cintura, os cotovelos e os pulsos. Para dobrar a cintura, use um retângulo arredondado sobreposto ao corpo em vez de editar a forma atual.</p></article>
+        <article class="rule-card"><h3 data-i18n="an5-h">braços e mãos</h3><p data-i18n="an5-p">Mantenha as mãos o mais abstratas possível, representando-as como círculos na maior parte do tempo. Se precisar mostrar os dedos, exiba apenas o mínimo necessário para a pose.</p></article>
+        <article class="rule-card"><h3 data-i18n="an6-h">cabelo</h3><p data-i18n="an6-p">Sempre inclua algum cabelo acima da orelha. Ao adicionar pelos faciais, mantenha o nariz da mesma cor da pele — evita traços carregados e cores apagadas.</p></article>
       </div>
 
-      <div class="block-title"><span>kit do rosto</span><small>as peças que compõem todo personagem</small></div>
+      <div class="block-title"><span data-i18n="bt-facekit">kit do rosto</span><small data-i18n="bt-facekit-note">as peças que compõem todo personagem</small></div>
       <div class="face-kit">
         <article class="face-card">
-          <h3>olhos</h3>
-          <p>Cinco estilos principais: redondo, copos, amêndoa, linear e pontos. Outros podem ser explorados, desde que geométricos. <strong>Nada de ovais!</strong> O estilo pontos é recomendado apenas para personagens sempre em escala pequena.</p>
-          <p class="face-card-note">Emoções: dilate ou contraia a pupila, sugira lágrimas com brilho nos olhos ou abaixe as pálpebras.</p>
+          <h3 data-i18n="fk1-h">olhos</h3>
+          <p data-i18n="fk1-p">Cinco estilos principais: redondo, copos, amêndoa, linear e pontos. Outros podem ser explorados, desde que geométricos. <strong>Nada de ovais!</strong> O estilo pontos é recomendado apenas para personagens sempre em escala pequena.</p>
+          <p class="face-card-note" data-i18n="fk1-note">Emoções: dilate ou contraia a pupila, sugira lágrimas com brilho nos olhos ou abaixe as pálpebras.</p>
         </article>
         <article class="face-card">
-          <h3>nariz</h3>
-          <p>O nariz é composto por <strong>1 a 2 retângulos arredondados</strong>. O tamanho depende de você e do personagem. Ao colorir, a cor deve ser tão saturada quanto escura. De perfil, use o tom de pele base.</p>
-          <p class="face-card-note">Ângulos: em três quartos, a lateral direita se inclina para fora enquanto a esquerda vira linha vertical.</p>
+          <h3 data-i18n="fk2-h">nariz</h3>
+          <p data-i18n="fk2-p">O nariz é composto por <strong>1 a 2 retângulos arredondados</strong>. O tamanho depende de você e do personagem. Ao colorir, a cor deve ser tão saturada quanto escura. De perfil, use o tom de pele base.</p>
+          <p class="face-card-note" data-i18n="fk2-note">Ângulos: em três quartos, a lateral direita se inclina para fora enquanto a esquerda vira linha vertical.</p>
         </article>
         <article class="face-card">
-          <h3>bocas</h3>
-          <p>A boca é expressiva e a forma menos geométrica do estilo. A maioria tende a ser de um lado só: a assimetria é mais realista e traz mais emoção.</p>
-          <p class="face-card-note">Sem limites: a boca pode sair dos limites do rosto em emoções extremas. Dentes e língua sempre centralizados.</p>
+          <h3 data-i18n="fk3-h">bocas</h3>
+          <p data-i18n="fk3-p">A boca é expressiva e a forma menos geométrica do estilo. A maioria tende a ser de um lado só: a assimetria é mais realista e traz mais emoção.</p>
+          <p class="face-card-note" data-i18n="fk3-note">Sem limites: a boca pode sair dos limites do rosto em emoções extremas. Dentes e língua sempre centralizados.</p>
         </article>
         <article class="face-card">
-          <h3>cabelo &amp; corpo</h3>
-          <p>Cabelo: penteado simples, mas interessante. Se possível, componha com <strong>apenas uma ou duas formas grandes</strong>.</p>
-          <p class="face-card-note">Corpo: cabeça e corpo normalmente são compostos de 1 a 2 formas básicas cada. Ombros: esconda a articulação do braço atrás do tronco e evite muitas formas.</p>
+          <h3 data-i18n="fk4-h">cabelo &amp; corpo</h3>
+          <p data-i18n="fk4-p">Cabelo: penteado simples, mas interessante. Se possível, componha com <strong>apenas uma ou duas formas grandes</strong>.</p>
+          <p class="face-card-note" data-i18n="fk4-note">Corpo: cabeça e corpo normalmente são compostos de 1 a 2 formas básicas cada. Ombros: esconda a articulação do braço atrás do tronco e evite muitas formas.</p>
         </article>
       </div>
 
       <div class="dos-donts">
         <article class="dd dd--care">
-          <h3>tome cuidado</h3>
+          <h3 data-i18n="care-h">tome cuidado</h3>
           <ul>
-            <li>Inclua cabelo acima da orelha — sem isso parece um corte ruim.</li>
-            <li>Mantenha o nariz na mesma cor da pele ao adicionar pelos faciais.</li>
-            <li>Pupilas dentro dos olhos, deslocadas do centro.</li>
-            <li>Asas sobre o corpo: sem cor extra.</li>
-            <li>Pés podem se separar, dobrar e esticar em movimento.</li>
+            <li data-i18n="care1">Inclua cabelo acima da orelha — sem isso parece um corte ruim.</li>
+            <li data-i18n="care2">Mantenha o nariz na mesma cor da pele ao adicionar pelos faciais.</li>
+            <li data-i18n="care3">Pupilas dentro dos olhos, deslocadas do centro.</li>
+            <li data-i18n="care4">Asas sobre o corpo: sem cor extra.</li>
+            <li data-i18n="care5">Pés podem se separar, dobrar e esticar em movimento.</li>
           </ul>
         </article>
         <article class="dd dd--dont">
-          <h3>por favor, não...</h3>
+          <h3 data-i18n="dont-h">por favor, não...</h3>
           <ul>
-            <li>Usar óculos pequenos: escondem as emoções dos olhos.</li>
-            <li>Centralizar as pupilas verticalmente dentro do olho.</li>
-            <li>Usar formatos diferentes de uma “pílula” arredondada para os olhos.</li>
-            <li>Mostrar os dedos ao Duo, ou usar mais de 4 dedos.</li>
-            <li>Separar a mão do braço ou encurtar o antebraço.</li>
-            <li>Alinhar os olhos muito próximos ao topo da cabeça curva: parecem flutuar ao girar.</li>
+            <li data-i18n="dont1">Usar óculos pequenos: escondem as emoções dos olhos.</li>
+            <li data-i18n="dont2">Centralizar as pupilas verticalmente dentro do olho.</li>
+            <li data-i18n="dont3">Usar formatos diferentes de uma “pílula” arredondada para os olhos.</li>
+            <li data-i18n="dont4">Mostrar os dedos ao Duo, ou usar mais de 4 dedos.</li>
+            <li data-i18n="dont5">Separar a mão do braço ou encurtar o antebraço.</li>
+            <li data-i18n="dont6">Alinhar os olhos muito próximos ao topo da cabeça curva: parecem flutuar ao girar.</li>
           </ul>
         </article>
       </div>
 
-      <div class="block-title"><span>nas pranchas</span><small>personagens, anatomia e elenco</small></div>
+      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span><small data-i18n="bt-prints-char">personagens, anatomia e elenco</small></div>
       <div class="print-strip">
-        <button class="print-card" type="button" data-print="033"><img src="assets/prints/033.png" alt="Prancha 033 do guia original" loading="lazy"><span class="print-caption"><strong>033</strong>abertura · personagens</span></button>
-        <button class="print-card" type="button" data-print="034"><img src="assets/prints/034.png" alt="Prancha 034 do guia original" loading="lazy"><span class="print-caption"><strong>034</strong>tipos de corpo</span></button>
-        <button class="print-card" type="button" data-print="037"><img src="assets/prints/037.png" alt="Prancha 037 do guia original" loading="lazy"><span class="print-caption"><strong>037</strong>olhos</span></button>
-        <button class="print-card" type="button" data-print="043"><img src="assets/prints/043.png" alt="Prancha 043 do guia original" loading="lazy"><span class="print-caption"><strong>043</strong>bocas</span></button>
-        <button class="print-card" type="button" data-print="046"><img src="assets/prints/046.png" alt="Prancha 046 do guia original" loading="lazy"><span class="print-caption"><strong>046</strong>cabelo · tome cuidado</span></button>
-        <button class="print-card" type="button" data-print="050"><img src="assets/prints/050.png" alt="Prancha 050 do guia original" loading="lazy"><span class="print-caption"><strong>050</strong>ilustração do Duo</span></button>
-        <button class="print-card" type="button" data-print="051"><img src="assets/prints/051.png" alt="Prancha 051 do guia original" loading="lazy"><span class="print-caption"><strong>051</strong>perspectiva</span></button>
-        <button class="print-card" type="button" data-print="057"><img src="assets/prints/057.png" alt="Prancha 057 do guia original" loading="lazy"><span class="print-caption"><strong>057</strong>elenco de personagens</span></button>
+        <button class="print-card" type="button" data-print="033"><img src="assets/prints/033.png" alt="Prancha 033 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc033"><strong>033</strong>abertura · personagens</span></button>
+        <button class="print-card" type="button" data-print="034"><img src="assets/prints/034.png" alt="Prancha 034 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc034"><strong>034</strong>tipos de corpo</span></button>
+        <button class="print-card" type="button" data-print="037"><img src="assets/prints/037.png" alt="Prancha 037 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc037"><strong>037</strong>olhos</span></button>
+        <button class="print-card" type="button" data-print="043"><img src="assets/prints/043.png" alt="Prancha 043 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc043"><strong>043</strong>bocas</span></button>
+        <button class="print-card" type="button" data-print="046"><img src="assets/prints/046.png" alt="Prancha 046 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc046"><strong>046</strong>cabelo · tome cuidado</span></button>
+        <button class="print-card" type="button" data-print="050"><img src="assets/prints/050.png" alt="Prancha 050 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc050"><strong>050</strong>ilustração do Duo</span></button>
+        <button class="print-card" type="button" data-print="051"><img src="assets/prints/051.png" alt="Prancha 051 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc051"><strong>051</strong>perspectiva</span></button>
+        <button class="print-card" type="button" data-print="057"><img src="assets/prints/057.png" alt="Prancha 057 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc057"><strong>057</strong>elenco de personagens</span></button>
       </div>
 
       <div class="svg-note">
-        <h3>personagens em SVG · em revisão</h3>
-        <p>As recriações vetoriais do mascote e do elenco estão guardadas em <code>assets/svg/</code>. Elas saem da vitrine até repensarmos como exibi-las — a v3.0 traz SVGs mais fiéis aos desenhos originais.</p>
+        <h3 data-i18n="svg-h">personagens em SVG · em revisão</h3>
+        <p data-i18n="svg-p">As recriações vetoriais do mascote e do elenco estão guardadas em <code>assets/svg/</code>. Elas saem da vitrine até repensarmos como exibi-las — a v3.0 traz SVGs mais fiéis aos desenhos originais.</p>
       </div>
     </section>
 
     <!-- ============ 06 MOHO ============ -->
     <section class="section section--tint" id="moho">
       <header class="section-head">
-        <p class="section-index">06 / moho pro</p>
-        <h2>scripting no moho pro</h2>
-        <p class="section-lead">Documentação completa de scripting em Lua para o Moho Pro, agora dentro deste repo: módulos LM, LM.GUI e MOHO, 91 classes, 1.346 métodos e snippets prontos para copiar.</p>
+        <p class="section-index" data-i18n="s6-index">06 / moho pro</p>
+        <h2 data-i18n="s6-title">scripting no moho pro</h2>
+        <p class="section-lead" data-i18n="s6-lead">Documentação completa de scripting em Lua para o Moho Pro, agora dentro deste repo: módulos LM, LM.GUI e MOHO, 91 classes, 1.346 métodos e snippets prontos para copiar.</p>
       </header>
       <div class="split">
         <div class="split-art">
@@ -444,12 +452,12 @@
           </div>
         </div>
         <div class="split-text">
-          <h3>todo o mohoscripting.com, preservado</h3>
-          <p>O espelho completo do site de documentação está em <code>moho/</code>: introdução, estrutura de scripts, convenções, códigos de canais, classes, métodos, módulos, snippets, temas e versões do Moho.</p>
-          <p>O hub do duo adiciona um catálogo pesquisável sobre esse material.</p>
+          <h3 data-i18n="moho-h">todo o mohoscripting.com, preservado</h3>
+          <p data-i18n="moho-p1">O espelho completo do site de documentação está em <code>moho/</code>: introdução, estrutura de scripts, convenções, códigos de canais, classes, métodos, módulos, snippets, temas e versões do Moho.</p>
+          <p data-i18n="moho-p2">O hub do duo adiciona um catálogo pesquisável sobre esse material.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="moho.html">explorar o catálogo</a>
-            <a class="btn btn-ghost" href="moho/index.htm">abrir os docs originais</a>
+            <a class="btn btn-primary" href="moho.html" data-i18n="moho-cta1">explorar o catálogo</a>
+            <a class="btn btn-ghost" href="moho/index.htm" data-i18n="moho-cta2">abrir os docs originais</a>
           </div>
         </div>
       </div>
@@ -458,9 +466,9 @@
     <!-- ============ 07 GALERIA ============ -->
     <section class="section" id="galeria">
       <header class="section-head">
-        <p class="section-index">07 / galeria</p>
-        <h2>as pranchas originais</h2>
-        <p class="section-lead">As 58 páginas que deram origem a este guia, preservadas na íntegra. Clique para ampliar e navegue com as setas do teclado.</p>
+        <p class="section-index" data-i18n="s7-index">07 / galeria</p>
+        <h2 data-i18n="s7-title">as pranchas originais</h2>
+        <p class="section-lead" data-i18n="s7-lead">As 58 páginas que deram origem a este guia, preservadas na íntegra. Clique para ampliar e navegue com as setas do teclado.</p>
       </header>
       <div class="prints" id="prints-grid"></div>
       <noscript><p>Ative o JavaScript para ver a galeria das 58 pranchas.</p></noscript>
@@ -471,30 +479,31 @@
     <div class="footer-top">
       <div>
         <p class="footer-word">duo</p>
-        <p class="footer-note">guia de design · feito com a Feather Bold<br>e uma quantidade saudável de cor.</p>
+        <p class="footer-note" data-i18n="footer-note">guia de design · feito com a Feather Bold<br>e uma quantidade saudável de cor.</p>
       </div>
-      <nav class="footer-nav" aria-label="Links do rodapé">
-        <a href="#inicio">voltar ao topo ↑</a>
-        <a href="moho.html">moho pro</a>
-        <a href="#galeria">prints originais</a>
-        <a href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">repositório</a>
+      <nav class="footer-nav" aria-label="Links do rodapé" data-i18n-attr="aria-label:footer-nav-aria">
+        <a href="#inicio" data-i18n="footer-top">voltar ao topo ↑</a>
+        <a href="moho.html" data-i18n="footer-moho">moho pro</a>
+        <a href="#galeria" data-i18n="footer-prints">prints originais</a>
+        <a href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener" data-i18n="footer-repo">repositório</a>
       </nav>
     </div>
-    <p class="footer-fine">© 2026 duo · guia vivo: cores, formas e personagens podem mudar. inspirado no manual de marca do Duolingo; tipografia Feather Bold.</p>
+    <p class="footer-fine" data-i18n="footer-fine">© 2026 duo · guia vivo: cores, formas e personagens podem mudar. inspirado no manual de marca do Duolingo; tipografia Feather Bold.</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Visualizador de pranchas">
+  <dialog class="lightbox" id="lightbox" aria-label="Visualizador de pranchas" data-i18n-attr="aria-label:lb-aria">
     <div class="lightbox-bar">
       <span class="lightbox-count" id="lightbox-count"></span>
-      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar">×</button>
+      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar" data-i18n-attr="aria-label:lb-close">×</button>
     </div>
-    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Prancha anterior">←</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Prancha anterior" data-i18n-attr="aria-label:lb-prev">←</button>
     <img class="lightbox-img" id="lightbox-img" alt="">
-    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima prancha">→</button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima prancha" data-i18n-attr="aria-label:lb-next">→</button>
   </dialog>
 
+  <script src="js/i18n.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

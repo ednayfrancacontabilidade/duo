@@ -72,7 +72,10 @@
         groups.push(details);
       });
 
-    byId("methods-count").textContent = "(" + data.methods.length + " em " + groups.length + " classes)";
+    byId("methods-count").textContent = "(" + data.methods.length + " " + (window.DuoI18n ? DuoI18n.t("inWord") : "em") + " " + groups.length + " classes)";
+    document.addEventListener("duo:lang", function () {
+      byId("methods-count").textContent = "(" + data.methods.length + " " + (window.DuoI18n ? DuoI18n.t("inWord") : "em") + " " + groups.length + " classes)";
+    });
   }
 
   /* ---------- listas laterais ---------- */
@@ -123,13 +126,16 @@
       });
 
       if (query) {
-        count.textContent = results + (results === 1 ? " resultado" : " resultados");
+        count.textContent = results === 1
+          ? (window.DuoI18n ? DuoI18n.t("result", { n: results }) : results + " resultado")
+          : (window.DuoI18n ? DuoI18n.t("results", { n: results }) : results + " resultados");
       } else {
-        count.textContent = data.counts.classes + " classes · " + data.counts.methods + " métodos";
+        count.textContent = data.counts.classes + " classes · " + data.counts.methods + " " + (window.DuoI18n ? DuoI18n.t("methods") : "métodos");
       }
     };
 
     search.addEventListener("input", apply);
+    document.addEventListener("duo:lang", apply);
     apply();
   }
 })();

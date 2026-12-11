@@ -13,7 +13,8 @@
     navToggle.addEventListener("click", function () {
       var open = header.classList.toggle("nav-open");
       navToggle.setAttribute("aria-expanded", String(open));
-      navToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      var label = open ? "menuClose" : "menuOpen";
+      navToggle.setAttribute("aria-label", window.DuoI18n ? DuoI18n.t(label) : (open ? "Fechar menu" : "Abrir menu"));
     });
     nav.addEventListener("click", function (event) {
       if (event.target.closest("a")) {
@@ -60,7 +61,7 @@
   document.querySelectorAll(".swatch").forEach(function (swatch) {
     swatch.addEventListener("click", function () {
       var hex = swatch.getAttribute("data-hex");
-      var done = function () { showToast(hex + " copiado!"); };
+      var done = function () { showToast(hex + (window.DuoI18n ? DuoI18n.t("copied") : " copiado!")); };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(hex).then(done, function () { showToast(hex); });
       } else {
@@ -133,11 +134,11 @@
       button.className = "print-btn";
       button.setAttribute("data-index", String(index));
       button.setAttribute("data-print", file.replace(".png", ""));
-      button.setAttribute("aria-label", "Ampliar prancha " + file.replace(".png", ""));
+      button.setAttribute("aria-label", window.DuoI18n ? DuoI18n.t("openBoard", { n: file.replace(".png", "") }) : "Ampliar prancha " + file.replace(".png", ""));
 
       var img = document.createElement("img");
       img.src = "assets/prints/" + file;
-      img.alt = "Prancha " + file.replace(".png", "") + " do guia de design original";
+      img.alt = window.DuoI18n ? DuoI18n.t("boardAlt", { n: file.replace(".png", "") }) : "Prancha " + file.replace(".png", "") + " do guia de design original";
       img.loading = "lazy";
       img.decoding = "async";
       img.width = 400;
@@ -161,8 +162,11 @@
     current = (index + prints.length) % prints.length;
     var file = prints[current];
     dialogImg.src = "assets/prints/" + file;
-    dialogImg.alt = "Prancha " + file.replace(".png", "") + " do guia de design original, ampliada";
-    counter.textContent = "prancha " + file.replace(".png", "") + " · " + (current + 1) + " de " + prints.length;
+    var number = file.replace(".png", "");
+    dialogImg.alt = window.DuoI18n ? DuoI18n.t("boardAltBig", { n: number }) : "Prancha " + number + " do guia de design original, ampliada";
+    var board = window.DuoI18n ? DuoI18n.t("board") : "prancha";
+    var of = window.DuoI18n ? DuoI18n.t("of") : "de";
+    counter.textContent = board + " " + number + " · " + (current + 1) + " " + of + " " + prints.length;
   }
 
   function openPrint(index) {

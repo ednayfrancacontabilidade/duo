@@ -892,3 +892,28 @@ button { font-family: inherit; }
   .print-strip { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .divider-dots { align-self: flex-end; }
 }
+
+/* ---------- idioma (EN padrão · PT-BR opcional) ---------- */
+
+html[data-lang-pending] body { visibility: hidden; }
+
+.lang-switch {
+  display: flex;
+  border: 2px solid var(--enguia);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--neve);
+}
+.lang-switch button {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.lang-switch button:hover { background: #eefadf; }
+.lang-switch button.is-active { background: var(--verde-pena); color: var(--neve); }
