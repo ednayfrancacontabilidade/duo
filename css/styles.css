@@ -1152,3 +1152,38 @@ html[data-theme="dark"] .script-meta strong { color: #eef1f2; }
 html[data-theme="dark"] .prefix-chip { background: #22292c; border-color: #cfd8db; color: #eef1f2; }
 html[data-theme="dark"] .prefix-chip:hover { background: #2c3539; }
 html[data-theme="dark"] .prefix-chip.is-active { background: var(--verde-pena); border-color: var(--verde-pena); color: #fff; }
+
+/* packs de scripts */
+
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.pack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 16px 18px;
+  background: var(--neve);
+  border: 2px solid var(--enguia);
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 rgba(75, 75, 75, .1);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.pack-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 rgba(75, 75, 75, .14); }
+.pack-card strong { font-size: 22px; line-height: 1; }
+.pack-card small { font-size: 12px; color: var(--texto-suave); }
+.pack-card .pack-size { margin-top: 10px; font-size: 12px; letter-spacing: .04em; color: var(--verde-pena); }
+.pack-card--feature { background: var(--verde-pena); border-color: var(--verde-pena); color: var(--neve); }
+.pack-card--feature small { color: rgba(255, 255, 255, .85); }
+.pack-card--feature .pack-size { color: var(--neve); }
+
+.dd--info { background: #e7f7ff; }
+.dd--info h3 { background: var(--arara); color: var(--neve); }
+.dd--info li::before { content: "→"; color: var(--jubarte); }
+
+html[data-theme="dark"] .pack-card { background: #22292c; border-color: #3a4145; color: #eef1f2; }
+html[data-theme="dark"] .pack-card--feature { background: var(--verde-pena); border-color: var(--verde-pena); color: #fff; }
+html[data-theme="dark"] .pack-card small { color: #aab5ba; }
+html[data-theme="dark"] .pack-card--feature small { color: rgba(255, 255, 255, .85); }
+html[data-theme="dark"] .dd--info { background: #16262d; border-color: #3a4145; }
+html[data-theme="dark"] .dd--info li { color: #e3e8ea; }
