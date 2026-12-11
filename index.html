@@ -11,6 +11,12 @@
   <script>
     document.documentElement.setAttribute("data-lang-pending", "");
     setTimeout(function () { document.documentElement.removeAttribute("data-lang-pending"); }, 1500);
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("duo-theme"); } catch (e) {}
+      if (!theme) theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    })();
   </script>
 </head>
 <body>
@@ -31,6 +37,7 @@
       <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
       <button type="button" data-lang-btn="pt" aria-pressed="false">PT</button>
     </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar tema escuro" data-i18n-attr="aria-label:theme-toggle">☾</button>
     <a class="header-cta" href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">github ↗</a>
     <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu" data-i18n-attr="aria-label:menu-open">
       <span></span><span></span>

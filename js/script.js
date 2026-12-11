@@ -4,6 +4,23 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- tema claro/escuro ---------- */
+  var themeToggle = document.getElementById("theme-toggle");
+  if (themeToggle) {
+    var syncTheme = function () {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeToggle.textContent = dark ? "☀" : "☾";
+      themeToggle.setAttribute("aria-pressed", String(dark));
+    };
+    themeToggle.addEventListener("click", function () {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+      try { localStorage.setItem("duo-theme", dark ? "light" : "dark"); } catch (err) { /* modo privado */ }
+      syncTheme();
+    });
+    syncTheme();
+  }
+
   /* ---------- menu mobile ---------- */
   var header = document.querySelector(".site-header");
   var navToggle = document.getElementById("nav-toggle");

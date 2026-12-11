@@ -14,6 +14,7 @@
     "skip": "skip to content",
     "nav-aria": "guide sections",
     "menu-open": "Open menu",
+    "theme-toggle": "Toggle dark theme",
     "nav-narrativa": "narrative",
     "nav-identidade": "identity",
     "nav-cores": "colors",

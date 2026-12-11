@@ -917,3 +917,145 @@ html[data-lang-pending] body { visibility: hidden; }
 }
 .lang-switch button:hover { background: #eefadf; }
 .lang-switch button.is-active { background: var(--verde-pena); color: var(--neve); }
+
+/* ---------- tema escuro (opcional) ---------- */
+
+.theme-toggle {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--enguia);
+  border-radius: 50%;
+  background: var(--neve);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, transform .15s ease;
+}
+.theme-toggle:hover { transform: rotate(-12deg); background: #eefadf; }
+
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background: #14181a; color: #eef1f2; }
+
+html[data-theme="dark"] .site-header {
+  background: rgba(20, 24, 26, .94);
+  border-bottom-color: #cfd8db;
+}
+html[data-theme="dark"] .header-cta,
+html[data-theme="dark"] .lang-switch,
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .nav-toggle {
+  background: #22292c;
+  border-color: #cfd8db;
+  color: #eef1f2;
+}
+html[data-theme="dark"] .nav-toggle span { background: #eef1f2; }
+html[data-theme="dark"] .lang-switch button { color: #b3bcc0; }
+html[data-theme="dark"] .lang-switch button.is-active { background: var(--verde-pena); color: #fff; }
+html[data-theme="dark"] .theme-toggle:hover { background: #2c3539; }
+html[data-theme="dark"] .site-nav a:hover,
+html[data-theme="dark"] .site-nav a.is-active { border-color: var(--verde-pena); }
+
+html[data-theme="dark"] .section--tint { background: #1b2124; }
+html[data-theme="dark"] #galeria { background: #1b2124; }
+html[data-theme="dark"] .section h2 { color: #eef1f2; }
+html[data-theme="dark"] .section-lead,
+html[data-theme="dark"] .block-note { color: #aab5ba; }
+html[data-theme="dark"] .block-title span { color: #eef1f2; }
+html[data-theme="dark"] .block-title::after { border-top-color: #333a3e; }
+html[data-theme="dark"] .block-title small { color: #7c878c; }
+
+/* superfícies */
+html[data-theme="dark"] .principle,
+html[data-theme="dark"] .voice,
+html[data-theme="dark"] .notif,
+html[data-theme="dark"] .swatch,
+html[data-theme="dark"] .rule-card,
+html[data-theme="dark"] .type-specimen,
+html[data-theme="dark"] .type-example,
+html[data-theme="dark"] .type-rules,
+html[data-theme="dark"] .type-play,
+html[data-theme="dark"] .face-card,
+html[data-theme="dark"] .quick-card,
+html[data-theme="dark"] .moho-search,
+html[data-theme="dark"] .method-group,
+html[data-theme="dark"] .print-card {
+  background: #22292c;
+  border-color: #3a4145;
+  color: #eef1f2;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, .35);
+}
+html[data-theme="dark"] .principle p,
+html[data-theme="dark"] .voice p,
+html[data-theme="dark"] .face-card p,
+html[data-theme="dark"] .rule-card p,
+html[data-theme="dark"] .type-rules li,
+html[data-theme="dark"] .notif-tag,
+html[data-theme="dark"] .swatch-info small,
+html[data-theme="dark"] .quick-card small,
+html[data-theme="dark"] .catalog-links a,
+html[data-theme="dark"] .method-group li a,
+html[data-theme="dark"] .print-caption { color: #aab5ba; }
+
+html[data-theme="dark"] .trait-list,
+html[data-theme="dark"] .trait-list li { border-color: #333a3e; }
+html[data-theme="dark"] .trait-list strong { color: #eef1f2; }
+html[data-theme="dark"] .trait-list p { color: #aab5ba; }
+
+html[data-theme="dark"] .duo-is-col--yes { background: #1e2b1a; border-color: #3a4145; }
+html[data-theme="dark"] .duo-is-col--no { background: #2b1c1d; border-color: #3a4145; }
+html[data-theme="dark"] .duo-is-col li { color: #e3e8ea; }
+
+html[data-theme="dark"] .notif { border-left-color: var(--verde-pena); }
+html[data-theme="dark"] .notif--alt { border-left-color: var(--cardeal); }
+
+html[data-theme="dark"] .voice { border-color: #3a4145; }
+html[data-theme="dark"] .type-text {
+  background: #14181a;
+  border-color: #cfd8db;
+  color: #eef1f2;
+}
+html[data-theme="dark"] .type-presets button {
+  background: #22292c;
+  border-color: #cfd8db;
+  color: #eef1f2;
+}
+html[data-theme="dark"] .type-presets button:hover { background: #2c3539; }
+html[data-theme="dark"] .type-presets button.is-active { background: var(--verde-pena); border-color: var(--verde-pena); color: #fff; }
+html[data-theme="dark"] .type-play-stage {
+  background: radial-gradient(rgba(255, 255, 255, .1) 1.5px, transparent 1.6px) 0 0 / 18px 18px, #14181a;
+}
+html[data-theme="dark"] #type-readout { color: #aab5ba; }
+
+html[data-theme="dark"] .btn-ghost { background: #22292c; border-color: #cfd8db; color: #eef1f2; }
+
+html[data-theme="dark"] .dd--care { background: #1e2b1a; border-color: #3a4145; }
+html[data-theme="dark"] .dd--dont { background: #2b1c1d; border-color: #3a4145; }
+html[data-theme="dark"] .dd li { color: #e3e8ea; }
+
+html[data-theme="dark"] .logo-tile { background: #f2f4f4; border-color: #f2f4f4; }
+
+html[data-theme="dark"] .svg-note { background: #2b2618; border-color: #cfd8db; }
+html[data-theme="dark"] .svg-note h3 { color: #ffe066; }
+html[data-theme="dark"] .svg-note p { color: #cfc6a8; }
+
+html[data-theme="dark"] .class-item { background: #22292c; border-color: #3a4145; color: #eef1f2; }
+html[data-theme="dark"] .class-item:hover { background: #2b3a22; border-color: var(--verde-pena); }
+html[data-theme="dark"] .method-group summary:hover { background: #2c3539; }
+html[data-theme="dark"] .method-total { background: #14181a; border-color: #3a4145; color: #aab5ba; }
+html[data-theme="dark"] .catalog-title { color: #eef1f2; }
+html[data-theme="dark"] .catalog-title span { color: #7c878c; }
+html[data-theme="dark"] .catalog-links li { border-color: #333a3e; }
+html[data-theme="dark"] .moho-search input { color: #eef1f2; }
+html[data-theme="dark"] .moho-search input::placeholder { color: #7c878c; }
+
+html[data-theme="dark"] .lightbox { background: #1b2124; border-color: #cfd8db; color: #eef1f2; }
+html[data-theme="dark"] .lightbox-close { background: #22292c; border-color: #cfd8db; color: #eef1f2; }
+html[data-theme="dark"] .lightbox-count { color: #aab5ba; }
+
+html[data-theme="dark"] .toast { background: #eef1f2; color: #14181a; }
+
+html[data-theme="dark"] .site-footer { background: #0f1214; }
