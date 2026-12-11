@@ -310,7 +310,33 @@
     "mh-docs-cta": "open the documentation →",
     "fl-guide": "back to the guide",
     "fl-docs": "moho docs",
-    "footer-fine-moho": "© 2026 duo · Moho Pro scripting documentation preserved from mohoscripting.com (Stan Zuliy) · Feather Bold typeface."
+    "footer-fine-moho": "© 2026 duo · Moho Pro scripting documentation preserved from mohoscripting.com (Stan Zuliy) · Feather Bold typeface.",
+
+    /* ---------- scripts da comunidade ---------- */
+    "msp-eyebrow": "<span class='eyebrow-dot'></span>community scripts · moho pro",
+    "msp-title": "the <span class='hero-duo'>script</span> collection.",
+    "msp-lead": "The whole Moho Pro community script archive, extracted from the original .zip files and preserved in the repo: tools, menus, layer scripts, utilities, icons and resources.",
+    "msp-cta1": "search the catalog",
+    "msp-cta2": "open the moho hub",
+    "msp-stat1": "scripts",
+    "msp-stat2": "authors / prefixes",
+    "msp-stat3": "lua files",
+    "msp-stat4": "megabytes",
+    "msp-marquee": "<span>ae · sz · ss · lk · mr · hs · am · cz · mp · anm · dv · gh · tk · wp · lm · lf · fo · kr · vm · chz · mo · ms · ae · sz · ss · lk · mr · hs · am · cz · mp · </span><span>ae · sz · ss · lk · mr · hs · am · cz · mp · anm · dv · gh · tk · wp · lm · lf · fo · kr · vm · chz · mo · ms · ae · sz · ss · lk · mr · hs · am · cz · mp · </span>",
+    "msp-index": "01 / catalog",
+    "msp-h2": "every script, one by one",
+    "msp-h2-lead": "Filter by author/prefix or search by name and functionality. Each card links to the code on GitHub and to the main script.",
+    "msp-search-label": "Search scripts",
+    "msp-search-placeholder": "search script, author or feature…",
+    "msp-chips-aria": "Filter by prefix",
+    "msp-empty": "no script matches this filter.",
+    "msp-note-h": "what is inside",
+    "msp-note-p": "Each folder preserves the original .zip structure: <code>tool/</code>, <code>menu/</code>, <code>utility/</code>, <code>ScriptResources/</code> and so on. Scripts are mostly Lua, with PNG icons and helper libraries. Check each author's license/comments before reusing code.",
+    "msp-fine": "© 2026 duo · community scripts preserved from mohoscripts.com · check each author's credits in the code.",
+    "fl-hub": "moho hub",
+    "q-scripts": "community scripts",
+    "q-scripts-sub": "207 scripts ready to study",
+    "moho-cta3": "community scripts"
   };
 
   /* ---------- dicionário de strings dinâmicas ---------- */
@@ -322,7 +348,8 @@
       openBoard: "Open board {n}",
       menuOpen: "Open menu", menuClose: "Close menu",
       methods: "methods", inWord: "in",
-      results: "{n} results", result: "{n} result"
+      results: "{n} results", result: "{n} result",
+      filesWord: "files", codeOnGithub: "code on github ↗", openLua: "open .lua", allWord: "all"
     },
     pt: {
       board: "prancha", of: "de", copied: " copiado!",
@@ -331,7 +358,8 @@
       openBoard: "Ampliar prancha {n}",
       menuOpen: "Abrir menu", menuClose: "Fechar menu",
       methods: "métodos", inWord: "em",
-      results: "{n} resultados", result: "{n} resultado"
+      results: "{n} resultados", result: "{n} resultado",
+      filesWord: "arquivos", codeOnGithub: "código no github ↗", openLua: "abrir .lua", allWord: "todos"
     }
   };
 

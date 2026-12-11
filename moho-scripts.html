@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>duo · scripts da comunidade</title>
+  <meta name="description" content="Coleção de scripts da comunidade do Moho Pro, preservada no repo duo: 207 scripts em Lua com utilitários, ícones e recursos.">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/feather-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    document.documentElement.setAttribute("data-lang-pending", "");
+    setTimeout(function () { document.documentElement.removeAttribute("data-lang-pending"); }, 1500);
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("duo-theme"); } catch (e) {}
+      if (!theme) theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo" data-i18n="skip">pular para o conteúdo</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="duo, ir para o início">duo<span class="wordmark-dot"></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Seções do guia" data-i18n-attr="aria-label:nav-aria">
+      <a href="index.html#narrativa" data-i18n="nav-narrativa">narrativa</a>
+      <a href="index.html#identidade" data-i18n="nav-identidade">identidade</a>
+      <a href="index.html#cores" data-i18n="nav-cores">cores</a>
+      <a href="index.html#tipografia" data-i18n="nav-tipografia">tipografia</a>
+      <a href="index.html#ilustracao" data-i18n="nav-ilustracao">ilustração</a>
+      <a href="moho.html" class="is-active" data-i18n="nav-moho">moho</a>
+      <a href="index.html#galeria" data-i18n="nav-galeria">galeria</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang-btn="pt" aria-pressed="false">PT</button>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar tema escuro" data-i18n-attr="aria-label:theme-toggle">☾</button>
+    <a class="header-cta" href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">github ↗</a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu" data-i18n-attr="aria-label:menu-open">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="hero hero--slim" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="msp-eyebrow"><span class="eyebrow-dot"></span>scripts da comunidade · moho pro</p>
+        <h1 class="hero-title" data-i18n="msp-title">a coleção de <span class="hero-duo">scripts</span>.</h1>
+        <p class="hero-sub" data-i18n="msp-lead">Todo o acervo de scripts da comunidade do Moho Pro, extraído dos .zip originais e preservado no repo: ferramentas, menus, layer scripts, utilitários, ícones e recursos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalogo" data-i18n="msp-cta1">buscar no catálogo</a>
+          <a class="btn btn-ghost" href="moho.html" data-i18n="msp-cta2">abrir o hub do moho</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>207</strong><span data-i18n="msp-stat1">scripts</span></li>
+          <li><strong>31</strong><span data-i18n="msp-stat2">autores / prefixos</span></li>
+          <li><strong>383</strong><span data-i18n="msp-stat3">arquivos lua</span></li>
+          <li><strong>13,6</strong><span data-i18n="msp-stat4">megabytes</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" data-i18n="msp-marquee">
+        <span>ae · sz · ss · lk · mr · hs · am · cz · mp · anm · dv · gh · tk · wp · lm · lf · fo · kr · vm · chz · mo · ms · ae · sz · ss · lk · mr · hs · am · cz · mp · </span><span>ae · sz · ss · lk · mr · hs · am · cz · mp · anm · dv · gh · tk · wp · lm · lf · fo · kr · vm · chz · mo · ms · ae · sz · ss · lk · mr · hs · am · cz · mp · </span>
+      </div>
+    </div>
+
+    <section class="section" id="catalogo">
+      <header class="section-head">
+        <p class="section-index" data-i18n="msp-index">01 / catálogo</p>
+        <h2 data-i18n="msp-h2">todos os scripts, um por um</h2>
+        <p class="section-lead" data-i18n="msp-h2-lead">Filtre por autor/prefixo ou busque pelo nome e pela funcionalidade. Cada cartão linka para o código no GitHub e para o script principal.</p>
+      </header>
+
+      <div class="moho-search">
+        <label class="sr-only" for="script-search" data-i18n="msp-search-label">Buscar scripts</label>
+        <input id="script-search" type="search" placeholder="buscar script, autor ou funcionalidade…" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:msp-search-placeholder">
+        <span id="script-search-count" aria-live="polite">207 scripts</span>
+      </div>
+
+      <div class="prefix-chips" id="prefix-chips" role="group" aria-label="Filtrar por prefixo" data-i18n-attr="aria-label:msp-chips-aria"></div>
+
+      <div class="script-grid" id="script-grid"></div>
+      <p class="script-empty" id="script-empty" hidden data-i18n="msp-empty">nenhum script encontrado com esse filtro.</p>
+
+      <div class="rule-card rule-card--wide">
+        <h3 data-i18n="msp-note-h">o que tem dentro</h3>
+        <p data-i18n="msp-note-p">Cada pasta preserva a estrutura original do .zip: <code>tool/</code>, <code>menu/</code>, <code>utility/</code>, <code>ScriptResources/</code> e afins. Os scripts são majoritariamente em Lua, com ícones PNG e bibliotecas auxiliares. Consulte a licença/comentários de cada autor antes de reutilizar o código.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <p class="footer-word">duo</p>
+        <p class="footer-note" data-i18n="footer-note">guia de design · feito com a Feather Bold<br>e uma quantidade saudável de cor.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Links do rodapé" data-i18n-attr="aria-label:footer-nav-aria">
+        <a href="index.html" data-i18n="fl-guide">voltar ao guia</a>
+        <a href="moho.html" data-i18n="fl-hub">hub do moho</a>
+        <a href="moho/index.htm" data-i18n="fl-docs">docs do moho</a>
+        <a href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener" data-i18n="footer-repo">repositório</a>
+      </nav>
+    </div>
+    <p class="footer-fine" data-i18n="msp-fine">© 2026 duo · scripts da comunidade preservados de mohoscripts.com · consulte os créditos de cada autor no código.</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/scripts-data.js"></script>
+  <script src="js/moho-scripts.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
