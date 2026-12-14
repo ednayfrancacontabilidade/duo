@@ -42,12 +42,11 @@ Guia de marca online do **Elminho Contaí**, o mascote da EFC (Ednay França Con
 │   ├── elminho.png
 │   ├── elminho-recorte.png
 │   └── svg/flor.svg
-└── .backup-2026-12-14/    # versão anterior do guia (fora do ar)
 ```
 
 ## Backup
 
-A versão anterior do guia (inspirada no Duolingo) está guardada em `.backup-2026-12-14/` e na tag do git `backup-guia-duo-2026-12-14`. A pasta começa com ponto para não ser servida pelo GitHub Pages.
+A versão anterior do guia está guardada **fora do site publicado**, na tag `backup-guia-duo-2026-12-14` e na branch `backup/guia-duo-2026-12-14`. O GitHub Pages serve todos os arquivos da branch `main` (o repositório usa `.nojekyll`), então uma pasta de backup na raiz ficaria acessível pelo endereço do site - por isso o backup fica nas branches, inacessível ao público.
 
 ## Scripting no Moho Pro
 
