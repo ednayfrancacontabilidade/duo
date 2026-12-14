@@ -1,6 +1,6 @@
-# duo · guia de design
+# Elminho Contaí · guia de marca
 
-Guia de design online do **duo**, construído a partir do levantamento completo das 58 pranchas do manual original (narrativa, identidade, cores, tipografia, ilustração e personagens).
+Guia de marca online do **Elminho Contaí**, o mascote da EFC (Ednay França Contabilidade) e da EFCIX: um elmo alado dourado, inspirado no capacete de Mercúrio, deus do comércio.
 
 **🔗 https://ednayfrancacontabilidade.github.io/duo/**
 
@@ -8,47 +8,52 @@ Guia de design online do **duo**, construído a partir do levantamento completo 
 
 | Seção | Conteúdo |
 | --- | --- |
-| Narrativa | missão, princípios (por que / o que / como), personalidade, voz, "duo é / duo não é" e notificações |
-| Identidade | logotipo nas três cores permitidas, lockup horizontal com o mascote, ícone e avatares (16 px+) |
-| Cores | primárias (verde pena, máscara verde, enguia, neve) e secundárias nomeadas com bichos (arara, abelha, cardeal, besouro, jubarte, raposa) |
-| Tipografia | espécime da Feather Bold ("Pena Ousada"), alfabeto completo, exemplos e regras de uso (entrelinha 100–110%, mín. 30 px, sempre minúsculas, à esquerda) |
-| Ilustração | anatomia do Duo (coruja expressiva), expressões, kit do rosto (5 estilos de olhos, narizes, bocas, cabelo, corpo), do/don't e o elenco de personagens em SVG |
-| Exemplos | post, notificação, componentes de interface e card de mensagem |
-| Moho Pro | hub de scripting com catálogo pesquisável: 91 classes, 1.346 métodos, 11 snippets e os docs originais em `moho/` |
-| Galeria | as 58 pranchas originais com lightbox |
+| Narrativa | missão, princípios (por que / o que / como), personalidade, voz, "o Elminho é / não é", avisos de exemplo e regras de escrita |
+| Identidade | lockup com o mascote nas cores permitidas, versão compacta, área de proteção e onde usar |
+| Cores | paleta principal (dourado, verde escritório, marrom pupila, creme) e secundária com amostras clicáveis e variáveis CSS |
+| Tipografia | Baloo 2 nos títulos e Nunito no texto, com alfabetos, exemplos e regras de uso |
+| Ilustração | anatomia do Elminho (cúpula, asas, olhos, sobrancelhas, boca), expressões sugeridas e cuidados |
 
-## Personagens em SVG
+## Mascote
 
-- `duo-corpo.svg` · o mascote de corpo inteiro
-- `duo-rosto.svg` · avatar do Duo
-- `duo-feliz / surpreso / triste / bravo / amor / sono .svg` · expressões
-- `personagem-01 … 08.svg` · elenco de apoio
-- `flor.svg` · forma-assinatura da marca
-- `favicon.svg` · ícone do site
+- `assets/elminho.png` - arquivo original do mascote.
+- `assets/elminho-recorte.png` - recorte com as asas, usado no site.
+- Não redesenhar, vetorizar por conta própria, recolorir ou deformar.
 
-## Scripting no Moho Pro
+## Tipografia
 
-- `moho.html` — hub no estilo do guia: os três módulos (LM, LM.GUI, MOHO), exemplo de script em Lua e catálogo pesquisável de classes, métodos, snippets, temas e versões.
-- `moho/` — espelho completo do mohoscripting.com (documentação não oficial de scripting do Moho, por Stan Zuliy), preservado offline com links relativos.
-- `moho/new_script.html` — o construtor de scripts agora funciona offline: a geração de Lua foi reimplementada em `script_constructor_module/js/duo_generate.js` (validada contra o servidor original, saída idêntica) e o preview/download em `duo_constructor.js`.
-- Dados do catálogo gerados em `js/moho-data.js`; interação em `js/moho.js`.
+- Títulos: **Baloo 2**, peso 700.
+- Texto: **Nunito**, pesos 400 e 700.
+- Carregadas do Google Fonts no `index.html`.
 
 ## Estrutura
 
 ```
 .
-├── index.html            # guia de design (página única)
+├── index.html            # guia de marca (página única)
 ├── moho.html             # hub de scripting do Moho Pro
+├── moho-scripts.html     # scripts da comunidade
 ├── css/styles.css        # tokens e estilos
-├── js/script.js          # galeria, lightbox, copiar cores, slider, nav
+├── js/script.js          # tema, menu, copiar cores e testador de tipo
 ├── js/moho-data.js       # catálogo do Moho (gerado do espelho)
 ├── js/moho.js            # renderização + busca do catálogo
 ├── moho/                 # espelho de mohoscripting.com
-└── assets
-    ├── fonts/feather-bold.ttf
-    ├── prints/001.png … 058.png
-    └── svg/*.svg
+├── assets
+│   ├── elminho.png
+│   ├── elminho-recorte.png
+│   └── svg/flor.svg
+└── .backup-2026-12-14/    # versão anterior do guia (fora do ar)
 ```
+
+## Backup
+
+A versão anterior do guia (inspirada no Duolingo) está guardada em `.backup-2026-12-14/` e na tag do git `backup-guia-duo-2026-12-14`. A pasta começa com ponto para não ser servida pelo GitHub Pages.
+
+## Scripting no Moho Pro
+
+- `moho.html` — hub no estilo do guia: os três módulos (LM, LM.GUI, MOHO), exemplo de script em Lua e catálogo pesquisável de classes, métodos, snippets, temas e versões.
+- `moho/` — espelho completo do mohoscripting.com (documentação não oficial de scripting do Moho, por Stan Zuliy), preservado offline com links relativos.
+- `moho/new_script.html` — o construtor de scripts funciona offline: a geração de Lua foi reimplementada em `script_constructor_module/js/duo_generate.js` (validada contra o servidor original, saída idêntica) e o preview/download em `duo_constructor.js`.
 
 ## Rodar localmente
 
@@ -63,6 +68,5 @@ Publicado pelo **GitHub Pages** a partir da branch `main`, na raiz do repositór
 
 ## Créditos
 
-- Tipografia **Feather Bold**, fornecida no material original.
-- Pranchas preservadas em `assets/prints/`.
-- Conteúdo editorial adaptado do manual de marca do Duolingo que deu origem às pranchas.
+- Mascote **Elminho Contaí**, arte da Ednay França Contabilidade.
+- Hub de scripting do Moho baseado no espelho de mohoscripting.com, por Stan Zuliy.

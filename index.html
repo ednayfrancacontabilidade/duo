@@ -3,43 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>duo · guia de design</title>
-  <meta name="description" content="Guia de design do duo: narrativa da marca, logotipo, cores, tipografia Feather Bold e ilustração, com as pranchas originais.">
-  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/feather-bold.ttf" as="font" type="font/ttf" crossorigin>
+  <title>Elminho Contaí · guia de marca</title>
+  <meta name="description" content="Guia de marca do Elminho Contaí: narrativa, personalidade, voz, logotipo, paleta de cores, tipografia e anatomia do mascote da EFC e da EFCIX.">
+  <link rel="icon" href="assets/elminho-recorte.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>
-    document.documentElement.setAttribute("data-lang-pending", "");
-    setTimeout(function () { document.documentElement.removeAttribute("data-lang-pending"); }, 1500);
     (function () {
       var theme = null;
-      try { theme = localStorage.getItem("duo-theme"); } catch (e) {}
+      try { theme = localStorage.getItem("elminho-theme"); } catch (e) {}
       if (!theme) theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
     })();
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo" data-i18n="skip">pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo">pular para o conteúdo</a>
 
   <header class="site-header">
-    <a class="wordmark" href="#inicio" aria-label="duo, ir para o início">duo<span class="wordmark-dot"></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Seções do guia" data-i18n-attr="aria-label:nav-aria">
-      <a href="#narrativa" data-i18n="nav-narrativa">narrativa</a>
-      <a href="#identidade" data-i18n="nav-identidade">identidade</a>
-      <a href="#cores" data-i18n="nav-cores">cores</a>
-      <a href="#tipografia" data-i18n="nav-tipografia">tipografia</a>
-      <a href="#ilustracao" data-i18n="nav-ilustracao">ilustração</a>
-      <a href="#moho" data-i18n="nav-moho">moho</a>
-      <a href="#galeria" data-i18n="nav-galeria">galeria</a>
+    <a class="wordmark" href="#inicio" aria-label="Elminho Contaí, ir para o início">
+      <img class="wordmark-mascote" src="assets/elminho-recorte.png" alt="" width="34" height="15">Elminho<span class="wordmark-dot"></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Seções do guia">
+      <a href="#narrativa">narrativa</a>
+      <a href="#identidade">identidade</a>
+      <a href="#cores">cores</a>
+      <a href="#tipografia">tipografia</a>
+      <a href="#ilustracao">ilustração</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Idioma / Language">
-      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang-btn="pt" aria-pressed="false">PT</button>
-    </div>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar tema escuro" data-i18n-attr="aria-label:theme-toggle">☾</button>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar tema escuro">☾</button>
     <a class="header-cta" href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">github ↗</a>
-    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu" data-i18n-attr="aria-label:menu-open">
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
       <span></span><span></span>
     </button>
   </header>
@@ -49,240 +45,272 @@
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio">
       <div class="hero-copy">
-        <p class="eyebrow" data-i18n="hero-eyebrow"><span class="eyebrow-dot"></span>guia de marca · versão 2.1</p>
-        <h1 class="hero-title" data-i18n="hero-title">o guia do <span class="hero-duo">duo</span>.</h1>
-        <p class="hero-sub" data-i18n="hero-sub">Narrativa, identidade, cores, tipografia e ilustração — contados a partir das pranchas originais do manual.</p>
+        <p class="eyebrow"><span class="eyebrow-dot"></span>guia de marca · versão 1.0</p>
+        <h1 class="hero-title">o guia do <span class="hero-nome">Elminho</span>.</h1>
+        <p class="hero-sub">Narrativa, identidade, cores, tipografia e ilustração do elmo alado que conta junto.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#narrativa" data-i18n="hero-cta1">começar pela narrativa</a>
-          <a class="btn btn-ghost" href="#galeria" data-i18n="hero-cta2">ver as 58 pranchas</a>
+          <a class="btn btn-primary" href="#narrativa">começar pela narrativa</a>
+          <a class="btn btn-ghost" href="#cores">ver a paleta</a>
         </div>
         <ul class="hero-stats">
-          <li><strong>58</strong><span data-i18n="hero-stat1">pranchas originais</span></li>
-          <li><strong>10</strong><span data-i18n="hero-stat2">cores de marca</span></li>
-          <li><strong>1</strong><span data-i18n="hero-stat3">coruja expressiva</span></li>
+          <li><strong>4</strong><span>cores principais</span></li>
+          <li><strong>6</strong><span>expressões</span></li>
+          <li><strong>1</strong><span>elmo alado</span></li>
         </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-block hero-block--green"></div>
-        <div class="hero-block hero-block--purple"></div>
-        <div class="hero-block hero-block--blue"></div>
-        <div class="hero-block hero-block--yellow"></div>
-        <div class="print-fan">
-          <span class="print-fan-item"><img src="assets/prints/033.png" alt="" width="400" height="300"></span>
-          <span class="print-fan-item"><img src="assets/prints/050.png" alt="" width="400" height="300"></span>
-          <span class="print-fan-item"><img src="assets/prints/001.png" alt="" width="400" height="300"></span>
-        </div>
+      <div class="hero-art">
+        <img class="hero-mascot" src="assets/elminho-recorte.png" alt="Elminho Contaí, o elmo alado dourado" width="512" height="229">
       </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track" data-i18n="marquee">
-        <span>verde pena · máscara verde · enguia · neve · arara · abelha · cardeal · besouro · jubarte · raposa · </span><span>verde pena · máscara verde · enguia · neve · arara · abelha · cardeal · besouro · jubarte · raposa · </span>
+      <div class="marquee-track">
+        <span>acolhedor · claro · confiável · ágil · protetor · peculiar · conta aí · </span><span>acolhedor · claro · confiável · ágil · protetor · peculiar · conta aí · </span>
       </div>
     </div>
 
     <!-- ============ 01 NARRATIVA ============ -->
     <section class="section" id="narrativa">
       <header class="section-head">
-        <p class="section-index" data-i18n="s1-index">01 / narrativa</p>
-        <h2 data-i18n="s1-title">a marca que fala</h2>
-        <p class="section-lead" data-i18n="s1-lead">Cada palavra que escrevemos faz parte da história do duo. Esta seção captura a essência da marca: nossa missão, nossa personalidade e a voz que nos acompanha.</p>
+        <p class="section-index">01 / narrativa</p>
+        <h2>a marca que conta junto</h2>
+        <p class="section-lead">O Elminho existe para que perguntar seja fácil. Esta seção reúne a história, a personalidade e a voz da marca.</p>
       </header>
 
       <blockquote class="mission">
-        <p data-i18n="mission-p">“Nossa missão é desenvolver o melhor ensino de idiomas do mundo e torná-lo universalmente acessível.”</p>
-        <cite data-i18n="mission-cite">qualquer pessoa pode usar o duo.</cite>
+        <p>“Contabilidade sem bicho de sete cabeças. Conta aí!”</p>
+        <cite>Elminho Contaí</cite>
       </blockquote>
 
-      <div class="block-title"><span data-i18n="bt-principles">princípios</span></div>
+      <div class="block-title"><span>princípios</span></div>
       <div class="principle-grid">
         <article class="principle">
-          <h3 data-i18n="p1-h">por que</h3>
-          <p data-i18n="p1-p">Estamos aqui para tornar o aprendizado de idiomas acessível a todos. Antes, isso envolvia professores particulares, livros didáticos e muito dinheiro. Então, o duo abriu essa porta. Agora, tudo o que você precisa é de uma tela, uma conexão com a internet e alguns minutos por dia. O aprendizado de idiomas pertence a todos.</p>
+          <h3>por quê</h3>
+          <p>Contabilidade não deveria dar medo nem parecer assunto de gente grande. O pequeno empreendedor precisa de alguém que explique com paciência, sem fazê-lo se sentir perdido.</p>
         </article>
         <article class="principle">
-          <h3 data-i18n="p2-h">o que</h3>
-          <p data-i18n="p2-p">O taxista no Brasil que conseguiu o emprego dos sonhos no exterior? A garota do Brooklyn aprendendo mandarim para conversar com a avó? O empresário que só quer pronunciar “croissant” corretamente em Paris? O duo torna tudo isso possível todos os dias. Somos a maneira favorita de todos aprenderem um idioma.</p>
+          <h3>o quê</h3>
+          <p>O MEI que não sabe se vai estourar o limite. A dona da loja que precisa montar a escala nova por causa da EC 141/2026. Quem quer trocar de contador sem perder prazo. O Elminho é o jeito amigo de entender e resolver tudo isso, com a orientação da contadora Ednay.</p>
         </article>
         <article class="principle">
-          <h3 data-i18n="p3-h">como</h3>
-          <p data-i18n="p3-p">Acreditamos que aprender um idioma não deve ser motivo de medo, mas sim uma experiência divertida. Combinamos tecnologia com o poder da brincadeira para tornar o aprendizado uma alegria, não uma obrigação. E como o duo é gratuito, ele é realmente acessível a todos.</p>
+          <h3>como</h3>
+          <p>Conversa simples, atendimento direto pelo WhatsApp e ferramentas que abrem no celular, funcionam offline e guardam os dados no próprio aparelho. Cada cálculo é conferido antes de ir ao ar. Preferimos avisar “em breve” a entregar um número errado.</p>
         </article>
       </div>
 
-      <div class="block-title"><span data-i18n="bt-personality">personalidade da marca</span><small data-i18n="bt-personality-note">como queremos que o mundo nos veja</small></div>
+      <div class="block-title"><span>personalidade da marca</span><small>como queremos que o mundo nos veja</small></div>
       <ul class="trait-list">
-        <li><strong data-i18n="trait1-h">inspirador</strong><p data-i18n="trait1-p">Com o duo, tudo é possível. Cada nova palavra expande seus horizontes.</p></li>
-        <li><strong data-i18n="trait2-h">inclusivo</strong><p data-i18n="trait2-p">Todos são bem-vindos para aprender, porque o aprendizado de idiomas pertence a todos. Nossas portas estão abertas. Gratuitamente, para sempre.</p></li>
-        <li><strong data-i18n="trait3-h">capaz de fazer</strong><p data-i18n="trait3-p">Nosso objetivo é apoiar nossos alunos e ajudá-los a progredir. Aprender um idioma? Não é um sonho impossível. Está ao seu alcance.</p></li>
-        <li><strong data-i18n="trait4-h">curioso</strong><p data-i18n="trait4-p">Conhecer um pouco de outro idioma torna sua vida melhor: mais interessante, mais cosmopolita e mais repleta de possibilidades.</p></li>
-        <li><strong data-i18n="trait5-h">peculiar</strong><p data-i18n="trait5-p">Tornamos o aprendizado dos fundamentos da linguagem divertido. Com o elenco de personagens animados e frases adoravelmente excêntricas, o duo jamais será entediante.</p></li>
+        <li><strong>acolhedor</strong><p>Todo mundo é bem-vindo, do MEI iniciante à empresa que está crescendo.</p></li>
+        <li><strong>claro</strong><p>Explicamos em linguagem de quem não é contador.</p></li>
+        <li><strong>confiável</strong><p>Números conferidos, regras com data de vigência, sem promessa vazia.</p></li>
+        <li><strong>ágil</strong><p>Como o mensageiro Mercúrio, respondemos rápido e vamos direto ao ponto.</p></li>
+        <li><strong>protetor</strong><p>O elmo cuida do seu negócio. Avisamos de prazos e riscos antes que virem problema.</p></li>
+        <li><strong>peculiar</strong><p>Um capacete com asas e carinha simpática. Temos humor leve e trocadilhos.</p></li>
       </ul>
 
-      <div class="block-title"><span data-i18n="bt-voice">qualidades da voz</span><small data-i18n="bt-voice-note">quatro qualidades que fazem sentir tanto no que dizemos quanto em como dizemos</small></div>
+      <div class="block-title"><span>qualidades da voz</span><small>como soa o que dizemos</small></div>
       <div class="voice-grid">
-        <article class="voice"><h3 data-i18n="voice1-h">expressivo</h3><p data-i18n="voice1-p">Usamos palavras e frases simples para transmitir sentimentos profundos.</p></article>
-        <article class="voice"><h3 data-i18n="voice2-h">brincalhão</h3><p data-i18n="voice2-p">Trazemos criatividade para a conversa.</p></article>
-        <article class="voice"><h3 data-i18n="voice3-h">acolhedor</h3><p data-i18n="voice3-p">Seja quem você for, nós somos seus maiores fãs.</p></article>
-        <article class="voice"><h3 data-i18n="voice4-h">mundano</h3><p data-i18n="voice4-p">Somos interessados e bem informados, e temos uma visão de mundo ampla.</p></article>
+        <article class="voice"><h3>simples</h3><p>Palavras do dia a dia. “Imposto do mês” em vez de “obrigação tributária acessória”.</p></article>
+        <article class="voice"><h3>brincalhona</h3><p>Trocadilhos leves. “Conta aí” é a nossa assinatura.</p></article>
+        <article class="voice"><h3>acolhedora</h3><p>Nunca fazemos o cliente se sentir burro. Toda dúvida é boa.</p></article>
+        <article class="voice"><h3>segura</h3><p>O tom é leve, mas o conteúdo é sério. Números sempre conferidos.</p></article>
       </div>
 
-      <div class="duo-is">
-        <div class="duo-is-col duo-is-col--yes">
-          <h3 data-i18n="duois-yes-h">duo é</h3>
+      <div class="mascote-e">
+        <div class="mascote-e-col mascote-e-col--sim">
+          <h3>o Elminho é</h3>
           <ul>
-            <li data-i18n="duois-yes-1">útil, motivador, organizado</li>
-            <li data-i18n="duois-yes-2">confiável e dedicado</li>
-            <li data-i18n="duois-yes-3">persistente e positivo</li>
-            <li data-i18n="duois-yes-4">emotivo (reações, expressões, rostos)</li>
-            <li data-i18n="duois-yes-5">um pouco constrangedor</li>
+            <li>prestativo, organizado e positivo</li>
+            <li>confiável e dedicado</li>
+            <li>ágil e direto</li>
+            <li>expressivo (reações, olhos, sorriso)</li>
+            <li>um pouco desastrado, de um jeito fofo</li>
           </ul>
         </div>
-        <div class="duo-is-col duo-is-col--no">
-          <h3 data-i18n="duois-no-h">duo não é</h3>
+        <div class="mascote-e-col mascote-e-col--nao">
+          <h3>o Elminho não é</h3>
           <ul>
-            <li data-i18n="duois-no-1">negativo ou ameaçador</li>
-            <li data-i18n="duois-no-2">nervoso ou agressivo</li>
-            <li data-i18n="duois-no-3">beligerante ou violento</li>
-            <li data-i18n="duois-no-4">extremamente assustador</li>
+            <li>ameaçador com prazo, multa ou cobrança</li>
+            <li>agressivo ou guerreiro (elmo aqui protege, nunca ataca)</li>
+            <li>técnico demais ou “contabilês”</li>
+            <li>um robô frio de metal</li>
+            <li>um substituto da contadora: ele orienta, quem decide é a Ednay</li>
           </ul>
         </div>
       </div>
 
       <div class="notif-row">
         <article class="notif">
-          <span class="notif-tag" data-i18n="notif1-tag">nas notificações, assim</span>
-          <p data-i18n="notif1-p">Oi! Estou com saudades. Você quer praticar seu francês hoje? Precisando de uma pausa? Suas aulas de francês não vão se fazer sozinhas.</p>
+          <span class="notif-tag">nos avisos, assim</span>
+          <p>Oi! O DAS do MEI vence dia 20. Quer que a gente te lembre? Conta aí!</p>
         </article>
         <article class="notif notif--alt">
-          <span class="notif-tag" data-i18n="notif2-tag">e não assim</span>
-          <p data-i18n="notif2-p">Essas notificações parecem não estar funcionando. Você ainda gosta de mim?</p>
+          <span class="notif-tag">e não assim</span>
+          <p>ATENÇÃO: prazo vencendo! Você será multado.</p>
         </article>
       </div>
 
-      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span></div>
-      <div class="print-strip">
-        <button class="print-card" type="button" data-print="001"><img src="assets/prints/001.png" alt="Prancha 001 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc001"><strong>001</strong>capa · escrita</span></button>
-        <button class="print-card" type="button" data-print="002"><img src="assets/prints/002.png" alt="Prancha 002 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc002"><strong>002</strong>princípios</span></button>
-        <button class="print-card" type="button" data-print="004"><img src="assets/prints/004.png" alt="Prancha 004 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc004"><strong>004</strong>personalidade</span></button>
-        <button class="print-card" type="button" data-print="006"><img src="assets/prints/006.png" alt="Prancha 006 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc006"><strong>006</strong>duo é / não é</span></button>
+      <div class="rule-card rule-card--wide">
+        <h3>regras de escrita</h3>
+        <ol class="lista-regras">
+          <li>Frases curtas. Passou de 10 palavras, vale quebrar.</li>
+          <li>Títulos em minúsculas, exceto nomes próprios, siglas (MEI, DAS, CNPJ) e nomes de lugares.</li>
+          <li>Alinhamento sempre à esquerda. Nunca texto justificado.</li>
+          <li>Evitar jargão. Se for inevitável, explicar na hora entre parênteses.</li>
+          <li>Fechar convites com “conta aí” quando fizer sentido. No máximo uma vez por tela.</li>
+        </ol>
       </div>
     </section>
 
     <!-- ============ 02 IDENTIDADE ============ -->
     <section class="section section--tint" id="identidade">
       <header class="section-head">
-        <p class="section-index" data-i18n="s2-index">02 / identidade</p>
-        <h2 data-i18n="s2-title">logotipos</h2>
-        <p class="section-lead" data-i18n="s2-lead">A forma como escrevemos nosso nome e usamos nossos símbolos é a assinatura mais próxima que temos da marca. Minúscula numa tela ou enorme num aeroporto, ela precisa nos fazer ser encontrados e reconhecidos.</p>
+        <p class="section-index">02 / identidade</p>
+        <h2>o elmo e o nome</h2>
+        <p class="section-lead">A assinatura da marca é o Elminho ao lado do nome. Simples, reconhecível e sempre acolhedora.</p>
       </header>
 
       <div class="split">
         <div class="split-art">
           <div class="logo-stack">
-            <div class="logo-tile"><span class="logo-word" style="color:var(--verde-pena)">duo</span></div>
-            <div class="logo-tile logo-tile--green"><span class="logo-word" style="color:#fff">duo</span></div>
-            <div class="logo-tile"><span class="logo-word" style="color:var(--enguia)">duo</span></div>
+            <div class="logo-tile">
+              <span class="logo-lockup"><img src="assets/elminho-recorte.png" alt="" width="72" height="32"><span class="logo-word" style="color:var(--verde-escritorio)">Elminho Contaí</span></span>
+            </div>
+            <div class="logo-tile logo-tile--green">
+              <span class="logo-lockup"><img src="assets/elminho-recorte.png" alt="" width="72" height="32"><span class="logo-word" style="color:var(--creme)">Elminho Contaí</span></span>
+            </div>
+            <div class="logo-tile">
+              <span class="logo-lockup"><img src="assets/elminho-recorte.png" alt="" width="72" height="32"><span class="logo-word" style="color:var(--ouro)">Elminho Contaí</span></span>
+            </div>
           </div>
         </div>
         <div class="split-text">
-          <h3 data-i18n="id-logo-h">logotipo</h3>
-          <p data-i18n="id-logo-p1">Nossa assinatura tipográfica utiliza formas de letras personalizadas inspiradas nas curvas e formas do nosso famoso mascote, Duo. O traço do “g” espelha as sobrancelhas expressivas de Duo.</p>
-          <p data-i18n="id-logo-p2">O logotipo pode ser usado em uma das três cores: <strong>verde-pena</strong>, <strong>branco</strong> ou <strong>cinza</strong>.</p>
+          <h3>logotipo</h3>
+          <p>Lockup principal: o mascote ao lado do nome. A versão compacta é só o rosto do Elminho, para favicon, ícone do app e avatar de rede social.</p>
+          <p>Cores permitidas do nome: <strong>Verde Escritório</strong> sobre claro, <strong>Creme</strong> sobre escuro e <strong>Dourado</strong> sobre Verde Escritório.</p>
+          <p>Área de proteção: pelo menos a largura de um olho do mascote ao redor da imagem.</p>
         </div>
       </div>
 
-      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span><small data-i18n="bt-prints-id">logotipo · lockup · ícone</small></div>
-      <div class="print-strip">
-        <button class="print-card" type="button" data-print="008"><img src="assets/prints/008.png" alt="Prancha 008 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc008"><strong>008</strong>logotipos</span></button>
-        <button class="print-card" type="button" data-print="009"><img src="assets/prints/009.png" alt="Prancha 009 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc009"><strong>009</strong>logotipo</span></button>
-        <button class="print-card" type="button" data-print="010"><img src="assets/prints/010.png" alt="Prancha 010 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc010"><strong>010</strong>lockup com o Duo</span></button>
-        <button class="print-card" type="button" data-print="011"><img src="assets/prints/011.png" alt="Prancha 011 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc011"><strong>011</strong>ícone e avatares</span></button>
+      <div class="dos-donts">
+        <article class="dd dd--care">
+          <h3>onde o Elminho aparece</h3>
+          <ul>
+            <li>Hero da página inicial da EFC e da EFCIX.</li>
+            <li>Favicon e ícone do PWA.</li>
+            <li>Estados vazios e telas “em breve”.</li>
+            <li>Mensagens de ajuda, FAQ e confirmações.</li>
+            <li>Redes sociais e material impresso.</li>
+          </ul>
+        </article>
+        <article class="dd dd--dont">
+          <h3>onde o Elminho não aparece</h3>
+          <ul>
+            <li>Em documentos formais e laudos contábeis.</li>
+            <li>Junto de cobranças ou avisos de multa (usar só o texto, com tom acolhedor).</li>
+            <li>Deformado, esticado, girado ou recolorido.</li>
+          </ul>
+        </article>
       </div>
     </section>
 
     <!-- ============ 03 CORES ============ -->
     <section class="section" id="cores">
       <header class="section-head">
-        <p class="section-index" data-i18n="s3-index">03 / cores</p>
-        <h2 data-i18n="s3-title">a paleta da marca</h2>
-        <p class="section-lead" data-i18n="s3-lead">Nossas cores principais são inspiradas diretamente no nosso mascote, Duo. Clique em qualquer amostra para copiar o código.</p>
+        <p class="section-index">03 / cores</p>
+        <h2>a paleta do Elminho</h2>
+        <p class="section-lead">Dourado sobre verde escuro é a combinação mais característica da marca. Clique em qualquer amostra para copiar o código.</p>
       </header>
 
-      <div class="block-title"><span data-i18n="bt-primary">cores primárias</span><small data-i18n="bt-primary-note">a hierarquia comum de uso</small></div>
+      <div class="block-title"><span>cores principais</span><small>a hierarquia comum de uso</small></div>
       <div class="swatches swatches--primary">
-        <button class="swatch" data-hex="#58CC02" style="--chip:#58CC02">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-green">verde pena</strong><code>#58CC02 · rgb(88 204 2)</code><small data-i18n="c-green-desc">1 · a cor principal da marca. Na dúvida, aposte no verde!</small></span>
+        <button class="swatch" data-hex="#E8A900" style="--chip:#E8A900">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>dourado Elminho</strong><code>#E8A900 · rgb(232 169 0)</code><small>1 · a cor do mascote. Destaques, botões principais e selos.</small></span>
         </button>
-        <button class="swatch" data-hex="#89E219" style="--chip:#89E219">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-mask">máscara verde</strong><code>#89E219 · rgb(137 226 25)</code><small data-i18n="c-mask-desc">2 · cor secundária sobre a qual o Duo pode ser colocado.</small></span>
+        <button class="swatch" data-hex="#0F2A04" style="--chip:#0F2A04">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>verde escritório</strong><code>#0F2A04 · rgb(15 42 4)</code><small>2 · a cor do site. Fundos escuros, cabeçalho e títulos.</small></span>
         </button>
-        <button class="swatch" data-hex="#4B4B4B" style="--chip:#4B4B4B">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-eel">enguia</strong><code>#4B4B4B · rgb(75 75 75)</code><small data-i18n="c-eel-desc">3 · comumente usada em tipografia.</small></span>
+        <button class="swatch" data-hex="#7A4A1A" style="--chip:#7A4A1A">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>marrom pupila</strong><code>#7A4A1A · rgb(122 74 26)</code><small>3 · sobrancelhas, contornos e detalhes de ilustração.</small></span>
         </button>
-        <button class="swatch" data-hex="#FFFFFF" style="--chip:#FFFFFF">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-snow">neve</strong><code>#FFFFFF · rgb(255 255 255)</code><small data-i18n="c-snow-desc">4 · nossa cor de fundo principal.</small></span>
+        <button class="swatch" data-hex="#FFF6DC" style="--chip:#FFF6DC">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>creme</strong><code>#FFF6DC · rgb(255 246 220)</code><small>4 · fundo principal claro. Mais quente que branco puro.</small></span>
         </button>
       </div>
 
-      <div class="block-title"><span data-i18n="bt-secondary">cores secundárias</span><small data-i18n="bt-secondary-note">toques de alegria para interface e ilustração</small></div>
-      <p class="block-note" data-i18n="secondary-note">Usamos uma gama de cores secundárias vibrantes e ousadas para adicionar toques de alegria à interface e às ilustrações. Elas também podem ocupar páginas inteiras como fundo.</p>
+      <div class="block-title"><span>cores secundárias</span><small>toques de alegria para interface e ilustração</small></div>
+      <p class="block-note">Use com moderação: cada tela fica melhor com 3 ou 4 cores no total.</p>
       <div class="swatches swatches--secondary">
-        <button class="swatch" data-hex="#1CB0F6" style="--chip:#1CB0F6">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-blue">arara</strong><code>#1CB0F6</code></span>
+        <button class="swatch" data-hex="#3F7D1A" style="--chip:#3F7D1A">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>verde folha</strong><code>#3F7D1A</code></span>
         </button>
-        <button class="swatch" data-hex="#FFC800" style="--chip:#FFC800">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-yellow">abelha</strong><code>#FFC800</code></span>
+        <button class="swatch" data-hex="#A9D84E" style="--chip:#A9D84E">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>verde limão</strong><code>#A9D84E</code></span>
         </button>
-        <button class="swatch" data-hex="#FF4B4B" style="--chip:#FF4B4B">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-red">cardeal</strong><code>#FF4B4B</code></span>
+        <button class="swatch" data-hex="#F5B323" style="--chip:#F5B323">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>âmbar</strong><code>#F5B323</code></span>
         </button>
-        <button class="swatch" data-hex="#CE82FF" style="--chip:#CE82FF">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-purple">besouro</strong><code>#CE82FF</code></span>
+        <button class="swatch" data-hex="#FFD966" style="--chip:#FFD966">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>mel</strong><code>#FFD966</code></span>
         </button>
-        <button class="swatch" data-hex="#2B70C9" style="--chip:#2B70C9">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-navy">jubarte</strong><code>#2B70C9</code></span>
+        <button class="swatch" data-hex="#1F6F78" style="--chip:#1F6F78">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>azul petróleo</strong><code>#1F6F78</code></span>
         </button>
-        <button class="swatch" data-hex="#FF9600" style="--chip:#FF9600">
-          <span class="swatch-chip"><span class="swatch-copy" data-i18n="copy">copiar</span></span>
-          <span class="swatch-info"><strong data-i18n="c-orange">raposa</strong><code>#FF9600</code></span>
+        <button class="swatch" data-hex="#D2622A" style="--chip:#D2622A">
+          <span class="swatch-chip"><span class="swatch-copy">copiar</span></span>
+          <span class="swatch-info"><strong>terracota</strong><code>#D2622A</code></span>
         </button>
       </div>
 
       <div class="rule-card rule-card--wide">
-        <h3 data-i18n="rule-color-h">muita cor</h3>
-        <p data-i18n="rule-color-p">Limite sua ilustração a poucas cores. Cores em excesso podem prejudicar a legibilidade quando o objeto é reduzido a um tamanho pequeno.</p>
+        <h3>regras de cor</h3>
+        <ol class="lista-regras">
+          <li>Limitar cada tela a 3 ou 4 cores. Cores demais atrapalham quando a imagem fica pequena.</li>
+          <li>Texto de corpo em Verde Escritório sobre Creme. Nunca dourado sobre branco (contraste baixo).</li>
+          <li>Texto sobre fundo dourado deve ser Verde Escritório.</li>
+          <li>Terracota só para o que exige atenção. Nunca como cor de fundo grande.</li>
+          <li>Conferir contraste mínimo WCAG AA (4.5:1) em todo texto.</li>
+        </ol>
       </div>
 
-      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span></div>
-      <div class="print-strip">
-        <button class="print-card" type="button" data-print="012"><img src="assets/prints/012.png" alt="Prancha 012 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc012"><strong>012</strong>cores primárias</span></button>
-        <button class="print-card" type="button" data-print="013"><img src="assets/prints/013.png" alt="Prancha 013 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc013"><strong>013</strong>cores secundárias</span></button>
-      </div>
+      <div class="block-title"><span>variáveis css</span></div>
+      <pre class="code-block"><code>:root {
+  --ouro: #E8A900;
+  --verde-escritorio: #0F2A04;
+  --marrom-pupila: #7A4A1A;
+  --creme: #FFF6DC;
+
+  --verde-folha: #3F7D1A;
+  --verde-limao: #A9D84E;
+  --ambar: #F5B323;
+  --mel: #FFD966;
+  --azul-petroleo: #1F6F78;
+  --terracota: #D2622A;
+}</code></pre>
     </section>
 
     <!-- ============ 04 TIPOGRAFIA ============ -->
     <section class="section section--tint" id="tipografia">
       <header class="section-head">
-        <p class="section-index" data-i18n="s4-index">04 / tipografia</p>
-        <h2 data-i18n="s4-title">pena ousada</h2>
-        <p class="section-lead" data-i18n="s4-lead">A Feather Bold é a fonte que usamos para títulos, quando queremos chamar a atenção e nos destacar. Ela é exclusiva da marca, então vamos garantir que a usemos com elegância.</p>
+        <p class="section-index">04 / tipografia</p>
+        <h2>baloo 2 e nunito</h2>
+        <p class="section-lead">Fontes abertas do Google Fonts, com curvas arredondadas que combinam com o formato do mascote.</p>
       </header>
 
       <div class="type-specimen">
         <div class="specimen-main">
-          <span class="specimen-label">feather bold</span>
+          <span class="specimen-label">Baloo 2 · 700</span>
           <span class="specimen-aa">Aa</span>
-          <span class="specimen-note" data-i18n="spec-note">arquivo: feather-bold.ttf</span>
+          <span class="specimen-note">títulos</span>
         </div>
         <div class="specimen-alphabet">
           <p class="alpha-line">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
@@ -292,59 +320,38 @@
         </div>
       </div>
 
-      <div class="type-examples">
-        <div class="type-example">
-          <span class="type-example-label" data-i18n="te1-label">manchetes</span>
-          <strong class="te-display">oui</strong>
+      <div class="type-specimen type-specimen--texto">
+        <div class="specimen-main">
+          <span class="specimen-label">Nunito · 400 / 700</span>
+          <span class="specimen-aa">Aa</span>
+          <span class="specimen-note">texto corrido</span>
         </div>
-        <div class="type-example">
-          <span class="type-example-label" data-i18n="te2-label">frases que contêm duo</span>
-          <strong class="te-phrase">it’s possible<br>with duo</strong>
-        </div>
-        <div class="type-example">
-          <span class="type-example-label" data-i18n="te3-label">listas alinhadas à esquerda</span>
-          <strong class="te-list">uno<br>dos<br>tres</strong>
+        <div class="specimen-alphabet">
+          <p class="alpha-line">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+          <p class="alpha-line">abcdefghijklmnopqrstuvwxyz</p>
+          <p class="alpha-line">0123456789 !?&amp;@#%()[]{}</p>
+          <p class="alpha-line">áàâãéêíóôõúüç ÁÀÂÃÉÊÍÓÔÕÚÜÇ</p>
         </div>
       </div>
 
       <div class="type-rules">
-        <h3 data-i18n="tr-h">regras de uso</h3>
+        <h3>regras de uso</h3>
         <ol>
-          <li data-i18n="tr1">Use a Feather Bold para títulos grandes e concisos, listas alinhadas à esquerda e frases que terminam com “duo”.</li>
-          <li data-i18n="tr2">Entrelinhamento entre <strong>100% e 110%</strong>. Acima de 80 pt (impresso) ou 80 px (tela), pode reduzir conforme o tamanho aumenta.</li>
-          <li data-i18n="tr3">Espaçamento entre letras <strong>-20</strong>; kerning óptico.</li>
-          <li data-i18n="tr4">Nunca use tamanho inferior a <strong>30 pt</strong> na impressão ou <strong>30 px</strong> na tela.</li>
-          <li data-i18n="tr5">Evite frases longas: com mais de 10 palavras, use o formato de texto corrido (DIN Next Rounded).</li>
-          <li data-i18n="tr6">Sempre letras minúsculas, nunca tudo em maiúsculas. Maiúsculas só em nomes de pessoas e lugares.</li>
-          <li data-i18n="tr7">Alinhamento sempre à esquerda. Nunca use texto totalmente justificado.</li>
+          <li>Títulos curtos e diretos, em minúsculas.</li>
+          <li>Entrelinhas entre 100% e 115% nos títulos e 150% no corpo.</li>
+          <li>Títulos nunca abaixo de 24 px em tela. Abaixo disso, usar Nunito.</li>
+          <li>Frases com mais de 10 palavras vão em Nunito, não em Baloo 2.</li>
+          <li>Alinhamento sempre à esquerda.</li>
+          <li>Na EFCIX (PWA offline), hospedar as fontes localmente em <code>assets/fonts/</code> e registrá-las no service worker.</li>
         </ol>
       </div>
 
       <div class="type-play">
-        <label class="type-play-label" for="type-text" data-i18n="tp-label">brinque com o tamanho</label>
-        <input class="type-text" id="type-text" type="text" value="duo" maxlength="48" spellcheck="false" autocomplete="off" placeholder="escreva seu texto…" data-i18n-attr="placeholder:tp-placeholder">
-        <div class="type-presets" id="type-presets" role="group" aria-label="Tamanhos predefinidos" data-i18n-attr="aria-label:tp-presets-aria">
-          <button type="button" data-size="14" data-i18n="tp14">legenda <span>14</span></button>
-          <button type="button" data-size="18" data-i18n="tp18">apoio <span>18</span></button>
-          <button type="button" data-size="24" data-i18n="tp24">corpo <span>24</span></button>
-          <button type="button" data-size="30" data-i18n="tp30">mínimo <span>30</span></button>
-          <button type="button" data-size="36" data-i18n="tp36">subtítulo <span>36</span></button>
-          <button type="button" data-size="48" data-i18n="tp48">título <span>48</span></button>
-          <button type="button" data-size="60" data-i18n="tp60">manchete <span>60</span></button>
-          <button type="button" data-size="72" data-i18n="tp72">display <span>72</span></button>
-          <button type="button" data-size="96" data-i18n="tp96">hero <span>96</span></button>
-          <button type="button" data-size="120" data-i18n="tp120">pôster <span>120</span></button>
-          <button type="button" data-size="144" data-i18n="tp144">outdoor <span>144</span></button>
-        </div>
-        <input class="type-slider" id="type-slider" type="range" min="12" max="160" value="72" step="1" aria-label="Tamanho do texto em pixels" data-i18n-attr="aria-label:tp-slider-aria">
-        <div class="type-play-stage"><span id="type-preview">duo</span><small id="type-readout">72 px</small></div>
-        <p class="type-play-note" data-i18n="tp-note">a Pena Ousada pede 30 px ou mais em títulos. abaixo disso, use só para apoio.</p>
-      </div>
-
-      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span></div>
-      <div class="print-strip">
-        <button class="print-card" type="button" data-print="014"><img src="assets/prints/014.png" alt="Prancha 014 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc014"><strong>014</strong>pena ousada</span></button>
-        <button class="print-card" type="button" data-print="015"><img src="assets/prints/015.png" alt="Prancha 015 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc015"><strong>015</strong>uso da tipografia</span></button>
+        <label class="type-play-label" for="type-text">brinque com o tamanho</label>
+        <input class="type-text" id="type-text" type="text" value="Elminho Contaí" maxlength="48" spellcheck="false" autocomplete="off" placeholder="escreva seu texto…">
+        <input class="type-slider" id="type-slider" type="range" min="12" max="160" value="72" step="1" aria-label="Tamanho do texto em pixels">
+        <div class="type-play-stage"><span id="type-preview">Elminho Contaí</span><small id="type-readout">72 px</small></div>
+        <p class="type-play-note">o título pede 24 px ou mais. abaixo disso, use Nunito.</p>
       </div>
     </section>
 
@@ -352,166 +359,79 @@
     <section class="section" id="ilustracao">
       <div class="section-divider">
         <div>
-          <p data-i18n="div-overline">ilustração</p>
-          <h2 data-i18n="div-title">personagens</h2>
-          <span data-i18n="div-text">Os personagens do duo são relativamente simples de criar, mas nosso objetivo é sempre fazer com que eles sejam mais do que a soma de suas partes. Estas diretrizes ajudam a criar essas partes, juntá-las e dar origem a algo exclusivamente duo.</span>
+          <p>ilustração</p>
+          <h2>o elmo alado</h2>
+          <span>O Elminho é um elmo alado, o capacete de Mercúrio. Não tem corpo, braços nem pés: é uma cabecinha alada que flutua. Estas diretrizes ajudam a manter o mascote sempre reconhecível.</span>
         </div>
         <div class="divider-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       </div>
 
       <header class="section-head section-head--sub">
-        <p class="section-index" data-i18n="s5-index">05 / ilustração</p>
-        <h2 data-i18n="s5-title">anatomia do Duo</h2>
-        <p class="section-lead" data-i18n="s5-lead">Uma coruja expressiva, feita de formas simples. Estas são as regras de construção do mascote, direto do manual.</p>
+        <p class="section-index">05 / ilustração</p>
+        <h2>anatomia do Elminho</h2>
+        <p class="section-lead">Formas simples, expressão grande. É o que faz o mascote parecer vivo.</p>
       </header>
 
       <div class="anatomy-rules">
-        <article class="rule-card"><h3 data-i18n="an1-h">orelhas</h3><p data-i18n="an1-p">As orelhas são a característica mais icônica. O ponto de ancoragem é o topo central: arrastar de um lado para o outro dá a ilusão de virada de cabeça. Não deslize demais — cria um pinçamento artificial.</p></article>
-        <article class="rule-card"><h3 data-i18n="an2-h">asas</h3><p data-i18n="an2-p">Quando posicionadas sobre ou atrás do corpo, não é preciso adicionar nenhuma cor extra. Se estiverem na frente, mantenha a mesma linguagem de formas.</p></article>
-        <article class="rule-card"><h3 data-i18n="an3-h">pés</h3><p data-i18n="an3-p">Podem se separar do corpo em movimento, dobrar, esticar e se mexer. Se o Duo andasse na areia, suas pegadas seriam círculos perfeitos.</p></article>
-        <article class="rule-card"><h3 data-i18n="an4-h">articulações</h3><p data-i18n="an4-p">Ele pode dobrar a cintura, os cotovelos e os pulsos. Para dobrar a cintura, use um retângulo arredondado sobreposto ao corpo em vez de editar a forma atual.</p></article>
-        <article class="rule-card"><h3 data-i18n="an5-h">braços e mãos</h3><p data-i18n="an5-p">Mantenha as mãos o mais abstratas possível, representando-as como círculos na maior parte do tempo. Se precisar mostrar os dedos, exiba apenas o mínimo necessário para a pose.</p></article>
-        <article class="rule-card"><h3 data-i18n="an6-h">cabelo</h3><p data-i18n="an6-p">Sempre inclua algum cabelo acima da orelha. Ao adicionar pelos faciais, mantenha o nariz da mesma cor da pele — evita traços carregados e cores apagadas.</p></article>
+        <article class="rule-card"><h3>cúpula</h3><p>A forma arredondada do topo é o elmo. Tem um leve pico no centro, como uma pequena crista. É a base de toda a identidade.</p></article>
+        <article class="rule-card"><h3>asas</h3><p>Duas asas, uma de cada lado, saindo da lateral do capacete. Cada asa tem 3 ou 4 “penas” em formato de dedos arredondados, com traços finos internos que sugerem movimento. Usam o mesmo dourado, sem cor extra. Podem se inclinar para cima (alegria) ou para baixo (calma).</p></article>
+        <article class="rule-card"><h3>olhos</h3><p>Grandes, brancos, com íris marrom e pupila clara menor, deslocada do centro para dar vida. Os olhos carregam a emoção: dilatar a pupila para surpresa, abaixar a pálpebra para cansaço, brilho extra para alegria.</p></article>
+        <article class="rule-card"><h3>sobrancelhas</h3><p>Marrom Pupila, arqueadas e sempre presentes. Sobem e descem para mudar a expressão.</p></article>
+        <article class="rule-card"><h3>boca</h3><p>Aberta, grande e assimétrica, em tom marrom escuro, com a língua em Âmbar centralizada. Em emoções fortes, pode crescer, mas sempre dentro do rosto.</p></article>
       </div>
 
-      <div class="block-title"><span data-i18n="bt-facekit">kit do rosto</span><small data-i18n="bt-facekit-note">as peças que compõem todo personagem</small></div>
-      <div class="face-kit">
-        <article class="face-card">
-          <h3 data-i18n="fk1-h">olhos</h3>
-          <p data-i18n="fk1-p">Cinco estilos principais: redondo, copos, amêndoa, linear e pontos. Outros podem ser explorados, desde que geométricos. <strong>Nada de ovais!</strong> O estilo pontos é recomendado apenas para personagens sempre em escala pequena.</p>
-          <p class="face-card-note" data-i18n="fk1-note">Emoções: dilate ou contraia a pupila, sugira lágrimas com brilho nos olhos ou abaixe as pálpebras.</p>
-        </article>
-        <article class="face-card">
-          <h3 data-i18n="fk2-h">nariz</h3>
-          <p data-i18n="fk2-p">O nariz é composto por <strong>1 a 2 retângulos arredondados</strong>. O tamanho depende de você e do personagem. Ao colorir, a cor deve ser tão saturada quanto escura. De perfil, use o tom de pele base.</p>
-          <p class="face-card-note" data-i18n="fk2-note">Ângulos: em três quartos, a lateral direita se inclina para fora enquanto a esquerda vira linha vertical.</p>
-        </article>
-        <article class="face-card">
-          <h3 data-i18n="fk3-h">bocas</h3>
-          <p data-i18n="fk3-p">A boca é expressiva e a forma menos geométrica do estilo. A maioria tende a ser de um lado só: a assimetria é mais realista e traz mais emoção.</p>
-          <p class="face-card-note" data-i18n="fk3-note">Sem limites: a boca pode sair dos limites do rosto em emoções extremas. Dentes e língua sempre centralizados.</p>
-        </article>
-        <article class="face-card">
-          <h3 data-i18n="fk4-h">cabelo &amp; corpo</h3>
-          <p data-i18n="fk4-p">Cabelo: penteado simples, mas interessante. Se possível, componha com <strong>apenas uma ou duas formas grandes</strong>.</p>
-          <p class="face-card-note" data-i18n="fk4-note">Corpo: cabeça e corpo normalmente são compostos de 1 a 2 formas básicas cada. Ombros: esconda a articulação do braço atrás do tronco e evite muitas formas.</p>
-        </article>
-      </div>
+      <div class="block-title"><span>expressões sugeridas</span><small>o rosto conta a história</small></div>
+      <ul class="trait-list">
+        <li><strong>alegre (padrão)</strong><p>Boas-vindas e confirmações.</p></li>
+        <li><strong>curioso</strong><p>“Conta aí”, formulários e perguntas.</p></li>
+        <li><strong>pensativo</strong><p>Cálculos em andamento.</p></li>
+        <li><strong>surpreso</strong><p>Novidades e lançamentos.</p></li>
+        <li><strong>calmo</strong><p>Avisos de prazo e orientação.</p></li>
+        <li><strong>comemorando</strong><p>Tarefa concluída, escala pronta.</p></li>
+      </ul>
 
       <div class="dos-donts">
         <article class="dd dd--care">
-          <h3 data-i18n="care-h">tome cuidado</h3>
+          <h3>tome cuidado</h3>
           <ul>
-            <li data-i18n="care1">Inclua cabelo acima da orelha — sem isso parece um corte ruim.</li>
-            <li data-i18n="care2">Mantenha o nariz na mesma cor da pele ao adicionar pelos faciais.</li>
-            <li data-i18n="care3">Pupilas dentro dos olhos, deslocadas do centro.</li>
-            <li data-i18n="care4">Asas sobre o corpo: sem cor extra.</li>
-            <li data-i18n="care5">Pés podem se separar, dobrar e esticar em movimento.</li>
+            <li>Pupilas sempre dentro dos olhos e fora do centro.</li>
+            <li>Asas sem cor extra.</li>
+            <li>Boca sempre aberta e expressiva, nunca uma linha fria.</li>
+            <li>Manter os olhos arredondados, nunca finos ou “bravos”.</li>
           </ul>
         </article>
         <article class="dd dd--dont">
-          <h3 data-i18n="dont-h">por favor, não...</h3>
+          <h3>por favor, não</h3>
           <ul>
-            <li data-i18n="dont1">Usar óculos pequenos: escondem as emoções dos olhos.</li>
-            <li data-i18n="dont2">Centralizar as pupilas verticalmente dentro do olho.</li>
-            <li data-i18n="dont3">Usar formatos diferentes de uma “pílula” arredondada para os olhos.</li>
-            <li data-i18n="dont4">Mostrar os dedos ao Duo, ou usar mais de 4 dedos.</li>
-            <li data-i18n="dont5">Separar a mão do braço ou encurtar o antebraço.</li>
-            <li data-i18n="dont6">Alinhar os olhos muito próximos ao topo da cabeça curva: parecem flutuar ao girar.</li>
+            <li>Colocar óculos ou acessórios que escondam os olhos.</li>
+            <li>Dar braços, mãos ou pés ao Elminho.</li>
+            <li>Dar ao capacete um aspecto de armadura pesada ou de guerra.</li>
+            <li>Mudar a cor do corpo ou criar versões com outras cores sem aprovação.</li>
+            <li>Alinhar os olhos muito perto do topo, para não parecerem flutuar.</li>
           </ul>
         </article>
       </div>
-
-      <div class="block-title"><span data-i18n="bt-prints">nas pranchas</span><small data-i18n="bt-prints-char">personagens, anatomia e elenco</small></div>
-      <div class="print-strip">
-        <button class="print-card" type="button" data-print="033"><img src="assets/prints/033.png" alt="Prancha 033 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc033"><strong>033</strong>abertura · personagens</span></button>
-        <button class="print-card" type="button" data-print="034"><img src="assets/prints/034.png" alt="Prancha 034 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc034"><strong>034</strong>tipos de corpo</span></button>
-        <button class="print-card" type="button" data-print="037"><img src="assets/prints/037.png" alt="Prancha 037 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc037"><strong>037</strong>olhos</span></button>
-        <button class="print-card" type="button" data-print="043"><img src="assets/prints/043.png" alt="Prancha 043 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc043"><strong>043</strong>bocas</span></button>
-        <button class="print-card" type="button" data-print="046"><img src="assets/prints/046.png" alt="Prancha 046 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc046"><strong>046</strong>cabelo · tome cuidado</span></button>
-        <button class="print-card" type="button" data-print="050"><img src="assets/prints/050.png" alt="Prancha 050 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc050"><strong>050</strong>ilustração do Duo</span></button>
-        <button class="print-card" type="button" data-print="051"><img src="assets/prints/051.png" alt="Prancha 051 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc051"><strong>051</strong>perspectiva</span></button>
-        <button class="print-card" type="button" data-print="057"><img src="assets/prints/057.png" alt="Prancha 057 do guia original" loading="lazy"><span class="print-caption" data-i18n="pc057"><strong>057</strong>elenco de personagens</span></button>
-      </div>
-
-      <div class="svg-note">
-        <h3 data-i18n="svg-h">personagens em SVG · em revisão</h3>
-        <p data-i18n="svg-p">As recriações vetoriais do mascote e do elenco estão guardadas em <code>assets/svg/</code>. Elas saem da vitrine até repensarmos como exibi-las — a v3.0 traz SVGs mais fiéis aos desenhos originais.</p>
-      </div>
-    </section>
-
-    <!-- ============ 06 MOHO ============ -->
-    <section class="section section--tint" id="moho">
-      <header class="section-head">
-        <p class="section-index" data-i18n="s6-index">06 / moho pro</p>
-        <h2 data-i18n="s6-title">scripting no moho pro</h2>
-        <p class="section-lead" data-i18n="s6-lead">Documentação completa de scripting em Lua para o Moho Pro, agora dentro deste repo: módulos LM, LM.GUI e MOHO, 91 classes, 1.346 métodos e snippets prontos para copiar.</p>
-      </header>
-      <div class="split">
-        <div class="split-art">
-          <div class="moho-code-card">
-            <div class="code-card-bar"><span>duo-script.lua</span><span>lua</span></div>
-            <pre><code><span class="c-key">function</span> DuoScript:<span class="c-fn">Run</span>(moho, view)
-    <span class="c-key">local</span> layer = moho.layer
-    <span class="c-key">if</span> layer == <span class="c-key">nil</span> <span class="c-key">then return end</span>
-    <span class="c-fn">print</span>(<span class="c-str">"camada: "</span> .. layer:<span class="c-fn">Name</span>())
-<span class="c-key">end</span></code></pre>
-          </div>
-        </div>
-        <div class="split-text">
-          <h3 data-i18n="moho-h">todo o mohoscripting.com, preservado</h3>
-          <p data-i18n="moho-p1">O espelho completo do site de documentação está em <code>moho/</code>: introdução, estrutura de scripts, convenções, códigos de canais, classes, métodos, módulos, snippets, temas e versões do Moho.</p>
-          <p data-i18n="moho-p2">O hub do duo adiciona um catálogo pesquisável sobre esse material.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="moho.html" data-i18n="moho-cta1">explorar o catálogo</a>
-            <a class="btn btn-ghost" href="moho/index.htm" data-i18n="moho-cta2">abrir os docs originais</a>
-            <a class="btn btn-ghost" href="moho-scripts.html" data-i18n="moho-cta3">scripts da comunidade</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 07 GALERIA ============ -->
-    <section class="section" id="galeria">
-      <header class="section-head">
-        <p class="section-index" data-i18n="s7-index">07 / galeria</p>
-        <h2 data-i18n="s7-title">as pranchas originais</h2>
-        <p class="section-lead" data-i18n="s7-lead">As 58 páginas que deram origem a este guia, preservadas na íntegra. Clique para ampliar e navegue com as setas do teclado.</p>
-      </header>
-      <div class="prints" id="prints-grid"></div>
-      <noscript><p>Ative o JavaScript para ver a galeria das 58 pranchas.</p></noscript>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-top">
       <div>
-        <p class="footer-word">duo</p>
-        <p class="footer-note" data-i18n="footer-note">guia de design · feito com a Feather Bold<br>e uma quantidade saudável de cor.</p>
+        <p class="footer-word">Elminho Contaí</p>
+        <p class="footer-note">guia de marca · feito com Baloo 2, Nunito<br>e uma quantidade saudável de ouro.</p>
       </div>
-      <nav class="footer-nav" aria-label="Links do rodapé" data-i18n-attr="aria-label:footer-nav-aria">
-        <a href="#inicio" data-i18n="footer-top">voltar ao topo ↑</a>
-        <a href="moho.html" data-i18n="footer-moho">moho pro</a>
-        <a href="#galeria" data-i18n="footer-prints">prints originais</a>
-        <a href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener" data-i18n="footer-repo">repositório</a>
+      <nav class="footer-nav" aria-label="Links do rodapé">
+        <a href="#inicio">voltar ao topo ↑</a>
+        <a href="https://ednayfrancacontabilidade.github.io/" target="_blank" rel="noopener">site da EFC</a>
+        <a href="https://efcix.pages.dev/" target="_blank" rel="noopener">EFCIX</a>
+        <a href="https://github.com/ednayfrancacontabilidade/duo" target="_blank" rel="noopener">repositório</a>
       </nav>
     </div>
-    <p class="footer-fine" data-i18n="footer-fine">© 2026 duo · guia vivo: cores, formas e personagens podem mudar. inspirado no manual de marca do Duolingo; tipografia Feather Bold.</p>
+    <p class="footer-fine">© 2026 Elminho Contaí · guia vivo: cores, formas e expressões podem mudar.</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Visualizador de pranchas" data-i18n-attr="aria-label:lb-aria">
-    <div class="lightbox-bar">
-      <span class="lightbox-count" id="lightbox-count"></span>
-      <button class="lightbox-close" id="lightbox-close" aria-label="Fechar" data-i18n-attr="aria-label:lb-close">×</button>
-    </div>
-    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Prancha anterior" data-i18n-attr="aria-label:lb-prev">←</button>
-    <img class="lightbox-img" id="lightbox-img" alt="">
-    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima prancha" data-i18n-attr="aria-label:lb-next">→</button>
-  </dialog>
-
-  <script src="js/i18n.js"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

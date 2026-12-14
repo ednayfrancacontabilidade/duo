@@ -1,42 +1,53 @@
 /* ============================================================
-   duo · guia de design · v2.0
+   Elminho Contaí · guia de marca · v1.0
    ============================================================ */
 
-@font-face {
-  font-family: "Feather";
-  src: url("../assets/fonts/feather-bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
+/* ============================================================
+   Elminho Contaí · guia de marca · v1.0
+   Fontes: Baloo 2 (títulos) e Nunito (texto), via Google Fonts.
+   ============================================================ */
 
 :root {
-  /* cores da marca */
-  --verde-pena: #58cc02;
-  --mascara: #89e219;
-  --enguia: #4b4b4b;
-  --neve: #ffffff;
-  --arara: #1cb0f6;
-  --abelha: #ffc800;
-  --cardeal: #ff4b4b;
-  --besouro: #ce82ff;
-  --jubarte: #2b70c9;
-  --raposa: #ff9600;
+  /* paleta oficial */
+  --ouro: #E8A900;
+  --verde-escritorio: #0F2A04;
+  --marrom-pupila: #7A4A1A;
+  --creme: #FFF6DC;
+
+  --verde-folha: #3F7D1A;
+  --verde-limao: #A9D84E;
+  --ambar: #F5B323;
+  --mel: #FFD966;
+  --azul-petroleo: #1F6F78;
+  --terracota: #D2622A;
+
+  /* nomes antigos do layout, agora apontando para a paleta nova */
+  --verde-pena: var(--ouro);
+  --mascara: var(--verde-limao);
+  --enguia: var(--marrom-pupila);
+  --neve: var(--creme);
+  --arara: var(--azul-petroleo);
+  --abelha: var(--ambar);
+  --cardeal: var(--terracota);
+  --besouro: var(--verde-folha);
+  --jubarte: var(--azul-petroleo);
+  --raposa: var(--terracota);
 
   /* apoio */
-  --pele: #db8e73;
-  --pele-sombra: #b4654a;
-  --pupila: #122431;
-  --bico: #f49000;
-  --bico-claro: #ffd433;
-  --rosa-moldura: #fbc6c7;
-  --papel: #f8fafb;
-  --texto: #4b4b4b;
-  --texto-suave: #777777;
-  --rotulo: #cdcdcd;
-  --linha: #e5e8e9;
+  --pele: var(--ouro);
+  --pele-sombra: var(--marrom-pupila);
+  --pupila: var(--verde-escritorio);
+  --bico: var(--ambar);
+  --bico-claro: var(--mel);
+  --rosa-moldura: #EAD9B8;
+  --papel: #FFFBF0;
+  --texto: #22330F;
+  --texto-suave: #5D6B52;
+  --rotulo: #B9AF96;
+  --linha: #E7DFC8;
 
-  --font: "Feather", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --font: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-title: "Baloo 2", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
   --content: 1240px;
   --radius: 22px;
 }
@@ -137,8 +148,8 @@ button { font-family: inherit; }
 }
 
 .hero-title { font-size: clamp(56px, 9vw, 124px); line-height: .92; letter-spacing: -.02em; }
-.hero-duo { color: var(--verde-pena); position: relative; white-space: nowrap; }
-.hero-duo::after {
+.hero-nome { color: var(--verde-pena); position: relative; white-space: nowrap; }
+.hero-nome::after {
   content: ""; position: absolute; left: 2%; right: 2%; bottom: .02em; height: .14em;
   border-radius: 999px; background: var(--abelha); z-index: -1;
 }
@@ -177,7 +188,7 @@ button { font-family: inherit; }
 .hero-block--purple { inset: 8% 4% 58% 62%; background: var(--besouro); transform: rotate(7deg); }
 .hero-block--blue { inset: 54% 2% 18% 60%; background: var(--arara); transform: rotate(-6deg); }
 .hero-block--yellow { inset: 58% 56% 6% 2%; background: var(--abelha); transform: rotate(4deg); }
-.hero-duo-img { position: absolute; inset: 0; margin: auto; width: 58%; height: auto; filter: drop-shadow(0 10px 0 rgba(75, 75, 75, .10)); }
+.hero-nome-img { position: absolute; inset: 0; margin: auto; width: 58%; height: auto; filter: drop-shadow(0 10px 0 rgba(75, 75, 75, .10)); }
 .hero-flower { position: absolute; right: 2%; bottom: 4%; width: 16%; height: auto; transform: rotate(10deg); }
 
 /* ---------- marquee ---------- */
@@ -252,17 +263,17 @@ button { font-family: inherit; }
 .voice h3 { font-size: 22px; margin-bottom: 6px; }
 .voice p { font-size: 15px; color: var(--texto-suave); }
 
-.duo-is { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px; }
-.duo-is-col { border: 2px solid var(--enguia); border-radius: var(--radius); padding: 22px 24px; }
-.duo-is-col h3 { font-size: 20px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
-.duo-is-col li { position: relative; padding-left: 26px; margin-bottom: 8px; font-size: 16px; }
-.duo-is-col li::before { position: absolute; left: 0; top: 0; }
-.duo-is-col--yes { background: #f2fbe8; }
-.duo-is-col--yes h3 { color: #3f9400; }
-.duo-is-col--yes li::before { content: "✓"; color: var(--verde-pena); }
-.duo-is-col--no { background: #fff0f0; }
-.duo-is-col--no h3 { color: var(--cardeal); }
-.duo-is-col--no li::before { content: "✕"; color: var(--cardeal); }
+.mascote-e { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px; }
+.mascote-e-col { border: 2px solid var(--enguia); border-radius: var(--radius); padding: 22px 24px; }
+.mascote-e-col h3 { font-size: 20px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 14px; }
+.mascote-e-col li { position: relative; padding-left: 26px; margin-bottom: 8px; font-size: 16px; }
+.mascote-e-col li::before { position: absolute; left: 0; top: 0; }
+.mascote-e-col--sim { background: #f2fbe8; }
+.mascote-e-col--sim h3 { color: #3f9400; }
+.mascote-e-col--sim li::before { content: "✓"; color: var(--verde-pena); }
+.mascote-e-col--nao { background: #fff0f0; }
+.mascote-e-col--nao h3 { color: var(--cardeal); }
+.mascote-e-col--nao li::before { content: "✕"; color: var(--cardeal); }
 
 .notif-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 24px; }
 .notif { background: var(--neve); border: 1px solid var(--linha); border-radius: 20px; padding: 20px; border-left: 6px solid var(--verde-pena); }
@@ -527,7 +538,7 @@ button { font-family: inherit; }
   padding: 5px 12px; background: var(--neve); border: 2px solid var(--enguia); border-radius: 999px;
 }
 .post-title { font-size: clamp(30px, 3.4vw, 46px); line-height: .96; max-width: 12ch; margin-top: auto; margin-bottom: 34px; letter-spacing: -.02em; }
-.post-duo { position: absolute; right: 4px; bottom: -6px; width: clamp(110px, 16vw, 160px); height: auto; }
+.post-mascote { position: absolute; right: 4px; bottom: -6px; width: clamp(110px, 16vw, 160px); height: auto; }
 .post-footer { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
 
 .notif-canvas {
@@ -1006,9 +1017,9 @@ html[data-theme="dark"] .trait-list li { border-color: #333a3e; }
 html[data-theme="dark"] .trait-list strong { color: #eef1f2; }
 html[data-theme="dark"] .trait-list p { color: #aab5ba; }
 
-html[data-theme="dark"] .duo-is-col--yes { background: #1e2b1a; border-color: #3a4145; }
-html[data-theme="dark"] .duo-is-col--no { background: #2b1c1d; border-color: #3a4145; }
-html[data-theme="dark"] .duo-is-col li { color: #e3e8ea; }
+html[data-theme="dark"] .mascote-e-col--sim { background: #1e2b1a; border-color: #3a4145; }
+html[data-theme="dark"] .mascote-e-col--nao { background: #2b1c1d; border-color: #3a4145; }
+html[data-theme="dark"] .mascote-e-col li { color: #e3e8ea; }
 
 html[data-theme="dark"] .notif { border-left-color: var(--verde-pena); }
 html[data-theme="dark"] .notif--alt { border-left-color: var(--cardeal); }
@@ -1187,3 +1198,57 @@ html[data-theme="dark"] .pack-card small { color: #aab5ba; }
 html[data-theme="dark"] .pack-card--feature small { color: rgba(255, 255, 255, .85); }
 html[data-theme="dark"] .dd--info { background: #16262d; border-color: #3a4145; }
 html[data-theme="dark"] .dd--info li { color: #e3e8ea; }
+
+/* ============================================================
+   Elminho Contaí · ajustes do guia
+   ============================================================ */
+
+h1, h2, h3, h4,
+.wordmark, .hero-title, .block-title, .specimen-aa, .logo-word, .footer-word {
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+.wordmark { display: inline-flex; align-items: center; gap: 8px; }
+.wordmark-mascote { height: 22px; width: auto; }
+.wordmark-dot { background: var(--ouro); }
+
+.hero-art { display: flex; align-items: center; justify-content: center; }
+.hero-mascot {
+  width: min(460px, 76vw);
+  height: auto;
+  filter: drop-shadow(0 26px 40px rgba(15, 42, 4, .22));
+}
+
+.section--tint { background: #FAF0D6; }
+.site-header { background: rgba(255, 251, 240, .93); }
+
+.logo-tile--green { background: var(--verde-escritorio); border-color: var(--verde-escritorio); }
+.logo-lockup { display: inline-flex; align-items: center; gap: 12px; }
+.logo-lockup img { width: 72px; height: auto; flex: none; }
+.logo-word { font-size: clamp(26px, 3.2vw, 40px); }
+
+.lista-regras { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.lista-regras li { list-style: decimal; }
+
+.code-block {
+  margin: 0;
+  padding: 20px 22px;
+  border-radius: var(--radius);
+  background: var(--verde-escritorio);
+  color: var(--creme);
+  overflow-x: auto;
+  font: 400 14px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.code-block code { font: inherit; }
+
+.type-specimen--texto .specimen-aa {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: clamp(80px, 11vw, 140px);
+}
+
+html[data-theme="dark"] body { background: #0b1505; color: #eef3e5; }
+html[data-theme="dark"] .site-header { background: rgba(11, 21, 5, .93); }
+html[data-theme="dark"] .section--tint { background: #14210c; }
+html[data-theme="dark"] .code-block { background: #0a1404; border: 1px solid #2c3a24; }
